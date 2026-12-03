@@ -1,6 +1,6 @@
 # Full-Stack Engineering Interview: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [full-stack-engineer-quick.md](../quick/full-stack-engineer-quick.md)
 
 ## Main Question
 
@@ -189,7 +189,7 @@ await withRetry(() => fetchJson('/sync'), { maxAttempts: 4 });
 
 **Points to say:**
 - `await sleep()` pauses this function but **does not block** the event loop.
-- The function must be **idempotent**, or the retry can repeat a side effect. (Link: [01-task-orchestration-system-design](../01-task-orchestration-system-design/long-guide.md).)
+- The function must be **idempotent**, or the retry can repeat a side effect. (Link: [system-design-engineer](../../system-design-engineer/long/system-design-engineer-long.md).)
 - Add a **total timeout** and respect a `Retry-After` header if present.
 - Test: succeeds first time, succeeds on 3rd try, permanent error stops at once, all attempts fail.
 
@@ -318,7 +318,7 @@ const data = await fs.promises.readFile('big.json');
 
 **Answer (technical):** Options, best first:
 1. **Worker threads** (`worker_threads` in Node, Web Workers in browsers): real parallel threads, with messages passed between them.
-2. **Child processes** or a **separate service** (a queue and a worker): isolation and scale, as in [01-task-orchestration-system-design](../01-task-orchestration-system-design/long-guide.md).
+2. **Child processes** or a **separate service** (a queue and a worker): isolation and scale, as in [system-design-engineer](../../system-design-engineer/long/system-design-engineer-long.md).
 3. **Native add-on or WebAssembly** for a hot algorithm.
 4. **Chunking** (cooperative): split the work and yield between chunks.
 5. **Streams** for large files: process piece by piece, with back-pressure.

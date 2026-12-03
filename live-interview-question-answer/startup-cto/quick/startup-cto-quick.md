@@ -1,6 +1,6 @@
 # Startup Head of Technology (CTO) Round: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [startup-cto-long.md](../long/startup-cto-long.md)
 
 ## Main question
 "Why should we trust you to lead technology?" No coding. Leadership, ownership, outcomes vs outputs, commitment, salary.

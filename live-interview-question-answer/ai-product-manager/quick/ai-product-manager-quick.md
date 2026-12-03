@@ -1,6 +1,6 @@
 # AI Product Management Interview: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [ai-product-manager-long.md](../long/ai-product-manager-long.md)
 
 ## Main question
 1. Explain the product decisions behind an AI summarization feature.

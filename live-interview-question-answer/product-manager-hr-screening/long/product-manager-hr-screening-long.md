@@ -1,6 +1,6 @@
 # Product Management HR Screening Call: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [product-manager-hr-screening-quick.md](../quick/product-manager-hr-screening-quick.md)
 
 ## Main Question
 

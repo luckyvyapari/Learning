@@ -1,6 +1,6 @@
 # Full Stack / AI Engineering Interview: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [ai-engineer-quick.md](../quick/ai-engineer-quick.md)
 
 ## Main Question
 
@@ -278,7 +278,7 @@ Why this avoids hallucination: **the numbers come from the database, not from th
 - **State:** a shared state object (LangGraph style) with retries and checkpoints.
 - **Guardrails:** validators, human approval for risky actions, cost and step limits.
 - **Observability:** trace every step.
-- Compare to the orchestration design in [01-task-orchestration-system-design](../01-task-orchestration-system-design/long-guide.md): same ideas (state, retries, undo).
+- Compare to the orchestration design in [system-design-engineer](../../system-design-engineer/long/system-design-engineer-long.md): same ideas (state, retries, undo).
 
 ---
 

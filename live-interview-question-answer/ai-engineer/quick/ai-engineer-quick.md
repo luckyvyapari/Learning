@@ -1,6 +1,6 @@
 # Full Stack / AI Engineering Interview: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [ai-engineer-long.md](../long/ai-engineer-long.md)
 
 ## Main question
 Explain your multi-agent document pipeline and the AI basics around it: chunking, retrieval, embeddings, search, cache, evals, agents, enterprise security.

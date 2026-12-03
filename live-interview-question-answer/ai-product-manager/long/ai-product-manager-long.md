@@ -1,6 +1,6 @@
 # AI Product Management Interview: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [ai-product-manager-quick.md](../quick/ai-product-manager-quick.md)
 
 ## Main Question
 

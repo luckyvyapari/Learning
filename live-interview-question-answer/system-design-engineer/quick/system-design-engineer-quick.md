@@ -1,6 +1,6 @@
 # Task Orchestration System Design: Quick Guide
 
-Fast revision. For the full explanation, code and tables see [long-guide.md](long-guide.md).
+Fast revision. For the full explanation, code and tables see [system-design-engineer-long.md](../long/system-design-engineer-long.md).
 
 ## Main question
 Design a system that gives the user a **simple, fast reply**, while many **slow async steps** run across microservices and serverless functions (checkout, media pipeline).

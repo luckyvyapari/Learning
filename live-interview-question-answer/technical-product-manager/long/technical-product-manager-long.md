@@ -1,6 +1,6 @@
 # Technical Product Management Interview: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [technical-product-manager-quick.md](../quick/technical-product-manager-quick.md)
 
 ## Main Question
 
@@ -243,7 +243,7 @@ Say one **primary** metric (delivery success rate) and a few **guardrail** metri
 | Ordering and exactly-once | Easy to reason about | Needs care (idempotency, ordering) |
 | Best for | User waits for an answer, quick reads | Background jobs, integrations, fan-out, spikes |
 
-Rule: **use an API when the caller needs the answer now. Use a queue when the work can happen later or must survive failures.** Many systems use both: an API accepts the request and puts the job on a queue (see [01-task-orchestration-system-design](../01-task-orchestration-system-design/long-guide.md)).
+Rule: **use an API when the caller needs the answer now. Use a queue when the work can happen later or must survive failures.** Many systems use both: an API accepts the request and puts the job on a queue (see [system-design-engineer](../../system-design-engineer/long/system-design-engineer-long.md)).
 
 ---
 

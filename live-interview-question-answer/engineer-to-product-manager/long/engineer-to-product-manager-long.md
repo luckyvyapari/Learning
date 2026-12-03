@@ -1,6 +1,6 @@
 # Full-Stack Engineer Moving to Product Round: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [engineer-to-product-manager-quick.md](../quick/engineer-to-product-manager-quick.md)
 
 ## Main Question
 

@@ -1,6 +1,6 @@
 # Full-Stack Engineer Moving to Product Round: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [engineer-to-product-manager-long.md](../long/engineer-to-product-manager-long.md)
 
 ## Main question
 You are an engineer moving into product. Show you can own a feature from problem to measured result, explain value in money, and grow a stuck metric.

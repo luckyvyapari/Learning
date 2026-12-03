@@ -1,6 +1,6 @@
 # Product Management HR Screening Call: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [product-manager-hr-screening-long.md](../long/product-manager-hr-screening-long.md)
 
 ## Main question
 "Tell me about your career and what you are looking for next." A recruiter screen: story, reasons, company fit, location, notice period, salary.

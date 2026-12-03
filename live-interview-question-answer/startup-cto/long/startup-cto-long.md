@@ -1,6 +1,6 @@
 # Startup Head of Technology (CTO) Round: Long Guide
 
-Quick version: [quick-guide.md](quick-guide.md)
+Quick version: [startup-cto-quick.md](../quick/startup-cto-quick.md)
 
 ## Main Question
 

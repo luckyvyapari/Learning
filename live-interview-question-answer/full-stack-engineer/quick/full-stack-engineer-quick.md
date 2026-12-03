@@ -1,6 +1,6 @@
 # Full-Stack Engineering Interview: Quick Guide
 
-Full explanation and code: [long-guide.md](long-guide.md)
+Full explanation and code: [full-stack-engineer-long.md](../long/full-stack-engineer-long.md)
 
 ## Main question
 Explain what you personally built, then prove fundamentals: how Python and JavaScript run, a retry function, React basics, and blocking vs non-blocking.

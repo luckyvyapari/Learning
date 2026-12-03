@@ -1,6 +1,6 @@
 # Technical Product Management Interview: Quick Guide
 
-Full explanation: [long-guide.md](long-guide.md)
+Full explanation: [technical-product-manager-long.md](../long/technical-product-manager-long.md)
 
 ## Main question
 You are the only PM in a small team. How do you handle requirements, prioritization, client-specific asks, metrics, and a PRD for a technical integration? Plus technical depth (ML vs LLM, analytics, API vs queue, retries).
