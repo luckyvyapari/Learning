@@ -49,18 +49,23 @@
   "question": "`==` vs `===`?",
   "short_answer": "`==` coerces types (`0 == false`). `===` checks type and value. Use `===`",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
    "javascript-typescript",
    "coding-dsa"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "TypeScript handbook",
+    "url": "https://www.typescriptlang.org/docs/"
+   }
+  ],
   "long": "2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md#a-strong-solution-say-the-order-of-checks-aloud",
   "quick": "2026-12-04-front-end-deep-equal-search-bugs-and-state/quick/2026-12-04-front-end-deep-equal-search-bugs-and-state-quick.md"
  },
@@ -73,11 +78,11 @@
   "question": "Why `{a:1} === {a:1}` false?",
   "short_answer": "Objects are references. Different addresses",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -97,11 +102,11 @@
   "question": "Why not `JSON.stringify` compare?",
   "short_answer": "Key order, drops `undefined` and functions, `NaN` becomes `null`, `Date`, `Map`, cycles throw",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -152,11 +157,12 @@
   "question": "Race condition fix?",
   "short_answer": "Abort previous request in effect cleanup, or ignore stale response",
   "tags": [
-   "react-nextjs-frontend"
+   "react-nextjs-frontend",
+   "javascript-typescript"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -472,11 +478,12 @@
   "question": "Stream breaks at chunk 25 of 100?",
   "short_answer": "Stream id + chunk sequence. Client sends last id. Server must have stored chunks 26 onward.",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "caching-queues-search"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -484,7 +491,12 @@
    "security-auth",
    "node-backend-api"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Apache Kafka documentation",
+    "url": "https://kafka.apache.org/documentation/"
+   }
+  ],
   "long": "2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-5-the-stream-breaks-at-chunk-25-of-100-how-do-you-resume-from-chunk-26",
   "quick": "2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md"
  },
@@ -639,8 +651,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -710,11 +722,12 @@
   "question": "How do you manage the state of async workflows? What is \"state management\"?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "system-design",
+   "caching-queues-search"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -739,8 +752,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -861,8 +874,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -887,8 +900,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -913,8 +926,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -936,11 +949,12 @@
   "question": "Four calls come for the same workflow. How do you tell them apart?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "system-design",
+   "node-backend-api"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -965,8 +979,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1025,11 +1039,12 @@
   "question": "What are the workers? Where do they run?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "system-design",
+   "devops-cloud"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1129,11 +1144,12 @@
   "question": "Since you reply right away, how does the client know the final state?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "system-design",
+   "node-backend-api"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1277,11 +1293,11 @@
   "question": "What does the POST method do?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "node-backend-api"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1303,11 +1319,11 @@
   "question": "What is the difference between POST and PATCH?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "node-backend-api"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1329,11 +1345,11 @@
   "question": "What is the difference between PATCH and PUT?",
   "short_answer": "",
   "tags": [
-   "system-design"
+   "node-backend-api"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -1541,11 +1557,11 @@
   "question": "What part of the system did you work on? What is your stack?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1568,8 +1584,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1615,11 +1631,12 @@
   "question": "What is the core logic of the product that reduces e-commerce returns?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "product-management",
+   "ai-llm-agents"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1761,8 +1778,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1808,11 +1825,11 @@
   "question": "What growth or change do you want in your next role?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1832,11 +1849,11 @@
   "question": "How are you applying for product roles?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -1887,11 +1904,12 @@
   "question": "What is the scale of your product?",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "behavioral-hr",
+   "system-design"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -1899,7 +1917,12 @@
    "node-backend-api",
    "security-auth"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "AWS Well-Architected Framework",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+   }
+  ],
   "long": "2026-11-30-full-stack-engineer/long/2026-11-30-full-stack-engineer-long.md#cross-question-1-what-is-the-scale-of-your-product",
   "quick": "2026-11-30-full-stack-engineer/quick/2026-11-30-full-stack-engineer-quick.md"
  },
@@ -1912,11 +1935,12 @@
   "question": "Explain how you improved API response time.",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "node-backend-api",
+   "caching-queues-search"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -1924,7 +1948,12 @@
    "node-backend-api",
    "security-auth"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "OpenAPI specification",
+    "url": "https://swagger.io/specification/"
+   }
+  ],
   "long": "2026-11-30-full-stack-engineer/long/2026-11-30-full-stack-engineer-long.md#cross-question-2-explain-how-you-improved-api-response-time",
   "quick": "2026-11-30-full-stack-engineer/quick/2026-11-30-full-stack-engineer-quick.md"
  },
@@ -2100,11 +2129,12 @@
   "question": "Write a retry utility for client synchronization. How are retries, errors and delays handled?",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript",
+   "node-backend-api"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2125,11 +2155,12 @@
   "question": "Library vs framework?",
   "short_answer": "",
   "tags": [
+   "javascript-typescript",
    "react-nextjs-frontend"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2153,8 +2184,8 @@
    "react-nextjs-frontend"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2178,8 +2209,8 @@
    "react-nextjs-frontend"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2203,8 +2234,8 @@
    "react-nextjs-frontend"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2252,11 +2283,11 @@
   "question": "Define blocking and non-blocking.",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2277,11 +2308,11 @@
   "question": "How do you do a compute-heavy task without blocking?",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2302,11 +2333,11 @@
   "question": "Without threads, how do you pause a huge task, let others run, and resume later?",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2327,11 +2358,11 @@
   "question": "How does context switching work in a purely single-threaded environment?",
   "short_answer": "",
   "tags": [
-   "react-nextjs-frontend"
+   "javascript-typescript"
   ],
-  "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -2378,11 +2409,11 @@
   "question": "You said you want to give back through entrepreneurship and mentorship. What does that mean?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2402,11 +2433,11 @@
   "question": "You stayed one year at two companies. Why did you leave?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2426,11 +2457,11 @@
   "question": "Describe your journey in your current company over three years.",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2450,11 +2481,12 @@
   "question": "Where does your role sit between the technical team and product? Who is responsible for delivery on spec, quality and time? What KPIs?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "engineering-leadership",
+   "product-management"
   ],
   "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2482,8 +2514,8 @@
    "engineering-leadership"
   ],
   "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2503,11 +2535,11 @@
   "question": "Tell me about your side venture. Why not go all in?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2527,11 +2559,11 @@
   "question": "Apart from education, what attracted you to our company?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2551,11 +2583,11 @@
   "question": "Who are your mentors?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2601,11 +2633,11 @@
   "question": "What are your salary expectations?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2625,11 +2657,11 @@
   "question": "What questions do you have for me?\" (and the answer to \"what background does the role need?\")",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2649,18 +2681,23 @@
   "question": "Are you talking to other companies? Any offers?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
    "product-management",
    "behavioral-hr"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Handling a salary negotiation",
+    "url": "https://hbr.org/2014/04/15-rules-for-negotiating-a-job-offer"
+   }
+  ],
   "long": "2026-11-24-startup-cto/long/2026-11-24-startup-cto-long.md#cross-question-12-are-you-talking-to-other-companies-any-offers",
   "quick": "2026-11-24-startup-cto/quick/2026-11-24-startup-cto-quick.md"
  },
@@ -2673,11 +2710,11 @@
   "question": "Is the process very stressful? How many rounds?",
   "short_answer": "",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -2796,8 +2833,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -2817,11 +2854,12 @@
   "question": "Are you sending news alerts or stock alerts?\" / \"How do you pull news and social data?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "product-management",
+   "system-design"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -2901,8 +2939,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -3168,8 +3206,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -3244,11 +3282,12 @@
   "question": "Were you a founding engineer or a founding product manager?",
   "short_answer": "",
   "tags": [
-   "behavioral-hr"
+   "behavioral-hr",
+   "product-management"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3270,8 +3309,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3293,8 +3332,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3341,8 +3380,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3364,8 +3403,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3387,8 +3426,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3410,8 +3449,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3430,11 +3469,12 @@
   "question": "Explain the company in layman's words. What are its key products?",
   "short_answer": "",
   "tags": [
-   "behavioral-hr"
+   "behavioral-hr",
+   "product-management"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3456,8 +3496,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3479,8 +3519,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3559,8 +3599,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3582,8 +3622,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -3637,18 +3677,23 @@
   "question": "Intro, and \"what do you know about our company?",
   "short_answer": "",
   "tags": [
-   "ai-llm-agents"
+   "behavioral-hr"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "caching-queues-search",
    "databases-sql"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Tell me about yourself: how to answer",
+    "url": "https://www.themuse.com/advice/how-to-answer-tell-me-about-yourself"
+   }
+  ],
   "long": "2026-10-17-ai-engineer/long/2026-10-17-ai-engineer-long.md#cross-question-1-intro-and-what-do-you-know-about-our-company",
   "quick": "2026-10-17-ai-engineer/quick/2026-10-17-ai-engineer-quick.md"
  },
@@ -3720,11 +3765,12 @@
   "question": "Are you scraping data? How does the data get into the system?",
   "short_answer": "",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "caching-queues-search"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -3747,8 +3793,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -3825,11 +3871,12 @@
   "question": "Why do we embed data, and where do we keep it?",
   "short_answer": "",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "databases-sql"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -3852,8 +3899,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -3873,11 +3920,12 @@
   "question": "You cut response time from 1.5s to 0.5s. How?",
   "short_answer": "",
   "tags": [
-   "ai-llm-agents"
+   "caching-queues-search",
+   "node-backend-api"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "caching-queues-search",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -4073,17 +4121,22 @@
   "question": "Give me a quick intro, not the whole resume.",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
    "ai-llm-agents"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Tell me about yourself: how to answer",
+    "url": "https://www.themuse.com/advice/how-to-answer-tell-me-about-yourself"
+   }
+  ],
   "long": "2026-10-16-ai-product-manager/long/2026-10-16-ai-product-manager-long.md#cross-question-1-give-me-a-quick-intro-not-the-whole-resume",
   "quick": "2026-10-16-ai-product-manager/quick/2026-10-16-ai-product-manager-quick.md"
  },
@@ -4184,8 +4237,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4204,11 +4257,12 @@
   "question": "Case: \"A clinic has 40 slots and about 25% are lost to no-shows. Operations wants a WhatsApp chatbot. What is your approach?",
   "short_answer": "",
   "tags": [
-   "product-management"
+   "product-management",
+   "ai-llm-agents"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4230,8 +4284,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4253,8 +4307,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4276,8 +4330,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4329,8 +4383,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4409,11 +4463,12 @@
   "question": "What does 95 percent mean?",
   "short_answer": "Outcome definition, window, sample size, baseline, precision and recall, limits",
   "tags": [
-   "product-management"
+   "product-management",
+   "ai-llm-agents"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4435,8 +4490,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4505,11 +4560,12 @@
   "question": "PM or engineer?",
   "short_answer": "Engineer who owned product decisions, no formal title, building discovery habit",
   "tags": [
+   "behavioral-hr",
    "product-management"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4528,11 +4584,12 @@
   "question": "What is a back-test pitfall?",
   "short_answer": "Look-ahead and tuning to the test set. Use out-of-sample data",
   "tags": [
-   "product-management"
+   "product-management",
+   "ai-llm-agents"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4551,11 +4608,11 @@
   "question": "How to use a clear job description?",
   "short_answer": "Each line becomes a question and a story",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4574,11 +4631,12 @@
   "question": "Before a product call?",
   "short_answer": "Use the product, write three observations and one suggestion",
   "tags": [
-   "product-management"
+   "product-management",
+   "behavioral-hr"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4597,11 +4655,11 @@
   "question": "End of call question?",
   "short_answer": "What would a strong candidate show you?",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4747,11 +4805,12 @@
   "question": "How do you fill 58 percent?",
   "short_answer": "Sleeve targets, filter by sleeve and constraints, score by weighted ranks, sort, pick top N, min/max size, drop small, redistribute, check sum",
   "tags": [
-   "product-management"
+   "coding-dsa",
+   "python"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "coding-dsa",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -4771,18 +4830,24 @@
   "question": "Weights fine, picks poor: debug?",
   "short_answer": "Fix one test input. Bisect stages. Log candidates and scores. Check sort direction and nulls. Hand-calculate three. Write a failing test. Fix at the right layer",
   "tags": [
-   "product-management"
+   "engineering-practices",
+   "coding-dsa"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
    "ai-llm-agents",
    "python"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "The Practical Test Pyramid",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   }
+  ],
   "long": "2026-09-25-take-home-walkthrough-portfolio-allocation/long/2026-09-25-take-home-walkthrough-portfolio-allocation-long.md#cross-question-the-weights-look-right-but-the-chosen-instruments-are-poor-for-a-conservative-investor-how-do-you-debug",
   "quick": "2026-09-25-take-home-walkthrough-portfolio-allocation/quick/2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md"
  },
@@ -4884,11 +4949,12 @@
   "question": "Why questions from the backend?",
   "short_answer": "Versioned data. Store questionnaire, scoring and allocation versions per result, so any result can be reproduced",
   "tags": [
-   "ai-llm-agents"
+   "databases-sql",
+   "system-design"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -5340,11 +5406,12 @@
   "question": "Data source licence?",
   "short_answer": "Check commercial terms. Use a licensed vendor. Keep one adapter so you can swap",
   "tags": [
+   "product-management",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -5495,11 +5562,11 @@
   "question": "Product story?",
   "short_answer": "Alerts first on the dashboard. Cut clutter. Summariser for 10,000 documents. Add a number",
   "tags": [
-   "system-design"
+   "product-management"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -5578,11 +5645,12 @@
   "question": "What did you build?",
   "short_answer": "Two teams (data, platform), enterprise onboarding and roles, dashboards, confidence layer, latency target as acceptance criterion",
   "tags": [
-   "product-management"
+   "product-management",
+   "engineering-leadership"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -5629,8 +5697,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -5677,8 +5745,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -5700,8 +5768,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -5805,18 +5873,28 @@
   "question": "Feature gating?",
   "short_answer": "Flag decides who sees a feature. Gradual rollout, plans, kill switch, tests",
   "tags": [
-   "ai-llm-agents"
+   "devops-cloud",
+   "engineering-practices"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "devops-cloud",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "engineering-practices",
    "devops-cloud"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "GitHub Actions",
+    "url": "https://docs.github.com/en/actions"
+   },
+   {
+    "title": "The Practical Test Pyramid",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   }
+  ],
   "long": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/long/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md#cross-question-1-what-is-feature-gating-the-call-opens-on-it",
   "quick": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/quick/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-quick.md"
  },
@@ -5829,11 +5907,11 @@
   "question": "Monorepo benefits?",
   "short_answer": "One source of truth, atomic changes, reuse, consistent tooling, easy refactors",
   "tags": [
-   "ai-llm-agents"
+   "engineering-practices"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -5842,8 +5920,8 @@
   ],
   "refs": [
    {
-    "title": "Model Context Protocol",
-    "url": "https://modelcontextprotocol.io/"
+    "title": "monorepo.tools",
+    "url": "https://monorepo.tools/"
    }
   ],
   "long": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/long/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md#cross-question-2-what-is-the-advantage-of-a-monorepo",
@@ -5858,18 +5936,23 @@
   "question": "Monorepo costs?",
   "short_answer": "Build time, coarse access, large repository, best with one language",
   "tags": [
-   "ai-llm-agents"
+   "engineering-practices"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "engineering-practices",
    "devops-cloud"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "monorepo.tools",
+    "url": "https://monorepo.tools/"
+   }
+  ],
   "long": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/long/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md#cross-question-2-what-is-the-advantage-of-a-monorepo",
   "quick": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/quick/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-quick.md"
  },
@@ -5885,8 +5968,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -5937,18 +6020,24 @@
   "question": "Hand-written code share?",
   "short_answer": "Under five percent, but I design, review and test everything. Give results",
   "tags": [
+   "engineering-practices",
    "ai-llm-agents"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "engineering-practices",
    "devops-cloud"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "The Practical Test Pyramid",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   }
+  ],
   "long": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/long/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md#cross-question-4-how-much-of-your-work-do-agents-do-today-what-is-your-pipeline-and-where-do-you-review",
   "quick": "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo/quick/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-quick.md"
  },
@@ -6000,11 +6089,12 @@
   "question": "How to allow safely?",
   "short_answer": "Draft only, human applies, read-only access, approvals in the pipeline",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "security-auth"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -6109,18 +6199,23 @@
   "question": "Start from tests or spec?",
   "short_answer": "Spec first. Tests confirm",
   "tags": [
-   "node-backend-api"
+   "engineering-practices"
   ],
-  "primary_tag": "node-backend-api",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "node-backend-api",
    "python",
    "engineering-practices"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "The Practical Test Pyramid",
+    "url": "https://martinfowler.com/articles/practical-test-pyramid.html"
+   }
+  ],
   "long": "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing/long/2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-long.md#what-to-improve-from-this-interview",
   "quick": "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing/quick/2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-quick.md"
  },
@@ -6167,8 +6262,8 @@
    "node-backend-api"
   ],
   "primary_tag": "node-backend-api",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "node-backend-api",
@@ -6245,8 +6340,8 @@
    "node-backend-api"
   ],
   "primary_tag": "node-backend-api",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "node-backend-api",
@@ -6266,11 +6361,12 @@
   "question": "Money handling?",
   "short_answer": "Integer cents, round at defined points",
   "tags": [
-   "node-backend-api"
+   "node-backend-api",
+   "databases-sql"
   ],
   "primary_tag": "node-backend-api",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "node-backend-api",
@@ -6513,8 +6609,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -6670,11 +6766,12 @@
   "question": "Next round?",
   "short_answer": "Whiteboard design from a use case, pseudo-code, first principles. No coding task",
   "tags": [
-   "ai-llm-agents"
+   "behavioral-hr",
+   "system-design"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -6724,11 +6821,11 @@
   "question": "What did you build?",
   "short_answer": "Dashboards, white-label products, APIs on top of the data team's pipeline. Be precise",
   "tags": [
-   "engineering-leadership"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -6812,11 +6909,11 @@
   "question": "Pipeline data quality?",
   "short_answer": "Weight sources by trust, user-adjustable. Plus anomaly and freshness checks",
   "tags": [
-   "engineering-leadership"
+   "system-design"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -6869,11 +6966,11 @@
   "question": "Escalation bug?",
   "short_answer": "Percent change on tiny counts. Fix: minimum volume, normalize against history",
   "tags": [
-   "engineering-leadership"
+   "system-design"
   ],
-  "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -7241,8 +7338,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -7417,11 +7514,12 @@
   "question": "Why not paste into a chatbot?",
   "short_answer": "Automation, own data, ranking, schedule, delivery, audit",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "product-management"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -7442,11 +7540,12 @@
   "question": "Do not know Keras?",
   "short_answer": "Say not used, say what it is, say what you did use",
   "tags": [
+   "behavioral-hr",
    "ai-llm-agents"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -7790,8 +7889,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -7813,8 +7912,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -7841,8 +7940,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -8068,11 +8167,12 @@
   "question": "What is your personal contribution?",
   "short_answer": "Two concrete examples with outcomes. Not a list of ceremonies",
   "tags": [
-   "engineering-leadership"
+   "engineering-leadership",
+   "behavioral-hr"
   ],
   "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -8151,8 +8251,8 @@
    "engineering-leadership"
   ],
   "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -8174,8 +8274,8 @@
    "engineering-leadership"
   ],
   "primary_tag": "engineering-leadership",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-leadership",
@@ -8366,8 +8466,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8388,8 +8488,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8458,8 +8558,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8509,8 +8609,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8531,8 +8631,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8553,8 +8653,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8606,8 +8706,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr"
@@ -8786,11 +8886,12 @@
   "question": "Control token spend across teams?",
   "short_answer": "Per-team keys, quotas, a gateway that logs and enforces",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "devops-cloud"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -8876,11 +8977,12 @@
   "question": "Too many logs for a model?",
   "short_answer": "Cluster templates with counts, top errors, few slow traces, anomaly summaries",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "devops-cloud"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -8937,11 +9039,11 @@
   "question": "Where do ideas come from?",
   "short_answer": "Anyone proposes, reviews with manager and architect, owns it if aligned",
   "tags": [
-   "ai-llm-agents"
+   "engineering-leadership"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-leadership",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -9085,8 +9187,8 @@
    "javascript-typescript"
   ],
   "primary_tag": "javascript-typescript",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "javascript-typescript",
@@ -9144,8 +9246,8 @@
    "javascript-typescript"
   ],
   "primary_tag": "javascript-typescript",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "javascript-typescript",
@@ -9515,11 +9617,12 @@
   "question": "Notable problem?",
   "short_answer": "One-sentence problem, then decision, then result with a number",
   "tags": [
+   "behavioral-hr",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9570,11 +9673,12 @@
   "question": "How to build one?",
   "short_answer": "Module federation, single-spa, web components, iframes, edge composition",
   "tags": [
+   "react-nextjs-frontend",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9594,11 +9698,12 @@
   "question": "Drawbacks?",
   "short_answer": "Duplicate libraries, shared state and styling, harder testing",
   "tags": [
+   "react-nextjs-frontend",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9618,11 +9723,12 @@
   "question": "When avoid?",
   "short_answer": "Small team or small product",
   "tags": [
+   "react-nextjs-frontend",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9679,11 +9785,11 @@
   "question": "Exact vs fuzzy?",
   "short_answer": "Term and match queries, `fuzziness`, analyzers",
   "tags": [
-   "system-design"
+   "caching-queues-search"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "caching-queues-search",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9762,11 +9868,12 @@
   "question": "Same name, different thing?",
   "short_answer": "Contextual relevance model or reranker, plus entity disambiguation",
   "tags": [
-   "system-design"
+   "caching-queues-search",
+   "ai-llm-agents"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "caching-queues-search",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -9826,8 +9933,8 @@
    "coding-dsa"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -9859,8 +9966,8 @@
    "coding-dsa"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -9888,8 +9995,8 @@
    "coding-dsa"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -9912,8 +10019,8 @@
    "coding-dsa"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -9969,11 +10076,11 @@
   "question": "Box model?",
   "short_answer": "Content, padding, border, margin. `border-box` makes width include padding and border",
   "tags": [
-   "coding-dsa"
+   "react-nextjs-frontend"
   ],
-  "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -10252,11 +10359,11 @@
   "question": "Status codes?",
   "short_answer": "201 created, 401 bad token, 403 wrong owner, 422 bad body",
   "tags": [
-   "python"
+   "node-backend-api"
   ],
-  "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -10265,7 +10372,12 @@
    "databases-sql",
    "security-auth"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "MDN HTTP status codes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+   }
+  ],
   "long": "2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth/long/2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-long.md#a-strong-solution-about-50-lines",
   "quick": "2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth/quick/2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-quick.md"
  },
@@ -10863,8 +10975,8 @@
    "system-design"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -11231,11 +11343,12 @@
   "question": "Scheduled sync vs live API calls?",
   "short_answer": "Sync: fast, one failing tool does not break the page, controlled rate limits, keeps history, one schema. Live: freshest but slow and rate-limited. Add a \"Refresh now\" button",
   "tags": [
-   "engineering-practices"
+   "system-design",
+   "caching-queues-search"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -11256,11 +11369,12 @@
   "question": "Map vendor data to your model?",
   "short_answer": "`external_accounts` table, match by email, manual override. Sync the members list so missed employees are flagged. Normalize model names. Prices in a `model_prices` table",
   "tags": [
-   "engineering-practices"
+   "databases-sql",
+   "node-backend-api"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -11268,7 +11382,12 @@
    "databases-sql",
    "ai-llm-agents"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "MDN server-sent events",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+   }
+  ],
   "long": "2026-07-16-ai-assisted-coding-usage-dashboard/long/2026-07-16-ai-assisted-coding-usage-dashboard-long.md#cross-question-3-how-does-the-vendors-data-map-into-your-data-model",
   "quick": "2026-07-16-ai-assisted-coding-usage-dashboard/quick/2026-07-16-ai-assisted-coding-usage-dashboard-quick.md"
  },
@@ -11388,8 +11507,8 @@
    "react-nextjs-frontend"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -11649,8 +11768,8 @@
    "react-nextjs-frontend"
   ],
   "primary_tag": "react-nextjs-frontend",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "react-nextjs-frontend",
@@ -12115,11 +12234,11 @@
   "question": "Growth across companies?",
   "short_answer": "Only engineer, five-person team for 200 merchants, second employee to 100+ clients",
   "tags": [
-   "ai-llm-agents"
+   "behavioral-hr"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -12139,11 +12258,11 @@
   "question": "Team structure?",
   "short_answer": "Data team and platform team. Sprints. Client meetings. Product plus tech",
   "tags": [
-   "ai-llm-agents"
+   "engineering-leadership"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-leadership",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -12220,18 +12339,24 @@
   "question": "Why does the role exist?",
   "short_answer": "Pilots become production: SLAs, reliability, millions of items",
   "tags": [
-   "ai-llm-agents"
+   "behavioral-hr",
+   "engineering-leadership"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "product-management",
    "behavioral-hr"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Google SRE book",
+    "url": "https://sre.google/sre-book/table-of-contents/"
+   }
+  ],
   "long": "2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production/long/2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-long.md#why-the-role-exists",
   "quick": "2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production/quick/2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-quick.md"
  },
@@ -12502,8 +12627,8 @@
    "ai-llm-agents"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -12523,18 +12648,24 @@
   "question": "Why hybrid search?",
   "short_answer": "Keywords catch names and tickers, vectors catch meaning",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "caching-queues-search"
   ],
   "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "coding-dsa",
    "python"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Elasticsearch reference",
+    "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html"
+   }
+  ],
   "long": "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element/long/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-long.md#cross-question-4-how-do-you-create-chunks-and-vector-context",
   "quick": "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element/quick/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-quick.md"
  },
@@ -12604,18 +12735,23 @@
   "question": "Why sort in the coding problem?",
   "short_answer": "Cheapest group to raise is the closest smaller values",
   "tags": [
-   "ai-llm-agents"
+   "coding-dsa"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "coding-dsa",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
    "coding-dsa",
    "python"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "NeetCode roadmap",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
   "long": "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element/long/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-long.md#a-strong-approach-say-it-before-coding",
   "quick": "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element/quick/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-quick.md"
  },
@@ -12659,11 +12795,12 @@
   "question": "Stuck in coding?",
   "short_answer": "Work an example by hand, name the invariant, ask for a hint after five minutes",
   "tags": [
-   "ai-llm-agents"
+   "coding-dsa",
+   "behavioral-hr"
   ],
-  "primary_tag": "ai-llm-agents",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "coding-dsa",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "ai-llm-agents",
@@ -12810,8 +12947,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -12952,8 +13089,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -13167,11 +13304,13 @@
   "question": "Find the lag?",
   "short_answer": "OpenTelemetry tracing, middleware timing, `cProfile`, `py-spy`, slow query log",
   "tags": [
-   "python"
+   "python",
+   "node-backend-api",
+   "devops-cloud"
   ],
   "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -13179,7 +13318,12 @@
    "ai-llm-agents",
    "node-backend-api"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "GitHub Actions",
+    "url": "https://docs.github.com/en/actions"
+   }
+  ],
   "long": "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals/long/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-long.md#cross-question-4-how-do-you-find-where-the-lag-is-and-how-in-python",
   "quick": "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals/quick/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-quick.md"
  },
@@ -13276,11 +13420,11 @@
   "question": "Reconciliation?",
   "short_answer": "Diff old and new tree. Same type and position updates. Different type or key remounts and resets state",
   "tags": [
-   "python"
+   "react-nextjs-frontend"
   ],
-  "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -13373,11 +13517,12 @@
   "question": "Bundle down 40%?",
   "short_answer": "Analyzer, named imports, tree shaking, dynamic import, code splitting, lazy images, budget in CI",
   "tags": [
-   "python"
+   "react-nextjs-frontend",
+   "devops-cloud"
   ],
-  "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -13385,7 +13530,16 @@
    "ai-llm-agents",
    "node-backend-api"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Docker documentation",
+    "url": "https://docs.docker.com/"
+   },
+   {
+    "title": "GitHub Actions",
+    "url": "https://docs.github.com/en/actions"
+   }
+  ],
   "long": "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals/long/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-long.md#cross-question-5-you-cut-the-bundle-size-by-40-percent-how",
   "quick": "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals/quick/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-quick.md"
  },
@@ -13558,11 +13712,12 @@
   "question": "Move C before B?",
   "short_answer": "Created date cannot express it. Use rank between neighbours",
   "tags": [
-   "engineering-practices"
+   "databases-sql",
+   "coding-dsa"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -13583,11 +13738,11 @@
   "question": "Why not `updatedAt`?",
   "short_answer": "Changes on every edit, not a position",
   "tags": [
-   "engineering-practices"
+   "databases-sql"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -13608,11 +13763,11 @@
   "question": "Order array on column?",
   "short_answer": "One write, but two places to sync on create, update, delete",
   "tags": [
-   "engineering-practices"
+   "databases-sql"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -13705,11 +13860,12 @@
   "question": "Concurrent moves?",
   "short_answer": "Server computes rank, version number for optimistic lock",
   "tags": [
-   "engineering-practices"
+   "databases-sql",
+   "node-backend-api"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -13796,11 +13952,11 @@
   "question": "UX with more time?",
   "short_answer": "Click card for detail view, icons not buttons, drag handles, search and sort",
   "tags": [
-   "engineering-practices"
+   "react-nextjs-frontend"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "react-nextjs-frontend",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -13877,11 +14033,12 @@
   "question": "Hardest production issue?",
   "short_answer": "Wrong alerts hurt trust. Low-volume spikes, market hours. Cause, fix, prevention",
   "tags": [
-   "python"
+   "system-design",
+   "behavioral-hr"
   ],
-  "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -13938,11 +14095,11 @@
   "question": "Conditional edge?",
   "short_answer": "Edge whose next node is chosen from the state at run time",
   "tags": [
-   "python"
+   "ai-llm-agents"
   ],
-  "primary_tag": "python",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "python",
@@ -14655,18 +14812,23 @@
   "question": "Delivery day, work pending?",
   "short_answer": "Communicate early, cut to smallest useful release, phase behind a flag, reset expectations, fix the cause",
   "tags": [
-   "caching-queues-search"
+   "engineering-leadership"
   ],
-  "primary_tag": "caching-queues-search",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "engineering-leadership",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "caching-queues-search",
    "databases-sql",
    "system-design"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "DORA metrics",
+    "url": "https://dora.dev/"
+   }
+  ],
   "long": "2026-06-12-screening-project-deep-dive-search-and-events/long/2026-06-12-screening-project-deep-dive-search-and-events-long.md#cross-question-on-delivery-day-much-is-still-pending-and-requirements-are-not-met-what-do-you-do",
   "quick": "2026-06-12-screening-project-deep-dive-search-and-events/quick/2026-06-12-screening-project-deep-dive-search-and-events-quick.md"
  },
@@ -15180,11 +15342,12 @@
   "question": "Where to render templates?",
   "short_answer": "Validate in the API (fail fast), render in the worker (small messages, per-channel format). Pin the version. Escape variables",
   "tags": [
-   "system-design"
+   "system-design",
+   "caching-queues-search"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -15282,11 +15445,12 @@
   "question": "Opt-outs and annoyance?",
   "short_answer": "Check preferences at accept and at send. Dedupe, digests, per-user caps. Measure opt-out rate",
   "tags": [
-   "system-design"
+   "system-design",
+   "product-management"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -15448,11 +15612,12 @@
   "question": "Old sites after the change?",
   "short_answer": "Additive only, `schemaVersion`, renderer reads both or upcasts on read, upgrade on save, expand then contract. Old data stays in old shape",
   "tags": [
+   "databases-sql",
    "engineering-practices"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "databases-sql",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15616,11 +15781,12 @@
   "question": "Why a plan file?",
   "short_answer": "Context is the skill. Small chats, written handoff, teammates or new sessions continue from the next unchecked task",
   "tags": [
+   "ai-llm-agents",
    "engineering-practices"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15737,11 +15903,12 @@
   "question": "What makes a good plan?",
   "short_answer": "Research, approach, an alternative with why not, then tasks. Same session for research and plan. Commit it with the ticket",
   "tags": [
+   "ai-llm-agents",
    "engineering-practices"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15787,11 +15954,12 @@
   "question": "New bottlenecks?",
   "short_answer": "Product detail and design upstream, merge request review downstream, estimation, loss of code control",
   "tags": [
-   "engineering-practices"
+   "engineering-practices",
+   "engineering-leadership"
   ],
   "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15859,8 +16027,8 @@
    "engineering-practices"
   ],
   "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15919,8 +16087,8 @@
    "engineering-practices"
   ],
   "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -15952,8 +16120,8 @@
    "engineering-practices"
   ],
   "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -16110,18 +16278,23 @@
   "question": "Node blocking?",
   "short_answer": "Heavy CPU blocks the loop. Use workers",
   "tags": [
-   "engineering-practices"
+   "javascript-typescript"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "javascript-typescript",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
    "javascript-typescript",
    "databases-sql"
   ],
-  "refs": [],
+  "refs": [
+   {
+    "title": "Node.js API docs",
+    "url": "https://nodejs.org/docs/latest/api/"
+   }
+  ],
   "long": "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps/long/2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-long.md#cross-question-nodejs-fundamentals",
   "quick": "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps/quick/2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-quick.md"
  },
@@ -16134,11 +16307,11 @@
   "question": "Do not know a tool?",
   "short_answer": "Say what you know, the problem it solves, how you would learn",
   "tags": [
-   "engineering-practices"
+   "behavioral-hr"
   ],
-  "primary_tag": "engineering-practices",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "engineering-practices",
@@ -16192,11 +16365,12 @@
   "question": "Why check all before recording?",
   "short_answer": "Otherwise a rejected request still uses quota in earlier rules",
   "tags": [
-   "coding-dsa"
+   "coding-dsa",
+   "node-backend-api"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -16369,11 +16543,12 @@
   "question": "Concurrency?",
   "short_answer": "Check and record must be atomic. In JS one process is already serial. Across servers use a Lua script or lock. Combine rule checks in one script",
   "tags": [
-   "coding-dsa"
+   "coding-dsa",
+   "caching-queues-search"
   ],
   "primary_tag": "coding-dsa",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "coding-dsa",
@@ -16488,11 +16663,12 @@
   "question": "What did you build?",
   "short_answer": "One plain sentence plus a public demo, say what you built",
   "tags": [
+   "behavioral-hr",
    "product-management"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16514,8 +16690,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16571,8 +16747,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16599,8 +16775,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16622,8 +16798,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16702,11 +16878,12 @@
   "question": "Samples?",
   "short_answer": "Send public links the same day with a note on your part",
   "tags": [
-   "product-management"
+   "product-management",
+   "behavioral-hr"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16725,11 +16902,11 @@
   "question": "Next round?",
   "short_answer": "Business partner, communication not technology",
   "tags": [
-   "product-management"
+   "behavioral-hr"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16748,17 +16925,26 @@
   "question": "A founder describes a new platform (artists subscribe, upload art, art shows on public screens). \"How would you execute it? What ideas would you add?\" Follow-up: a written phased plan.",
   "short_answer": "ask first (goal, budget, first venue), name the risks (moderation, screen reliability, proving value), then give a phased plan with demos and time ranges and a few product ideas.",
   "tags": [
-   "product-management"
+   "product-management",
+   "system-design"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
    "system-design"
   ],
   "refs": [
+   {
+    "title": "AWS Well-Architected Framework",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+   },
+   {
+    "title": "Google SRE book",
+    "url": "https://sre.google/sre-book/table-of-contents/"
+   },
    {
     "title": "Aha! product roadmap guide",
     "url": "https://www.aha.io/roadmapping/guide/product-roadmap"
@@ -16815,8 +17001,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16838,8 +17024,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16861,8 +17047,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16923,11 +17109,11 @@
   "question": "Screens offline?",
   "short_answer": "Player pulls playlist, caches it, sends heartbeat",
   "tags": [
-   "product-management"
+   "system-design"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16946,11 +17132,12 @@
   "question": "Count QR scans?",
   "short_answer": "Tracked redirect link, then forward to the artist site",
   "tags": [
-   "product-management"
+   "system-design",
+   "node-backend-api"
   ],
-  "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16972,8 +17159,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -16995,8 +17182,8 @@
    "product-management"
   ],
   "primary_tag": "product-management",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "product-management",
@@ -17103,8 +17290,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -17126,8 +17313,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -17174,8 +17361,8 @@
    "behavioral-hr"
   ],
   "primary_tag": "behavioral-hr",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "behavioral-hr",
@@ -17435,11 +17622,12 @@
   "question": "What is stable vs live?",
   "short_answer": "Pre-market and long-term alerts stable. Immediate sentiment and prices live",
   "tags": [
-   "system-design"
+   "system-design",
+   "ai-llm-agents"
   ],
   "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",
@@ -17485,11 +17673,12 @@
   "question": "Summarize 30,000 documents?",
   "short_answer": "Rank, batch 100 to 200, summarize, summarize the summaries",
   "tags": [
+   "ai-llm-agents",
    "system-design"
   ],
-  "primary_tag": "system-design",
-  "tag_source": "inherited",
-  "needs_review": true,
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
   "tag_scores": {},
   "guide_tags": [
    "system-design",

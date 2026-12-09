@@ -1,1 +1,665 @@
-{"_note": "Manual tag fixes. Key = question id from questions.json (guide-folder#NN). Value = list of tag slugs. Overrides win over keyword tagging."}
+{
+ "_note": "Manual tag fixes. Key = question id from questions.json (guide-folder#NN). Value = list of tag slugs. Overrides win over keyword tagging.",
+ "2026-12-04-front-end-deep-equal-search-bugs-and-state#01": [
+  "javascript-typescript"
+ ],
+ "2026-12-04-front-end-deep-equal-search-bugs-and-state#02": [
+  "javascript-typescript"
+ ],
+ "2026-12-04-front-end-deep-equal-search-bugs-and-state#03": [
+  "javascript-typescript"
+ ],
+ "2026-12-04-front-end-deep-equal-search-bugs-and-state#05": [
+  "react-nextjs-frontend",
+  "javascript-typescript"
+ ],
+ "2026-12-03-full-stack-ai-engineer#05": [
+  "ai-llm-agents",
+  "caching-queues-search"
+ ],
+ "2026-12-03-full-stack-ai-engineer#10": [
+  "ai-llm-agents"
+ ],
+ "2026-12-02-system-design-engineer#01": [
+  "system-design",
+  "caching-queues-search"
+ ],
+ "2026-12-02-system-design-engineer#02": [
+  "system-design"
+ ],
+ "2026-12-02-system-design-engineer#06": [
+  "system-design"
+ ],
+ "2026-12-02-system-design-engineer#07": [
+  "system-design"
+ ],
+ "2026-12-02-system-design-engineer#08": [
+  "system-design"
+ ],
+ "2026-12-02-system-design-engineer#09": [
+  "system-design",
+  "node-backend-api"
+ ],
+ "2026-12-02-system-design-engineer#10": [
+  "system-design"
+ ],
+ "2026-12-02-system-design-engineer#12": [
+  "system-design",
+  "devops-cloud"
+ ],
+ "2026-12-02-system-design-engineer#15": [
+  "system-design",
+  "node-backend-api"
+ ],
+ "2026-12-02-system-design-engineer#20": [
+  "node-backend-api"
+ ],
+ "2026-12-02-system-design-engineer#21": [
+  "node-backend-api"
+ ],
+ "2026-12-02-system-design-engineer#22": [
+  "node-backend-api"
+ ],
+ "2026-12-02-engineer-to-product-manager#01": [
+  "behavioral-hr"
+ ],
+ "2026-12-02-engineer-to-product-manager#02": [
+  "product-management"
+ ],
+ "2026-12-02-engineer-to-product-manager#04": [
+  "product-management",
+  "ai-llm-agents"
+ ],
+ "2026-12-02-engineer-to-product-manager#09": [
+  "product-management"
+ ],
+ "2026-12-02-engineer-to-product-manager#11": [
+  "behavioral-hr"
+ ],
+ "2026-12-02-engineer-to-product-manager#12": [
+  "behavioral-hr"
+ ],
+ "2026-11-30-full-stack-engineer#01": [
+  "behavioral-hr",
+  "system-design"
+ ],
+ "2026-11-30-full-stack-engineer#02": [
+  "node-backend-api",
+  "caching-queues-search"
+ ],
+ "2026-11-30-full-stack-engineer#08": [
+  "javascript-typescript",
+  "node-backend-api"
+ ],
+ "2026-11-30-full-stack-engineer#09": [
+  "javascript-typescript",
+  "react-nextjs-frontend"
+ ],
+ "2026-11-30-full-stack-engineer#10": [
+  "react-nextjs-frontend"
+ ],
+ "2026-11-30-full-stack-engineer#11": [
+  "react-nextjs-frontend"
+ ],
+ "2026-11-30-full-stack-engineer#12": [
+  "react-nextjs-frontend"
+ ],
+ "2026-11-30-full-stack-engineer#14": [
+  "javascript-typescript"
+ ],
+ "2026-11-30-full-stack-engineer#15": [
+  "javascript-typescript"
+ ],
+ "2026-11-30-full-stack-engineer#16": [
+  "javascript-typescript"
+ ],
+ "2026-11-30-full-stack-engineer#17": [
+  "javascript-typescript"
+ ],
+ "2026-11-24-startup-cto#01": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#02": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#03": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#04": [
+  "engineering-leadership",
+  "product-management"
+ ],
+ "2026-11-24-startup-cto#05": [
+  "engineering-leadership"
+ ],
+ "2026-11-24-startup-cto#06": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#07": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#08": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#10": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#11": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#12": [
+  "behavioral-hr"
+ ],
+ "2026-11-24-startup-cto#13": [
+  "behavioral-hr"
+ ],
+ "2026-11-13-technical-product-manager#03": [
+  "product-management"
+ ],
+ "2026-11-13-technical-product-manager#04": [
+  "product-management",
+  "system-design"
+ ],
+ "2026-11-13-technical-product-manager#07": [
+  "product-management"
+ ],
+ "2026-11-13-technical-product-manager#16": [
+  "product-management"
+ ],
+ "2026-11-02-product-manager-hr-screening#02": [
+  "behavioral-hr",
+  "product-management"
+ ],
+ "2026-11-02-product-manager-hr-screening#03": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#04": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#06": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#07": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#08": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#09": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#10": [
+  "behavioral-hr",
+  "product-management"
+ ],
+ "2026-11-02-product-manager-hr-screening#11": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#12": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#15": [
+  "behavioral-hr"
+ ],
+ "2026-11-02-product-manager-hr-screening#16": [
+  "behavioral-hr"
+ ],
+ "2026-10-17-ai-engineer#01": [
+  "behavioral-hr"
+ ],
+ "2026-10-17-ai-engineer#04": [
+  "ai-llm-agents",
+  "caching-queues-search"
+ ],
+ "2026-10-17-ai-engineer#05": [
+  "ai-llm-agents"
+ ],
+ "2026-10-17-ai-engineer#08": [
+  "ai-llm-agents",
+  "databases-sql"
+ ],
+ "2026-10-17-ai-engineer#09": [
+  "ai-llm-agents"
+ ],
+ "2026-10-17-ai-engineer#10": [
+  "caching-queues-search",
+  "node-backend-api"
+ ],
+ "2026-10-16-ai-product-manager#01": [
+  "behavioral-hr"
+ ],
+ "2026-10-16-ai-product-manager#05": [
+  "product-management"
+ ],
+ "2026-10-16-ai-product-manager#06": [
+  "product-management",
+  "ai-llm-agents"
+ ],
+ "2026-10-16-ai-product-manager#07": [
+  "product-management"
+ ],
+ "2026-10-16-ai-product-manager#08": [
+  "product-management"
+ ],
+ "2026-10-16-ai-product-manager#09": [
+  "product-management"
+ ],
+ "2026-10-16-ai-product-manager#11": [
+  "product-management"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#02": [
+  "product-management",
+  "ai-llm-agents"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#03": [
+  "product-management"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#06": [
+  "behavioral-hr",
+  "product-management"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#07": [
+  "product-management",
+  "ai-llm-agents"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#08": [
+  "behavioral-hr"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#09": [
+  "product-management",
+  "behavioral-hr"
+ ],
+ "2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors#10": [
+  "behavioral-hr"
+ ],
+ "2026-09-25-take-home-walkthrough-portfolio-allocation#04": [
+  "coding-dsa",
+  "python"
+ ],
+ "2026-09-25-take-home-walkthrough-portfolio-allocation#05": [
+  "engineering-practices",
+  "coding-dsa"
+ ],
+ "2026-09-23-take-home-review-llm-guardrails-and-scaling#01": [
+  "databases-sql",
+  "system-design"
+ ],
+ "2026-09-18-screening-alert-latency-and-architecture#05": [
+  "product-management",
+  "system-design"
+ ],
+ "2026-09-18-screening-alert-latency-and-architecture#10": [
+  "product-management"
+ ],
+ "2026-09-17-product-manager-ai-products-monetization-case#02": [
+  "product-management",
+  "engineering-leadership"
+ ],
+ "2026-09-17-product-manager-ai-products-monetization-case#04": [
+  "product-management"
+ ],
+ "2026-09-17-product-manager-ai-products-monetization-case#06": [
+  "product-management"
+ ],
+ "2026-09-17-product-manager-ai-products-monetization-case#07": [
+  "product-management"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#01": [
+  "devops-cloud",
+  "engineering-practices"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#02": [
+  "engineering-practices"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#03": [
+  "engineering-practices"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#04": [
+  "ai-llm-agents"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#06": [
+  "engineering-practices",
+  "ai-llm-agents"
+ ],
+ "2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo#08": [
+  "ai-llm-agents",
+  "security-auth"
+ ],
+ "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing#01": [
+  "engineering-practices"
+ ],
+ "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing#03": [
+  "node-backend-api"
+ ],
+ "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing#06": [
+  "node-backend-api"
+ ],
+ "2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing#07": [
+  "node-backend-api",
+  "databases-sql"
+ ],
+ "2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness#04": [
+  "ai-llm-agents"
+ ],
+ "2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness#10": [
+  "behavioral-hr",
+  "system-design"
+ ],
+ "2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era#01": [
+  "behavioral-hr"
+ ],
+ "2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era#04": [
+  "system-design"
+ ],
+ "2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era#06": [
+  "system-design"
+ ],
+ "2026-08-25-ai-engineer-screen-alert-latency-story-and-designing-a-coding-agent-cli#07": [
+  "ai-llm-agents"
+ ],
+ "2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling#02": [
+  "ai-llm-agents",
+  "product-management"
+ ],
+ "2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling#03": [
+  "behavioral-hr",
+  "ai-llm-agents"
+ ],
+ "2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization#02": [
+  "product-management"
+ ],
+ "2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization#03": [
+  "product-management"
+ ],
+ "2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization#04": [
+  "product-management"
+ ],
+ "2026-08-18-engineering-manager-culture-fit-screening#01": [
+  "engineering-leadership",
+  "behavioral-hr"
+ ],
+ "2026-08-18-engineering-manager-culture-fit-screening#04": [
+  "engineering-leadership"
+ ],
+ "2026-08-18-engineering-manager-culture-fit-screening#05": [
+  "engineering-leadership"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#02": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#03": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#06": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#08": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#09": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#10": [
+  "behavioral-hr"
+ ],
+ "2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep#12": [
+  "behavioral-hr"
+ ],
+ "2026-08-12-engineering-manager-screen-ai-observability-rca-agents#05": [
+  "ai-llm-agents",
+  "devops-cloud"
+ ],
+ "2026-08-12-engineering-manager-screen-ai-observability-rca-agents#08": [
+  "ai-llm-agents",
+  "devops-cloud"
+ ],
+ "2026-08-12-engineering-manager-screen-ai-observability-rca-agents#10": [
+  "engineering-leadership"
+ ],
+ "2026-08-11-node-react-ai-fundamentals-and-work-distribution#03": [
+  "javascript-typescript"
+ ],
+ "2026-08-11-node-react-ai-fundamentals-and-work-distribution#05": [
+  "javascript-typescript"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#01": [
+  "behavioral-hr",
+  "system-design"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#03": [
+  "react-nextjs-frontend",
+  "system-design"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#04": [
+  "react-nextjs-frontend",
+  "system-design"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#05": [
+  "react-nextjs-frontend",
+  "system-design"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#07": [
+  "caching-queues-search"
+ ],
+ "2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning#10": [
+  "caching-queues-search",
+  "ai-llm-agents"
+ ],
+ "2026-07-31-coding-minimum-window-substring-and-front-end-basics#01": [
+  "coding-dsa"
+ ],
+ "2026-07-31-coding-minimum-window-substring-and-front-end-basics#02": [
+  "coding-dsa"
+ ],
+ "2026-07-31-coding-minimum-window-substring-and-front-end-basics#03": [
+  "coding-dsa"
+ ],
+ "2026-07-31-coding-minimum-window-substring-and-front-end-basics#04": [
+  "coding-dsa"
+ ],
+ "2026-07-31-coding-minimum-window-substring-and-front-end-basics#06": [
+  "react-nextjs-frontend"
+ ],
+ "2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth#04": [
+  "node-backend-api"
+ ],
+ "2026-07-16-system-design-alert-system#01": [
+  "system-design"
+ ],
+ "2026-07-16-ai-assisted-coding-usage-dashboard#02": [
+  "system-design",
+  "caching-queues-search"
+ ],
+ "2026-07-16-ai-assisted-coding-usage-dashboard#03": [
+  "databases-sql",
+  "node-backend-api"
+ ],
+ "2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts#01": [
+  "react-nextjs-frontend"
+ ],
+ "2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts#10": [
+  "react-nextjs-frontend"
+ ],
+ "2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production#02": [
+  "behavioral-hr"
+ ],
+ "2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production#03": [
+  "engineering-leadership"
+ ],
+ "2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production#06": [
+  "behavioral-hr",
+  "engineering-leadership"
+ ],
+ "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element#04": [
+  "ai-llm-agents"
+ ],
+ "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element#05": [
+  "ai-llm-agents",
+  "caching-queues-search"
+ ],
+ "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element#08": [
+  "coding-dsa"
+ ],
+ "2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element#10": [
+  "coding-dsa",
+  "behavioral-hr"
+ ],
+ "2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep#04": [
+  "behavioral-hr"
+ ],
+ "2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep#09": [
+  "behavioral-hr"
+ ],
+ "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals#04": [
+  "python",
+  "node-backend-api",
+  "devops-cloud"
+ ],
+ "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals#07": [
+  "react-nextjs-frontend"
+ ],
+ "2026-06-24-full-stack-ai-python-react-nextjs-fundamentals#10": [
+  "react-nextjs-frontend",
+  "devops-cloud"
+ ],
+ "2026-06-19-pair-programming-kanban-board-with-ai-agent#03": [
+  "databases-sql",
+  "coding-dsa"
+ ],
+ "2026-06-19-pair-programming-kanban-board-with-ai-agent#04": [
+  "databases-sql"
+ ],
+ "2026-06-19-pair-programming-kanban-board-with-ai-agent#05": [
+  "databases-sql"
+ ],
+ "2026-06-19-pair-programming-kanban-board-with-ai-agent#08": [
+  "databases-sql",
+  "node-backend-api"
+ ],
+ "2026-06-19-pair-programming-kanban-board-with-ai-agent#11": [
+  "react-nextjs-frontend"
+ ],
+ "2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline#01": [
+  "system-design",
+  "behavioral-hr"
+ ],
+ "2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline#03": [
+  "ai-llm-agents"
+ ],
+ "2026-06-12-screening-project-deep-dive-search-and-events#09": [
+  "engineering-leadership"
+ ],
+ "2026-05-26-system-design-notification-service#04": [
+  "system-design",
+  "caching-queues-search"
+ ],
+ "2026-05-26-system-design-notification-service#07": [
+  "system-design",
+  "product-management"
+ ],
+ "2026-05-26-ai-assisted-coding-website-builder#04": [
+  "databases-sql",
+  "engineering-practices"
+ ],
+ "2026-05-22-ai-assisted-coding-feature-flags#01": [
+  "ai-llm-agents",
+  "engineering-practices"
+ ],
+ "2026-05-22-ai-assisted-coding-feature-flags#05": [
+  "ai-llm-agents",
+  "engineering-practices"
+ ],
+ "2026-05-22-ai-assisted-coding-feature-flags#07": [
+  "engineering-practices",
+  "engineering-leadership"
+ ],
+ "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps#01": [
+  "engineering-practices"
+ ],
+ "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps#03": [
+  "engineering-practices"
+ ],
+ "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps#04": [
+  "engineering-practices"
+ ],
+ "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps#09": [
+  "javascript-typescript"
+ ],
+ "2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps#10": [
+  "behavioral-hr"
+ ],
+ "2026-05-20-machine-coding-extension-multi-window-rate-limiter#01": [
+  "coding-dsa",
+  "node-backend-api"
+ ],
+ "2026-05-20-machine-coding-extension-multi-window-rate-limiter#07": [
+  "coding-dsa",
+  "caching-queues-search"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#01": [
+  "behavioral-hr",
+  "product-management"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#02": [
+  "product-management"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#04": [
+  "product-management"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#05": [
+  "product-management"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#06": [
+  "product-management"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#09": [
+  "product-management",
+  "behavioral-hr"
+ ],
+ "2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline#10": [
+  "behavioral-hr"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#00": [
+  "product-management",
+  "system-design"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#02": [
+  "product-management"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#03": [
+  "product-management"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#04": [
+  "product-management"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#06": [
+  "system-design"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#07": [
+  "system-design",
+  "node-backend-api"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#08": [
+  "product-management"
+ ],
+ "2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan#09": [
+  "product-management"
+ ],
+ "2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project#03": [
+  "behavioral-hr"
+ ],
+ "2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project#04": [
+  "behavioral-hr"
+ ],
+ "2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project#06": [
+  "behavioral-hr"
+ ],
+ "2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture#04": [
+  "system-design",
+  "ai-llm-agents"
+ ],
+ "2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture#06": [
+  "ai-llm-agents",
+  "system-design"
+ ]
+}

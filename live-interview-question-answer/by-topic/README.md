@@ -4,22 +4,22 @@ Same guides as the main list, sorted by technology. Pick a topic to see every qu
 
 | Topic | Questions | Interviews | Reference links |
 |---|---|---|---|
-| [Python](python.md) | 20 | 10 | 5 |
+| [Python](python.md) | 16 | 11 | 5 |
 | [PHP and Laravel](php-laravel.md) | 0 | 0 | 4 |
-| [JavaScript and TypeScript](javascript-typescript.md) | 23 | 11 | 4 |
-| [React, Next.js and front end](react-nextjs-frontend.md) | 42 | 9 | 6 |
-| [Backend and API design](node-backend-api.md) | 43 | 16 | 5 |
-| [Databases and SQL](databases-sql.md) | 50 | 25 | 6 |
-| [Caching, queues and search](caching-queues-search.md) | 87 | 30 | 6 |
-| [System design](system-design.md) | 51 | 18 | 5 |
-| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 148 | 35 | 6 |
-| [Cloud, Docker and CI/CD](devops-cloud.md) | 30 | 19 | 5 |
-| [Engineering practices and testing](engineering-practices.md) | 30 | 10 | 5 |
-| [Security and authentication](security-auth.md) | 28 | 18 | 5 |
-| [Coding rounds and algorithms](coding-dsa.md) | 16 | 7 | 3 |
-| [Product and business](product-management.md) | 91 | 23 | 4 |
-| [Behavioral, HR and career story](behavioral-hr.md) | 61 | 17 | 3 |
-| [Engineering leadership and incidents](engineering-leadership.md) | 21 | 4 | 3 |
+| [JavaScript and TypeScript](javascript-typescript.md) | 34 | 12 | 4 |
+| [React, Next.js and front end](react-nextjs-frontend.md) | 39 | 10 | 6 |
+| [Backend and API design](node-backend-api.md) | 56 | 20 | 5 |
+| [Databases and SQL](databases-sql.md) | 59 | 27 | 6 |
+| [Caching, queues and search](caching-queues-search.md) | 97 | 32 | 6 |
+| [System design](system-design.md) | 56 | 24 | 5 |
+| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 145 | 36 | 6 |
+| [Cloud, Docker and CI/CD](devops-cloud.md) | 36 | 20 | 5 |
+| [Engineering practices and testing](engineering-practices.md) | 27 | 13 | 5 |
+| [Security and authentication](security-auth.md) | 29 | 18 | 5 |
+| [Coding rounds and algorithms](coding-dsa.md) | 20 | 8 | 3 |
+| [Product and business](product-management.md) | 87 | 25 | 4 |
+| [Behavioral, HR and career story](behavioral-hr.md) | 94 | 27 | 3 |
+| [Engineering leadership and incidents](engineering-leadership.md) | 14 | 8 | 3 |
 
 ## Guides and their tags
 
