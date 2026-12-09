@@ -141,3 +141,65 @@ function addStatic() {
 **Note:** Static variable **ek request tak hi** yaad rehta hai. Page reload / nayi request = reset. Permanent chahiye to DB / session / cache use karo.
 
 **Yaad rakho:** static = "yaad rakhne wala local variable". Global = "sab ke liye khula variable".
+
+---
+
+## Q3. `self::` vs `$this` — kab kaunsa use karein?
+
+**Short answer:**
+- `$this` = **current object** (instance). Object ka data/method chahiye to.
+- `self::` = **current class** (object nahi). Static property/method/constant chahiye to.
+
+### Why
+- Object ka apna data (name, age) har object me alag hota hai → `$this`.
+- Class ka common data (count, constant) sab objects ka same hota hai → `self::`.
+
+### How (example)
+
+```php
+class User {
+    const ROLE = 'student';        // constant (class level)
+    public static int $count = 0;  // static (class level)
+    public string $name;           // normal property (object level)
+
+    public function __construct($name) {
+        $this->name = $name;       // object ka apna data
+        self::$count++;            // class ka common counter
+    }
+
+    public function info() {
+        // $this = ye object, self:: = ye class
+        return $this->name . ' - ' . self::ROLE;
+    }
+
+    public static function total() {
+        return self::$count;       // OK
+        // return $this->name;     // ERROR: static me $this nahi hota
+    }
+}
+
+$a = new User('Raj');
+$b = new User('Amit');
+echo $a->info();       // Raj - student
+echo User::total();    // 2
+```
+
+### Difference
+
+| Point | `$this` | `self::` |
+|---|---|---|
+| Kya hai | Current **object** | Current **class** |
+| Syntax | `$this->name` | `self::$count`, `self::ROLE`, `self::method()` |
+| Operator | `->` | `::` |
+| Kiske liye | Normal (non-static) property/method | static property/method, constant |
+| Static method me | **Nahi chalta** (object hi nahi) | Chalta hai |
+| Har object me | Alag value | Sab objects me same (shared) |
+| Child override | Child ka method call hota hai | Hamesha usi class ka (child ka nahi) |
+
+### Important points
+- Static method ke andar `$this` use kiya to **Error**: "Using $this when not in object context".
+- Non-static method ke andar `self::` bhi chalta hai (static/constant access ke liye).
+- `$this->staticProp` mat likho — static ko `self::$prop` se hi access karo.
+- Child class ka version chahiye (override) to `self::` ki jagah `static::` use karo (Q1).
+
+**Yaad rakho:** `$this` = "mera object", `self::` = "meri class".
