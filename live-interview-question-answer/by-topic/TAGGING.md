@@ -41,6 +41,31 @@ Tags: python, node-backend-api, databases-sql
 3. If nothing matches, the question inherits the guide's **first** tag.
 4. Each row links to the best-matching section of the long guide, the quick guide, and up to 2 reference links picked by keyword.
 
+## Machine-readable data (for Python or an AI)
+
+Every rebuild also writes:
+
+| File | Content |
+|---|---|
+| `questions.json` | One record per question: `id`, `date`, `guide`, `kind` (main/cross), `question`, `short_answer`, `tags`, `primary_tag`, `tag_source` (`keyword`, `inherited` or `override`), `needs_review`, `tag_scores`, `guide_tags`, `refs`, `long` and `quick` links |
+| `guides.json` | One record per guide: title, tags, question count, file paths |
+| `tag_overrides.json` | Manual fixes you or an AI make: `{"<question id>": ["tag", ...]}`. They win over keywords and survive rebuilds |
+
+`needs_review: true` marks questions that matched no keyword and only inherited the guide's tag. Those are the ones to judge first.
+
+Example, list questions to review:
+
+```python
+import json
+rows = json.load(open("questions.json"))
+todo = [r for r in rows if r["needs_review"]]
+print(len(todo), "to review")
+for r in todo[:5]:
+    print(r["id"], "|", r["question"], "|", r["short_answer"])
+```
+
+After judging, write the answer into `tag_overrides.json` and run `python3 build_topics.py --stats`.
+
 ## Change things
 
 | I want to... | Edit |

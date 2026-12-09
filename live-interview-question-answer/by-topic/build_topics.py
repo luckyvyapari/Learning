@@ -3,6 +3,7 @@
 
   python3 build_topics.py               # rebuild every topic page + README.md (safe to run any time)
   python3 build_topics.py --write-tags  # also add a `Tags:` line to guides that do not have one yet
+  python3 build_topics.py --stats       # rebuild and print tag statistics
   python3 build_topics.py --check       # only report problems (unknown tags, untagged guides, dead links in topics.json)
 
 How tagging works (details in TAGGING.md):
@@ -10,6 +11,9 @@ How tagging works (details in TAGGING.md):
   2. Every question is tagged by keywords (topics.json) found in the question + its short answer.
      If no keyword matches, the question inherits the guide's first tag.
   3. Each topic page lists all its questions, newest first, with links to the guide section and reference links.
+
+Also writes questions.json (one record per question with tags) and guides.json for analysis by Python or an AI.
+Manual fixes: put {"<question id>": ["tag", ...]} in tag_overrides.json; they win over keywords.
 
 Reads only the guide folders next to this script's parent. Writes only inside by-topic/.
 """
@@ -64,6 +68,10 @@ def md_cell(s, n=None):
 
 def clean_inline(s):
     return re.sub(r"\*\*|__", "", s).strip().strip('"“”')
+
+
+_ov = HERE / "tag_overrides.json"
+OVERRIDES = {k: v for k, v in json.loads(_ov.read_text()).items() if not k.startswith("_")} if _ov.exists() else {}
 
 
 def load_guides():
@@ -159,6 +167,8 @@ def parse_guide(g):
             m = re.match(r"Cross Question\s*\d+\s*[:.\-]\s*(.+)", h)
             if m:
                 entries.append(dict(kind="cross", q=clean_inline(m.group(1)), a="", anchor=a))
+    for n, e in enumerate(entries):
+        e["id"] = f"{g['name']}#{n:02d}"
     g["entries"] = entries
     g["_text"] = " ".join([g["title"], main_q, main_a] + [e["q"] + " " + e["a"] for e in entries])
     return g
@@ -174,16 +184,20 @@ def guide_tags_auto(g):
 
 
 def entry_tags(e, g):
+    """Return (tags, source, scores). source: override | keyword | inherited."""
+    ov = OVERRIDES.get(e["id"])
+    if ov:
+        return [t for t in ov if t in BY_SLUG], "override", {}
     sc = topic_scores(e["q"] + " " + e["a"])
     for s in g["tags"]:
         if s in sc:
             sc[s] += 0.6
     if not sc:
-        return [g["tags"][0]]
+        return [g["tags"][0]], "inherited", {}
     ranked = sorted(sc, key=lambda s: (-sc[s], SLUGS.index(s)))
     top = sc[ranked[0]]
     out = [s for s in ranked if sc[s] >= 0.5 * top][:3]
-    return out
+    return out, "keyword", {s: round(sc[s], 2) for s in out}
 
 
 def entry_refs(topic, e):
@@ -234,11 +248,33 @@ def main():
         return
 
     pages = defaultdict(list)
+    records = []
     for g in guides:
         for e in g["entries"]:
-            tags = entry_tags(e, g)
+            tags, source, scores = entry_tags(e, g)
+            e["_tags"] = tags
             for k, s in enumerate(tags):
                 pages[s].append((g, e, [x for x in tags if x != s]))
+            anchor = ("#" + e["anchor"]) if e["anchor"] else ""
+            records.append({
+                "id": e["id"], "date": g["date"], "guide": g["name"], "guide_title": g["title"],
+                "kind": e["kind"], "question": e["q"], "short_answer": e["a"],
+                "tags": tags, "primary_tag": tags[0], "tag_source": source, "needs_review": source == "inherited", "tag_scores": scores,
+                "guide_tags": g["tags"],
+                "refs": [{"title": r["title"], "url": r["url"]} for t in TOPICS if t["slug"] in tags for r in entry_refs(t, e)],
+                "long": f"{g['name']}/long/{g['long'].name}{anchor}", "quick": f"{g['name']}/quick/{g['quick'].name}",
+            })
+    (HERE / "questions.json").write_text(json.dumps(records, indent=1, ensure_ascii=False), encoding="utf-8")
+    (HERE / "guides.json").write_text(json.dumps([
+        {"guide": g["name"], "date": g["date"], "title": g["title"], "tags": g["tags"], "questions": len(g["entries"]),
+         "long": f"{g['name']}/long/{g['long'].name}", "quick": f"{g['name']}/quick/{g['quick'].name}"} for g in guides],
+        indent=1, ensure_ascii=False), encoding="utf-8")
+    if "--stats" in args:
+        src = Counter(r["tag_source"] for r in records)
+        print("tag source:", dict(src))
+        print("rows per primary tag:", dict(Counter(r["primary_tag"] for r in records).most_common()))
+        pair = Counter(tuple(sorted(r["tags"][:2])) for r in records if len(r["tags"]) > 1)
+        print("top tag pairs:", pair.most_common(5))
 
     for t in TOPICS:
         rows = pages.get(t["slug"], [])
