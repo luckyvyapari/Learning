@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-14. A 30-minute **talent-acquisition round after the technical rounds passed**, for a full-stack AI role in a large company's technology center. It is not technical. The recruiter explained the **process, work policies and benefit structure**, asked about **motivation, reasons for leaving, notice period, current compensation structure and other offers**, and explained how the **offer approval** and **joining** timeline work.
 
+Tags: behavioral-hr
+
 Quick version for revision: [2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep-quick.md](../quick/2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep-quick.md)
 
 This guide keeps **all numbers and names out**. It is about **how to handle the round**.

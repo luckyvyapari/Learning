@@ -2,6 +2,8 @@
 
 Quick version: [2026-11-02-product-manager-hr-screening-quick.md](../quick/2026-11-02-product-manager-hr-screening-quick.md)
 
+Tags: behavioral-hr, product-management
+
 ## Main Question
 
 > **"Tell me about your career and what you are looking for next."**

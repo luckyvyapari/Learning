@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-18. A 55-minute **first-round technical and product screening** for a full-stack engineer at an early-stage wealth-technology startup. Two interviewers (a principal engineer and a product lead). Style: **"tell me about decisions you made"**, not coding. This is the round that comes **before** the take-home in the other two guides in this series.
 
+Tags: system-design, caching-queues-search, behavioral-hr
+
 Quick version for revision: [2026-09-18-screening-alert-latency-and-architecture-quick.md](../quick/2026-09-18-screening-alert-latency-and-architecture-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

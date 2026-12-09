@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-25. Fast revision. Full explanation: [2026-09-25-take-home-walkthrough-portfolio-allocation-long.md](../long/2026-09-25-take-home-walkthrough-portfolio-allocation-long.md).
 
+Tags: product-management, ai-llm-agents, python
+
 ## Main question
 Explain the wealth-management app you built (mostly with AI), trace how funds are picked, debug it live, and say how you keep control of AI-written code.
 

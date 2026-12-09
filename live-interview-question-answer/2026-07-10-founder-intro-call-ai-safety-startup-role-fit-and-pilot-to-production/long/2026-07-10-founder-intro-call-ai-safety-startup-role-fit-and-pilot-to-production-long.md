@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-10. A 20-minute **screening call with the founder** of an early-stage **AI startup** that detects **harmful and AI-generated content** (images, video, audio and text) for community platforms. The goal was **fit**: career direction, startup comfort, and the senior engineer role. The founder then explained the company and **the interview plan**: **two rounds**, **a system design round** and **a round that codes with an AI coding agent**; **no DSA**. No coding questions were asked in this call.
 
+Tags: ai-llm-agents, product-management, behavioral-hr
+
 Quick version for revision: [2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-quick.md](../quick/2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**. Compensation and personal talk from the recording are left out on purpose.

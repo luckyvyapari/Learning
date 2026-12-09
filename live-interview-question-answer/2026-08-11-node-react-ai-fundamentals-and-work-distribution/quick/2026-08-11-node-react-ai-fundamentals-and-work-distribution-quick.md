@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-11. Fast revision. Full explanation: [2026-08-11-node-react-ai-fundamentals-and-work-distribution-long.md](../long/2026-08-11-node-react-ai-fundamentals-and-work-distribution-long.md).
 
+Tags: javascript-typescript, react-nextjs-frontend, ai-llm-agents, devops-cloud, engineering-leadership
+
 ## Main question
 Many fundamentals (Node, React, Python, Docker, Kubernetes, AI, MCP) plus one scenario: **1,000 device IDs from an API (200 per call), 5 pods, no load balancer, no duplicates. How do you distribute?**
 

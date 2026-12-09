@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-30. A 45-minute **technical screening** for an **ML / AI engineer** role in a company's AI center of excellence. The interviewer asked about the **candidate's document-summarization system** and then gave a **sliding-window coding problem** ("maximum frequency of an element after at most K increments"). He said what he really wanted to hear about: **how you build chunks and vector context**. The audio of this recording is partly unclear, so this guide covers the parts that are readable and fills the gaps with the standard answers.
 
+Tags: ai-llm-agents, coding-dsa, python
+
 Quick version for revision: [2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-quick.md](../quick/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

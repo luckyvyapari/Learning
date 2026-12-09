@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-25. An 18-minute **first technical screen** with an engineer at an **early-stage startup** (about twelve engineers, a product still being built, every engineer **owns a feature** and talks to customers). The interviewer had read the resume and skipped the introduction. Questions: **a fun or challenging problem**, **tools used**, **solo or lead**, **open-source agent tools**, **have you studied the internals of tools like Postgres, Redis and Elasticsearch**, **which AI coding tools you use and why**, and a design question: **"if you had only a model API, how would you build a coding-agent command-line tool like the ones used today?"** Tool calls, writing code and verifying were the follow-ups.
 
+Tags: ai-llm-agents, caching-queues-search, databases-sql
+
 Quick version for revision: [2026-08-25-ai-engineer-screen-alert-latency-story-and-designing-a-coding-agent-cli-quick.md](../quick/2026-08-25-ai-engineer-screen-alert-latency-story-and-designing-a-coding-agent-cli-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-15. A 15-minute **second call** with the same **non-technical founder** as the first call (see the earlier guide for the product idea and a sample phased plan: [2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-long.md](../../2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan/long/2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-long.md)). This call is **different content**: the founder asked to **see the candidate's product work**, **which AI tools he uses**, **a walkthrough of the written plan**, **how long and what monthly cost**, and **how to control screens in remote public venues**. The final round is with a business partner and is about **communication, not technology**.
 
+Tags: product-management, ai-llm-agents
+
 Quick version for revision: [2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline-quick.md](../quick/2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

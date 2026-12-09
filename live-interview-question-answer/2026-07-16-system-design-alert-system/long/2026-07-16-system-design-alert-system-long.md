@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-16. A 60-minute round for a full-stack role at a startup that sells to large companies and often **installs its software inside the customer's own cloud (on-prem)**. The interviewer asked the candidate to **present a past project** (a serverless, event-driven stock-alert system), then cross-questioned it on scale, failures, serverless and delivery.
 
+Tags: system-design, caching-queues-search, databases-sql
+
 Quick version for revision: [2026-07-16-system-design-alert-system-quick.md](../quick/2026-07-16-system-design-alert-system-quick.md)
 
 How to read this guide: every question has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

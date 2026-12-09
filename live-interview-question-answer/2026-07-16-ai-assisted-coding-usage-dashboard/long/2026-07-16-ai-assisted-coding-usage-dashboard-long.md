@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-16. A 60-minute **AI-assisted coding round**. The candidate may (and is expected to) use an AI coding tool. The task: **build a web dashboard that shows how an engineering company uses AI coding tools**, then explain the data flow and fix what the AI got wrong.
 
+Tags: engineering-practices, react-nextjs-frontend, databases-sql, ai-llm-agents
+
 Quick version for revision: [2026-07-16-ai-assisted-coding-usage-dashboard-quick.md](../quick/2026-07-16-ai-assisted-coding-usage-dashboard-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate did / what to add**.

@@ -2,6 +2,8 @@
 
 Quick version: [2026-12-02-engineer-to-product-manager-quick.md](../quick/2026-12-02-engineer-to-product-manager-quick.md)
 
+Tags: product-management, ai-llm-agents, behavioral-hr
+
 ## Main Question
 
 > **You are a full-stack engineer who wants to move into product. Show that you can own a feature from problem to measured result, explain business value in money, and grow a stuck metric.**

@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-28. A 10-minute **introductory call** with a member of the **global hiring team** of an **enterprise AI-agent platform** (companies build and deploy AI agents for customer support, call centers, chat, email, and internal processes). The role was a **deployment strategist** (a hands-on, customer-facing generalist role). The recruiter explained the company's **local-team model**, asked for a **background**, asked **why leave a company with 100+ clients**, described the role, checked **city and travel**, and listed the **three interview stages**. The candidate had **not researched the company** before the call, and said so afterwards.
 
+Tags: behavioral-hr, product-management, ai-llm-agents
+
 Quick version for revision: [2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep-quick.md](../quick/2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

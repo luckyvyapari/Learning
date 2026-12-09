@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-08. Fast revision. Full explanation and code: [2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-long.md](../long/2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-long.md).
 
+Tags: node-backend-api, python, engineering-practices
+
 ## Main question
 In an existing Express codebase with tests, build a **dynamic pricing endpoint**: demand-based, urgency-based, bulk discount, full breakdown, correct errors.
 

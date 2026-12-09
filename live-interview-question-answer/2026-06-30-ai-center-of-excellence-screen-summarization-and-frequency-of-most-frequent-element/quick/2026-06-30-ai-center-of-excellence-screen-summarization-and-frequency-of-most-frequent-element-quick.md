@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-30. Fast revision. Full explanation and code: [2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-long.md](../long/2026-06-30-ai-center-of-excellence-screen-summarization-and-frequency-of-most-frequent-element-long.md).
 
+Tags: ai-llm-agents, coding-dsa, python
+
 ## Main question
 "How do your documents reach the model? How do you create chunks and vector context?" Plus: **maximum frequency of an element after at most K increments**.
 

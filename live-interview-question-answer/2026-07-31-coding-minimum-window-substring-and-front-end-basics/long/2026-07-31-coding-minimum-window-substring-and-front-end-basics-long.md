@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-31. A 50-minute **proctored screening** (camera on, ID shown, screen shared, online editor) for a **front-end / full-stack developer** role. It was listed as a front-end interview, but about **35 minutes went to one data-structures problem** (**minimum window substring**, sliding window), and only **four short front-end questions** came at the end: semantic HTML, the box model, synchronous vs asynchronous code, Angular vs React vs Vue.
 
+Tags: coding-dsa, react-nextjs-frontend, javascript-typescript
+
 Quick version for revision: [2026-07-31-coding-minimum-window-substring-and-front-end-basics-quick.md](../quick/2026-07-31-coding-minimum-window-substring-and-front-end-basics-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

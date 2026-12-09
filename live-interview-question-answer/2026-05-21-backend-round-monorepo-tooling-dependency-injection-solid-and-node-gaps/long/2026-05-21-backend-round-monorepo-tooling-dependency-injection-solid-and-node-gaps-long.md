@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-21. A **third-round technical interview** with a company based abroad. The recording is **mostly the candidate's commentary afterwards**, not the interview itself, so this guide is built from **the topics that were reported as asked**: **a monorepo build tool (Turborepo)**, **dependency injection**, **SOLID principles**, **Node.js**, **database indexing**, plus the advice about **arrays, strings and objects** in coding rounds. The candidate said he **did not know** the monorepo tool or dependency injection, and the guide teaches **what a strong answer looks like**.
 
+Tags: engineering-practices, javascript-typescript, databases-sql
+
 Quick version for revision: [2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-quick.md](../quick/2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What to remember**.

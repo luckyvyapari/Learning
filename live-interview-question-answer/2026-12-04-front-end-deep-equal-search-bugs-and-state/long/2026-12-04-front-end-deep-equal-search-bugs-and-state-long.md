@@ -2,6 +2,8 @@
 
 Interview date: 2026-12-04. A 60-minute **front-end technical round** (senior engineer, one interviewer). Three parts: (1) **front-end stack questions** from the resume, (2) a **live JavaScript problem: write `deepEqual`**, (3) a **React code review: find the bugs in a search box**. The candidate did the concepts well and lost time on the code.
 
+Tags: react-nextjs-frontend, javascript-typescript, coding-dsa
+
 Quick version for revision: [2026-12-04-front-end-deep-equal-search-bugs-and-state-quick.md](../quick/2026-12-04-front-end-deep-equal-search-bugs-and-state-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical, with code), and **What the candidate said / what to add**.

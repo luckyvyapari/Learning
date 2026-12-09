@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-19. Fast revision. Full explanation and code: [2026-06-19-pair-programming-kanban-board-with-ai-agent-long.md](../long/2026-06-19-pair-programming-kanban-board-with-ai-agent-long.md).
 
+Tags: engineering-practices, coding-dsa, databases-sql, ai-llm-agents
+
 ## Main question
 Build a Kanban board (boards, columns, tasks, drag and drop, reorder, persistence) live with an AI agent. Approach and design count more than finishing.
 

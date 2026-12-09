@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-21. A 50-minute **first technical round** for a backend role that builds **document pipelines (RAG) for financial dashboards** in FastAPI. One interviewer. Part 1 is a **project discussion** (alerts over server-sent events, Lambda, Node versus FastAPI, AI tooling). Part 2 is **AI-assisted coding**: build a small FastAPI app with an AI tool, then add **three requirements live**: soft delete, audit trail, rate limiting.
 
+Tags: node-backend-api, databases-sql, engineering-practices, security-auth
+
 Quick version for revision: [2026-07-21-ai-assisted-coding-crud-soft-delete-audit-rate-limit-quick.md](../quick/2026-07-21-ai-assisted-coding-crud-soft-delete-audit-rate-limit-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical, with code), and **What the candidate did / what to add**.

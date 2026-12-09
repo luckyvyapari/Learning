@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-28. Fast revision. Full explanation and frameworks: [2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep-long.md](../long/2026-06-28-global-hiring-intro-call-deployment-strategist-role-process-and-case-prep-long.md).
 
+Tags: behavioral-hr, product-management, ai-llm-agents
+
 ## Main question
 "Tell me about yourself. With 100+ clients why change?" Then the role (customer-facing, hands-on, end to end) and the three stages: decomposition case, technical case with an AI tool, co-founder and CTO alignment.
 

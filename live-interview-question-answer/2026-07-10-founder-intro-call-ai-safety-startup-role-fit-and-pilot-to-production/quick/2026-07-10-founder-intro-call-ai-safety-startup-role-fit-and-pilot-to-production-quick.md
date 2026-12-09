@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-10. Fast revision. Full explanation: [2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-long.md](../long/2026-07-10-founder-intro-call-ai-safety-startup-role-fit-and-pilot-to-production-long.md).
 
+Tags: ai-llm-agents, product-management, behavioral-hr
+
 ## Main question
 A founder screens for fit: background, growth across companies, team structure, why switch, then explains the role (pilot to production) and the plan: system design round, then a round coding with an AI agent. No DSA.
 

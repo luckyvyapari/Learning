@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-07. A 25-minute **first call** with a senior engineer at a **consumer-intelligence platform** (it collects public data from social media, video and the web, analyzes it with models, and organizes it for large consumer brands). The interviewer wanted to know **the problems the candidate had solved**, then asked **what a micro-frontend is**, **how the candidate's main platform works**, **why switch**, and **Elasticsearch in depth** (exact vs fuzzy search, custom embeddings, alternatives). The candidate's own question about "the challenge in six months" got a **very good capacity-planning answer** from the interviewer, which this guide turns into a worked example.
 
+Tags: system-design, react-nextjs-frontend, caching-queues-search
+
 Quick version for revision: [2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning-quick.md](../quick/2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

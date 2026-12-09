@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-25. Fast revision. Full explanation and code: [2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-long.md](../long/2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-long.md).
 
+Tags: python, node-backend-api, caching-queues-search, databases-sql, security-auth
+
 ## Main question
 Build `POST /orders` in FastAPI in 20 minutes (validate, JWT, errors, UUID, in-memory store, publish event). Plus SQL top five customers, auth methods, Kafka vs RabbitMQ and an order-to-inventory queue design.
 

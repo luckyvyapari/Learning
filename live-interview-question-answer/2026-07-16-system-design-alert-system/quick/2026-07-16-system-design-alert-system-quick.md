@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-16. Fast revision. Full explanation, tables and SQL: [2026-07-16-system-design-alert-system-long.md](../long/2026-07-16-system-design-alert-system-long.md).
 
+Tags: system-design, caching-queues-search, databases-sql
+
 ## Main question
 "Walk us through a system you built": a **stock-alert system** (alerts every 15 minutes, on demand by date, per portfolio, with custom rules), built on **Lambda, Elasticsearch, Postgres, Redis**. Then deep cross questions.
 

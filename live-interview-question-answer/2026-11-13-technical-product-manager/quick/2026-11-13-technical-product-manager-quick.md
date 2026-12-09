@@ -2,6 +2,8 @@
 
 Full explanation: [2026-11-13-technical-product-manager-long.md](../long/2026-11-13-technical-product-manager-long.md)
 
+Tags: product-management, ai-llm-agents, system-design
+
 ## Main question
 You are the only PM in a small team. How do you handle requirements, prioritization, client-specific asks, metrics, and a PRD for a technical integration? Plus technical depth (ML vs LLM, analytics, API vs queue, retries).
 

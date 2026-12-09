@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-21. An 18-minute **screening call** for an **AI full-stack** role, run by a recruiter and a technical interviewer for a staffing-style client (cameras were off). The interviewer asked about **AI use cases**, said the first one **"looks very basic"**, asked for **anything large scale**, then moved through **Python skill, NumPy and Keras, LangChain vs LangGraph (and why one over the other), security, event streaming, horizontal and vertical scaling, UI frameworks and a monorepo**. The result was "we will submit your profile".
 
+Tags: ai-llm-agents, security-auth, system-design, caching-queues-search
+
 Quick version for revision: [2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling-quick.md](../quick/2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

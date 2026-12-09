@@ -2,6 +2,8 @@
 
 Interview date: 2026-12-03. Fast revision. Full explanation, code and tables: [2026-12-03-full-stack-ai-engineer-long.md](../long/2026-12-03-full-stack-ai-engineer-long.md).
 
+Tags: ai-llm-agents, python, security-auth, node-backend-api
+
 ## Main question
 5 to 6 AI agents (finance, hiring, HR...), role-based UI. **Multi-zone micro-frontends from day one, or one app first and split later?**
 

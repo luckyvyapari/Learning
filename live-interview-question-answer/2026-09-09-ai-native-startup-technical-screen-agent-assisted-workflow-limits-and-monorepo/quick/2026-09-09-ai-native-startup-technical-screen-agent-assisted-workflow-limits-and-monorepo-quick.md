@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-09. Fast revision. Full explanation: [2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md](../long/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-long.md).
 
+Tags: ai-llm-agents, engineering-practices, devops-cloud
+
 ## Main question
 "How much of your work do agents do? What is your pipeline? What would you not let agents do? Why a monorepo? What role do you want?"
 

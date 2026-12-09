@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-25. A 46-minute **proctored technical screening** (a hosted platform that warns you to stay on one browser tab and tracks eye movement). The interviewer said the topics were **Python, system design, software architecture, Postgres and Angular**. The candidate had six years of experience in a full-stack role (React, Node, Python), and said up front that he was **not strong in Angular**. The questions were scattered: a table-optimization question, a **FastAPI order endpoint** (20 minutes), Kafka vs RabbitMQ, Angular forms, **JWT vs API keys vs OAuth**, an **SQL top-five query**, and a **pseudo-code design for an order service with a queue** (the last 6 minutes).
 
+Tags: python, node-backend-api, caching-queues-search, databases-sql, security-auth
+
 Quick version for revision: [2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-quick.md](../quick/2026-07-25-backend-screen-fastapi-order-api-event-queue-sql-top-customers-and-auth-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

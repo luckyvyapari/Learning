@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-20. A 55-minute **machine-coding extension round** at a large payments company (engineering manager as interviewer) for a **lead engineer** role. Before the call, the candidate solved an online test: a **sliding-window rate limiter for one user and one limit**. In the call the problem was **extended**: **many users, many limits per user, all limits checked together**. Then came the scale questions: complexity, 100x growth, distributed design.
 
+Tags: coding-dsa, javascript-typescript, node-backend-api, system-design
+
 Quick version for revision: [2026-05-20-machine-coding-extension-multi-window-rate-limiter-quick.md](../quick/2026-05-20-machine-coding-extension-multi-window-rate-limiter-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical, with code), and **What the candidate said / what to add**.

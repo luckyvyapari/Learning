@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-17. A 45-minute **hiring-manager round** for a **product manager who leads AI products** on a job marketplace (the applicant-screening voice agent, assessments, interview prep). The goal of the role is **revenue: turn custom, one-off AI features into standard products that employers pay for**. The interviewer is a senior product leader. There was no coding. The core of the round was **"pick any product you built and defend it"**.
 
+Tags: product-management, ai-llm-agents
+
 Quick version for revision: [2026-09-17-product-manager-ai-products-monetization-case-quick.md](../quick/2026-09-17-product-manager-ai-products-monetization-case-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

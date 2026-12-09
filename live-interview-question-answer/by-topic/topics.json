@@ -1,0 +1,954 @@
+{
+  "_note": "Edit this file to add a topic, a keyword, or a reference link. Then run: python3 build_topics.py. Keywords are case-insensitive regex, matched on whole words.",
+  "topics": [
+    {
+      "slug": "python",
+      "title": "Python",
+      "keywords": [
+        "python",
+        "fastapi",
+        "django",
+        "flask",
+        "pydantic",
+        "asyncio",
+        "gil",
+        "celery",
+        "pytest",
+        "uvicorn",
+        "multiprocessing",
+        "generators",
+        "decorators"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "Python documentation",
+          "url": "https://docs.python.org/3/"
+        },
+        {
+          "title": "asyncio",
+          "url": "https://docs.python.org/3/library/asyncio.html",
+          "match": "asyncio|async|await|concurren"
+        },
+        {
+          "title": "Global interpreter lock (GIL)",
+          "url": "https://docs.python.org/3/glossary.html#term-global-interpreter-lock",
+          "match": "gil|thread"
+        },
+        {
+          "title": "FastAPI",
+          "url": "https://fastapi.tiangolo.com/",
+          "match": "fastapi|pydantic"
+        },
+        {
+          "title": "Pydantic",
+          "url": "https://docs.pydantic.dev/latest/",
+          "match": "pydantic|validation"
+        }
+      ]
+    },
+    {
+      "slug": "php-laravel",
+      "title": "PHP and Laravel",
+      "keywords": [
+        "php",
+        "laravel",
+        "eloquent",
+        "artisan",
+        "composer",
+        "blade",
+        "horizon",
+        "symfony",
+        "codeigniter"
+      ],
+      "local": [
+        {
+          "title": "PHP notes in this repo",
+          "path": "../../php"
+        }
+      ],
+      "refs": [
+        {
+          "title": "PHP manual",
+          "url": "https://www.php.net/manual/en/"
+        },
+        {
+          "title": "Laravel documentation",
+          "url": "https://laravel.com/docs"
+        },
+        {
+          "title": "Laravel queues",
+          "url": "https://laravel.com/docs/queues",
+          "match": "queue|worker|job"
+        },
+        {
+          "title": "Laravel Eloquent",
+          "url": "https://laravel.com/docs/eloquent",
+          "match": "eloquent|n\\+1|orm|soft delete"
+        }
+      ]
+    },
+    {
+      "slug": "javascript-typescript",
+      "title": "JavaScript and TypeScript",
+      "keywords": [
+        "javascript",
+        "typescript",
+        "es6",
+        "closure",
+        "closures",
+        "promise",
+        "promises",
+        "event loop",
+        "hoisting",
+        "prototype",
+        "debounce",
+        "throttle",
+        "deep equal",
+        "deepequal",
+        "type guard",
+        "generics",
+        "async await"
+      ],
+      "local": [
+        {
+          "title": "TypeScript course notes in this repo",
+          "path": "../../TypeScript"
+        }
+      ],
+      "refs": [
+        {
+          "title": "MDN JavaScript guide",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript"
+        },
+        {
+          "title": "JavaScript event loop",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Event_loop",
+          "match": "event loop|async|promise|debounce|throttle"
+        },
+        {
+          "title": "TypeScript handbook",
+          "url": "https://www.typescriptlang.org/docs/",
+          "match": "typescript|type|interface|generic"
+        },
+        {
+          "title": "Node.js API docs",
+          "url": "https://nodejs.org/docs/latest/api/",
+          "match": "node"
+        }
+      ]
+    },
+    {
+      "slug": "react-nextjs-frontend",
+      "title": "React, Next.js and front end",
+      "keywords": [
+        "react",
+        "nextjs",
+        "next.js",
+        "jsx",
+        "hooks",
+        "usestate",
+        "useeffect",
+        "redux",
+        "zustand",
+        "ssr",
+        "csr",
+        "ssg",
+        "hydration",
+        "html",
+        "css",
+        "semantic html",
+        "accessibility",
+        "a11y",
+        "micro front end",
+        "micro frontend",
+        "micro-frontends",
+        "re-render",
+        "virtual dom",
+        "web vitals",
+        "lcp",
+        "tailwind",
+        "frontend",
+        "front-end",
+        "front end round"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "React documentation",
+          "url": "https://react.dev/"
+        },
+        {
+          "title": "Next.js documentation",
+          "url": "https://nextjs.org/docs",
+          "match": "next|ssr|ssg|server component"
+        },
+        {
+          "title": "MDN HTML",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML",
+          "match": "html|semantic"
+        },
+        {
+          "title": "MDN CSS",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/CSS",
+          "match": "css|layout|flex|grid"
+        },
+        {
+          "title": "Micro frontends (Martin Fowler)",
+          "url": "https://martinfowler.com/articles/micro-frontends.html",
+          "match": "micro"
+        },
+        {
+          "title": "web.dev Core Web Vitals",
+          "url": "https://web.dev/articles/vitals",
+          "match": "vitals|lcp|performance"
+        }
+      ]
+    },
+    {
+      "slug": "node-backend-api",
+      "title": "Backend and API design",
+      "keywords": [
+        "rest",
+        "restful",
+        "status code",
+        "400",
+        "404",
+        "202",
+        "429",
+        "soft delete",
+        "pagination",
+        "idempotent",
+        "idempotency",
+        "webhook",
+        "webhooks",
+        "graphql",
+        "grpc",
+        "sse",
+        "websocket",
+        "websockets",
+        "polling",
+        "rate limit",
+        "rate limiter",
+        "rate limiting",
+        "dto",
+        "microservice",
+        "microservices",
+        "monolith",
+        "rest api",
+        "http status",
+        "endpoints"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "MDN HTTP status codes",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status",
+          "match": "status|400|404|202|429"
+        },
+        {
+          "title": "MDN idempotent (glossary)",
+          "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent",
+          "match": "idempot"
+        },
+        {
+          "title": "OpenAPI specification",
+          "url": "https://swagger.io/specification/",
+          "match": "api|endpoint|openapi"
+        },
+        {
+          "title": "MDN server-sent events",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events",
+          "match": "sse|polling|stream"
+        },
+        {
+          "title": "Microservices (Martin Fowler)",
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "match": "microservice|monolith"
+        }
+      ]
+    },
+    {
+      "slug": "databases-sql",
+      "title": "Databases and SQL",
+      "keywords": [
+        "sql",
+        "mysql",
+        "postgres",
+        "postgresql",
+        "mongodb",
+        "mongo",
+        "nosql",
+        "database",
+        "databases",
+        "index",
+        "indexes",
+        "indexing",
+        "join",
+        "joins",
+        "n+1",
+        "transaction",
+        "transactions",
+        "acid",
+        "normalization",
+        "replica",
+        "replicas",
+        "replication",
+        "shard",
+        "sharding",
+        "mvcc",
+        "vacuum",
+        "foreign key",
+        "deadlock",
+        "top customers",
+        "group by",
+        "window function",
+        "dynamodb"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "PostgreSQL documentation",
+          "url": "https://www.postgresql.org/docs/current/"
+        },
+        {
+          "title": "PostgreSQL indexes",
+          "url": "https://www.postgresql.org/docs/current/indexes.html",
+          "match": "index|query|slow"
+        },
+        {
+          "title": "MySQL reference manual",
+          "url": "https://dev.mysql.com/doc/refman/8.0/en/",
+          "match": "mysql"
+        },
+        {
+          "title": "MongoDB manual",
+          "url": "https://www.mongodb.com/docs/manual/",
+          "match": "mongo|nosql"
+        },
+        {
+          "title": "Use The Index, Luke",
+          "url": "https://use-the-index-luke.com/",
+          "match": "index|query|n\\+1|slow"
+        },
+        {
+          "title": "PostgreSQL transactions and MVCC",
+          "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+          "match": "mvcc|transaction|vacuum|acid"
+        }
+      ]
+    },
+    {
+      "slug": "caching-queues-search",
+      "title": "Caching, queues and search",
+      "keywords": [
+        "cache",
+        "caching",
+        "cached",
+        "redis",
+        "ttl",
+        "invalidation",
+        "pre-warm",
+        "pre-warming",
+        "queue",
+        "queues",
+        "kafka",
+        "sqs",
+        "rabbitmq",
+        "outbox",
+        "saga",
+        "dead letter",
+        "dlq",
+        "backoff",
+        "at-least-once",
+        "event-driven",
+        "pub/sub",
+        "elasticsearch",
+        "opensearch",
+        "inverted index",
+        "bm25"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "Redis documentation",
+          "url": "https://redis.io/docs/latest/",
+          "match": "redis|cache|ttl"
+        },
+        {
+          "title": "Elasticsearch reference",
+          "url": "https://www.elastic.co/guide/en/elasticsearch/reference/current/index.html",
+          "match": "elasticsearch|search|bm25|inverted"
+        },
+        {
+          "title": "Apache Kafka documentation",
+          "url": "https://kafka.apache.org/documentation/",
+          "match": "kafka|stream|event"
+        },
+        {
+          "title": "Transactional outbox pattern",
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+          "match": "outbox"
+        },
+        {
+          "title": "Saga pattern",
+          "url": "https://microservices.io/patterns/data/saga.html",
+          "match": "saga|compensat"
+        },
+        {
+          "title": "Amazon SQS developer guide",
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html",
+          "match": "sqs|queue|dead letter|dlq"
+        }
+      ]
+    },
+    {
+      "slug": "system-design",
+      "title": "System design",
+      "keywords": [
+        "system design",
+        "high-level design",
+        "hld",
+        "lld",
+        "scalability",
+        "scaling",
+        "scalable",
+        "throughput",
+        "capacity",
+        "capacity planning",
+        "load balancer",
+        "load balancing",
+        "availability",
+        "fault tolerance",
+        "consistency",
+        "cap theorem",
+        "trade-off",
+        "trade-offs",
+        "notification service",
+        "alert system",
+        "media pipeline",
+        "asynchronous",
+        "fan-out",
+        "backpressure",
+        "cdn",
+        "single point of failure",
+        "peak load",
+        "architecture review"
+      ],
+      "local": [
+        {
+          "title": "System design notes in this repo",
+          "path": "../../system-design"
+        }
+      ],
+      "refs": [
+        {
+          "title": "System Design Primer",
+          "url": "https://github.com/donnemartin/system-design-primer"
+        },
+        {
+          "title": "AWS Well-Architected Framework",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+          "match": "availability|scale|reliab|cost"
+        },
+        {
+          "title": "Microservices (Martin Fowler)",
+          "url": "https://martinfowler.com/articles/microservices.html",
+          "match": "microservice|monolith"
+        },
+        {
+          "title": "Transactional outbox pattern",
+          "url": "https://microservices.io/patterns/data/transactional-outbox.html",
+          "match": "outbox"
+        },
+        {
+          "title": "Google SRE book",
+          "url": "https://sre.google/sre-book/table-of-contents/",
+          "match": "availability|reliab|incident"
+        }
+      ]
+    },
+    {
+      "slug": "ai-llm-agents",
+      "title": "AI, LLMs, RAG and agents",
+      "keywords": [
+        "ai",
+        "llm",
+        "llms",
+        "gpt",
+        "openai",
+        "anthropic",
+        "rag",
+        "retrieval",
+        "embedding",
+        "embeddings",
+        "vector",
+        "vector db",
+        "prompt",
+        "prompts",
+        "prompting",
+        "agent",
+        "agents",
+        "agentic",
+        "langchain",
+        "langgraph",
+        "mcp",
+        "tool calling",
+        "function calling",
+        "hallucination",
+        "hallucinate",
+        "guardrail",
+        "guardrails",
+        "evals",
+        "eval",
+        "evaluation",
+        "fine-tuning",
+        "fine-tune",
+        "context window",
+        "gpu",
+        "summarization",
+        "rca",
+        "machine learning",
+        "citation",
+        "citations"
+      ],
+      "local": [
+        {
+          "title": "AI/ML guide in this repo",
+          "path": "../../ai_ml_technologies_guide.md"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Anthropic documentation",
+          "url": "https://docs.anthropic.com/"
+        },
+        {
+          "title": "Prompt engineering overview",
+          "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview",
+          "match": "prompt"
+        },
+        {
+          "title": "Model Context Protocol",
+          "url": "https://modelcontextprotocol.io/",
+          "match": "mcp|tool"
+        },
+        {
+          "title": "LangChain documentation",
+          "url": "https://python.langchain.com/docs/introduction/",
+          "match": "langchain|rag|retriev|chain"
+        },
+        {
+          "title": "LangGraph documentation",
+          "url": "https://langchain-ai.github.io/langgraph/",
+          "match": "langgraph|agent|graph"
+        },
+        {
+          "title": "OWASP Top 10 for LLM applications",
+          "url": "https://owasp.org/www-project-top-10-for-large-language-model-applications/",
+          "match": "guardrail|injection|safety|hallucin|security"
+        }
+      ]
+    },
+    {
+      "slug": "devops-cloud",
+      "title": "Cloud, Docker and CI/CD",
+      "keywords": [
+        "aws",
+        "gcp",
+        "azure",
+        "docker",
+        "dockerfile",
+        "container",
+        "containers",
+        "kubernetes",
+        "k8s",
+        "ci/cd",
+        "github actions",
+        "deploy",
+        "deployment",
+        "deployments",
+        "terraform",
+        "lambda",
+        "serverless",
+        "s3",
+        "ec2",
+        "ecs",
+        "cloudwatch",
+        "nginx",
+        "devops",
+        "blue green",
+        "canary",
+        "rollback",
+        "feature flag",
+        "feature flags"
+      ],
+      "local": [
+        {
+          "title": "AWS SAA-C03 notes in this repo",
+          "path": "../../AWS-SAA-C03"
+        }
+      ],
+      "refs": [
+        {
+          "title": "Docker documentation",
+          "url": "https://docs.docker.com/",
+          "match": "docker|container|image"
+        },
+        {
+          "title": "AWS documentation",
+          "url": "https://docs.aws.amazon.com/",
+          "match": "aws|lambda|s3|ec2|serverless"
+        },
+        {
+          "title": "GitHub Actions",
+          "url": "https://docs.github.com/en/actions",
+          "match": "ci|github|pipeline|deploy"
+        },
+        {
+          "title": "Kubernetes documentation",
+          "url": "https://kubernetes.io/docs/home/",
+          "match": "kubernetes|k8s"
+        },
+        {
+          "title": "The Twelve-Factor App",
+          "url": "https://12factor.net/",
+          "match": "deploy|config|env"
+        }
+      ]
+    },
+    {
+      "slug": "engineering-practices",
+      "title": "Engineering practices and testing",
+      "keywords": [
+        "solid",
+        "dependency injection",
+        "ioc",
+        "design pattern",
+        "design patterns",
+        "singleton",
+        "factory",
+        "repository pattern",
+        "clean code",
+        "refactor",
+        "refactoring",
+        "code review",
+        "bdd",
+        "gherkin",
+        "unit test",
+        "unit tests",
+        "integration test",
+        "mock",
+        "mocks",
+        "coverage",
+        "linter",
+        "type check",
+        "spec file",
+        "tech debt",
+        "technical debt",
+        "pair programming",
+        "vibe coding",
+        "code quality",
+        "pull request",
+        "integration tests",
+        "feature flag testing",
+        "monorepos"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "SOLID principles",
+          "url": "https://en.wikipedia.org/wiki/SOLID",
+          "match": "solid"
+        },
+        {
+          "title": "Inversion of Control and Dependency Injection (Martin Fowler)",
+          "url": "https://martinfowler.com/articles/injection.html",
+          "match": "injection|di\\b|ioc"
+        },
+        {
+          "title": "The Practical Test Pyramid",
+          "url": "https://martinfowler.com/articles/practical-test-pyramid.html",
+          "match": "test"
+        },
+        {
+          "title": "Cucumber: BDD",
+          "url": "https://cucumber.io/docs/bdd/",
+          "match": "bdd|gherkin"
+        },
+        {
+          "title": "monorepo.tools",
+          "url": "https://monorepo.tools/",
+          "match": "monorepo"
+        }
+      ]
+    },
+    {
+      "slug": "security-auth",
+      "title": "Security and authentication",
+      "keywords": [
+        "security",
+        "auth",
+        "authentication",
+        "authorization",
+        "oauth",
+        "jwt",
+        "cookie",
+        "cookies",
+        "csrf",
+        "xss",
+        "sql injection",
+        "prompt injection",
+        "encryption",
+        "hashing",
+        "password",
+        "passwords",
+        "secrets",
+        "rbac",
+        "cors",
+        "tls",
+        "ssl",
+        "https",
+        "pii",
+        "compliance",
+        "least privilege"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "OWASP Top 10",
+          "url": "https://owasp.org/www-project-top-ten/"
+        },
+        {
+          "title": "OWASP cheat sheet series",
+          "url": "https://cheatsheetseries.owasp.org/",
+          "match": "auth|session|password|xss|csrf|injection|cors"
+        },
+        {
+          "title": "JSON Web Tokens introduction",
+          "url": "https://jwt.io/introduction",
+          "match": "jwt|token"
+        },
+        {
+          "title": "OAuth 2.0",
+          "url": "https://oauth.net/2/",
+          "match": "oauth"
+        },
+        {
+          "title": "MDN web security",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/Security",
+          "match": "cors|csrf|xss|cookie|https"
+        }
+      ]
+    },
+    {
+      "slug": "coding-dsa",
+      "title": "Coding rounds and algorithms",
+      "keywords": [
+        "algorithm",
+        "algorithms",
+        "dsa",
+        "leetcode",
+        "big o",
+        "time complexity",
+        "space complexity",
+        "complexity",
+        "sliding window",
+        "two pointer",
+        "two pointers",
+        "hash map",
+        "hashmap",
+        "linked list",
+        "dynamic programming",
+        "binary search",
+        "machine coding",
+        "minimum window",
+        "most frequent",
+        "deep equal",
+        "rate limiter",
+        "file tree"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "Big-O cheat sheet",
+          "url": "https://www.bigocheatsheet.com/"
+        },
+        {
+          "title": "LeetCode: Minimum Window Substring",
+          "url": "https://leetcode.com/problems/minimum-window-substring/",
+          "match": "window|substring"
+        },
+        {
+          "title": "NeetCode roadmap",
+          "url": "https://neetcode.io/roadmap",
+          "match": "array|string|tree|graph|heap|dynamic|pointer"
+        }
+      ]
+    },
+    {
+      "slug": "product-management",
+      "title": "Product and business",
+      "keywords": [
+        "prd",
+        "roadmap",
+        "prioritization",
+        "prioritisation",
+        "prioritize",
+        "rice",
+        "mvp",
+        "metric",
+        "metrics",
+        "kpi",
+        "north star",
+        "retention",
+        "churn",
+        "activation",
+        "funnel",
+        "conversion",
+        "monetization",
+        "monetisation",
+        "pricing",
+        "revenue",
+        "competitor",
+        "competitors",
+        "go to market",
+        "gtm",
+        "stakeholder",
+        "stakeholders",
+        "seo",
+        "business case",
+        "unit economics",
+        "b2b2c",
+        "customer problem",
+        "users",
+        "target user",
+        "business model"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "RICE scoring model",
+          "url": "https://www.productplan.com/glossary/rice-scoring-model/",
+          "match": "rice|priorit"
+        },
+        {
+          "title": "Product requirements document (Atlassian)",
+          "url": "https://www.atlassian.com/agile/product-management/requirements",
+          "match": "prd|requirement"
+        },
+        {
+          "title": "Product metrics: retention and churn",
+          "url": "https://amplitude.com/blog/retention-analytics",
+          "match": "retention|churn|metric|activation"
+        },
+        {
+          "title": "Aha! product roadmap guide",
+          "url": "https://www.aha.io/roadmapping/guide/product-roadmap",
+          "match": "roadmap|phase|scope"
+        }
+      ]
+    },
+    {
+      "slug": "behavioral-hr",
+      "title": "Behavioral, HR and career story",
+      "keywords": [
+        "tell me about yourself",
+        "about yourself",
+        "introduce yourself",
+        "why switch",
+        "why change",
+        "why leave",
+        "why join",
+        "why this role",
+        "motivation",
+        "career",
+        "career story",
+        "strength",
+        "strengths",
+        "weakness",
+        "weaknesses",
+        "conflict",
+        "disagreement",
+        "micromanagement",
+        "culture fit",
+        "mistake",
+        "failure",
+        "tenure",
+        "short stints",
+        "notice period",
+        "joining date",
+        "offer",
+        "negotiation",
+        "ownership",
+        "leadership",
+        "mentoring",
+        "questions to ask",
+        "questions for the interviewer",
+        "work style"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "STAR interview response technique",
+          "url": "https://www.indeed.com/career-advice/interviewing/how-to-use-the-star-interview-response-technique"
+        },
+        {
+          "title": "Tell me about yourself: how to answer",
+          "url": "https://www.themuse.com/advice/how-to-answer-tell-me-about-yourself",
+          "match": "yourself|intro"
+        },
+        {
+          "title": "Handling a salary negotiation",
+          "url": "https://hbr.org/2014/04/15-rules-for-negotiating-a-job-offer",
+          "match": "negotiat|offer"
+        }
+      ]
+    },
+    {
+      "slug": "engineering-leadership",
+      "title": "Engineering leadership and incidents",
+      "keywords": [
+        "engineering manager",
+        "performance review",
+        "one on one",
+        "1:1",
+        "work distribution",
+        "incident",
+        "incidents",
+        "postmortem",
+        "post-mortem",
+        "rca",
+        "root cause",
+        "on-call",
+        "oncall",
+        "outage",
+        "sla",
+        "slo",
+        "dora",
+        "team lead",
+        "one-on-one",
+        "tech lead",
+        "leading a team"
+      ],
+      "local": [],
+      "refs": [
+        {
+          "title": "Google SRE: postmortem culture",
+          "url": "https://sre.google/sre-book/postmortem-culture/",
+          "match": "incident|postmortem|rca|outage"
+        },
+        {
+          "title": "DORA metrics",
+          "url": "https://dora.dev/",
+          "match": "dora|deploy|lead time|delivery"
+        },
+        {
+          "title": "Google SRE book",
+          "url": "https://sre.google/sre-book/table-of-contents/",
+          "match": "slo|sla|reliab|on-call"
+        }
+      ]
+    }
+  ]
+}

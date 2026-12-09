@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-03. A 25-minute **first call** with the head of engineering and product at an **AI startup** (pre-Series A, about two to three years old, enterprise customers, a core team in one city and a founder abroad). The call set expectations for **three or four rounds**: this intro, a **longer technical round in person** (a design discussion, no coding task), a **founder culture round**, and sometimes an **offline assignment**. Then the interviewer asked about **the deepest project**, **whether the "agentic" system was truly agentic**, **exposure to a full agent stack (harness, memory, orchestration)**, **core strength**, and **why change**. Compensation, notice period and location talk are left out of this guide on purpose.
 
+Tags: ai-llm-agents, system-design
+
 Quick version for revision: [2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness-quick.md](../quick/2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

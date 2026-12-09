@@ -2,6 +2,8 @@
 
 Interview date: 2026-03-26. Fast revision. Full explanation: [2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture-long.md](../long/2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture-long.md).
 
+Tags: system-design, ai-llm-agents, caching-queues-search
+
 ## Main question
 "Why did the page take 30 seconds, and how would you build a summarizer for 30,000 documents? Does it need agents?"
 

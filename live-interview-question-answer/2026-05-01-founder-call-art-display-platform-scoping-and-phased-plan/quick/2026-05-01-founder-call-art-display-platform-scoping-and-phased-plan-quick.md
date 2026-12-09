@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-01. Fast revision. Full explanation and sample plan: [2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-long.md](../long/2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-long.md).
 
+Tags: product-management, system-design
+
 ## Main question
 A founder describes a new platform (artists subscribe, upload art, art shows on public screens). "How would you execute it? What ideas would you add?" Follow-up: a written phased plan.
 

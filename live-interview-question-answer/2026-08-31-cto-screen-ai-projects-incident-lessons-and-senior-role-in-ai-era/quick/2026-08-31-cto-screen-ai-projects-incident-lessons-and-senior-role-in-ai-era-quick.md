@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-31. Fast revision. Full explanation: [2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era-long.md](../long/2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era-long.md).
 
+Tags: engineering-leadership, ai-llm-agents, behavioral-hr
+
 ## Main question
 "Why hire a senior engineer when AI writes the code and juniors with AI output so much?"
 

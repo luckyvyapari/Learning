@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-12. Fast revision. Full explanation: [2026-06-12-screening-project-deep-dive-search-and-events-long.md](../long/2026-06-12-screening-project-deep-dive-search-and-events-long.md).
 
+Tags: caching-queues-search, databases-sql, system-design
+
 ## Main question
 Walk through your recent project (alerts on serverless functions plus a search database), then database choice, real-time alerts, events, CI/CD, and delivery risk.
 

@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-25. A final-round **take-home review** (about 85 minutes, three interviewers). The candidate had built a **wealth-management recommendation app** earlier, mostly with an AI coding tool. In the call they had to **explain the product, trace the code live, debug it, and defend a design they did not fully understand**. It is a good lesson on **owning AI-written code**.
 
+Tags: product-management, ai-llm-agents, python
+
 Quick version for revision: [2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md](../quick/2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

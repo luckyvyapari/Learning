@@ -9,6 +9,10 @@ Study guides built from 51 long-form technical interviews. **One folder per role
 
 Each guide starts with the **Main Question**, then the **Cross Questions** (the follow-ups the interviewer asks).
 
+## Find questions by technology
+
+Same guides sorted by topic (Python, PHP, system design, AI, databases and more), each question with a one-line answer, a link to the guide section and reference links: **[by-topic/](by-topic/README.md)**. Every guide carries a `Tags:` line; rules in [by-topic/TAGGING.md](by-topic/TAGGING.md).
+
 ## Folder layout
 
 ```

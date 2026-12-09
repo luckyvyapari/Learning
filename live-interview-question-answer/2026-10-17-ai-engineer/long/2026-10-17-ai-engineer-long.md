@@ -2,6 +2,8 @@
 
 Quick version: [2026-10-17-ai-engineer-quick.md](../quick/2026-10-17-ai-engineer-quick.md)
 
+Tags: ai-llm-agents, caching-queues-search, databases-sql
+
 ## Main Question
 
 > **Explain the multi-agent document pipeline you built, and show you understand the AI building blocks around it: chunking, retrieval, embeddings, search, caching, evaluation, agent platforms and enterprise security.**

@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-21. Fast revision. Full explanation: [2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling-long.md](../long/2026-08-21-ai-full-stack-vendor-screen-langchain-vs-langgraph-security-queues-and-scaling-long.md).
 
+Tags: ai-llm-agents, security-auth, system-design, caching-queues-search
+
 ## Main question
 "What AI use cases have you done (that sounds basic)? LangChain vs LangGraph? Security? Event streaming? Scaling?"
 

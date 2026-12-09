@@ -2,6 +2,8 @@
 
 Full explanation: [2026-12-02-engineer-to-product-manager-long.md](../long/2026-12-02-engineer-to-product-manager-long.md)
 
+Tags: product-management, ai-llm-agents, behavioral-hr
+
 ## Main question
 You are an engineer moving into product. Show you can own a feature from problem to measured result, explain value in money, and grow a stuck metric.
 

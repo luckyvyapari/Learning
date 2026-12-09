@@ -2,6 +2,8 @@
 
 Full explanation: [2026-10-16-ai-product-manager-long.md](../long/2026-10-16-ai-product-manager-long.md)
 
+Tags: product-management, ai-llm-agents
+
 ## Main question
 1. Explain the product decisions behind an AI summarization feature.
 2. Solve a case: a clinic with 40 slots a day loses about 25% to no-shows. Ops wants a WhatsApp chatbot. What do you do?

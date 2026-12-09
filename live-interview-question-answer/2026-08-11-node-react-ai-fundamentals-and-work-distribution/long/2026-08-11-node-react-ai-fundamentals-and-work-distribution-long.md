@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-11. A 45-minute **technical screening** for a senior full-stack and AI role on an **observability team** (the team stores metrics, traces and logs and is building AI agents that find the root cause of performance problems). One interviewer. A long list of **fundamentals questions**: Node.js, React, Python, an AI project, MCP, Kubernetes, Docker. One **scenario design question** (split work across pods) is the main system question.
 
+Tags: javascript-typescript, react-nextjs-frontend, ai-llm-agents, devops-cloud, engineering-leadership
+
 Quick version for revision: [2026-08-11-node-react-ai-fundamentals-and-work-distribution-quick.md](../quick/2026-08-11-node-react-ai-fundamentals-and-work-distribution-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

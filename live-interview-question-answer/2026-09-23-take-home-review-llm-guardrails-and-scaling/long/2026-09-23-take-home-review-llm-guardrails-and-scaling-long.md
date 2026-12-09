@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-23. A full-stack **take-home review** (about 90 minutes, three interviewers). It is the **first review** of the same kind of wealth-recommendation app that appears in the later walkthrough ([2026-09-25-take-home-walkthrough-portfolio-allocation](../../2026-09-25-take-home-walkthrough-portfolio-allocation/long/2026-09-25-take-home-walkthrough-portfolio-allocation-long.md)). Here the focus is **demo, design choices, free-text rules with an LLM, scaling to 10,000 concurrent users, load testing,** and an **honest gap** in explaining the core algorithm.
 
+Tags: ai-llm-agents, system-design, databases-sql
+
 Quick version for revision: [2026-09-23-take-home-review-llm-guardrails-and-scaling-quick.md](../quick/2026-09-23-take-home-review-llm-guardrails-and-scaling-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

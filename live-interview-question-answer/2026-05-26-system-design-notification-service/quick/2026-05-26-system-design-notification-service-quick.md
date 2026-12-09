@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-26. Fast revision. Full explanation, schema and tables: [2026-05-26-system-design-notification-service-long.md](../long/2026-05-26-system-design-notification-service-long.md).
 
+Tags: system-design, caching-queues-search, node-backend-api
+
 Note: the audio of this interview is poor, so some follow-ups are reconstructed. The design and topics are reliable.
 
 ## Main question

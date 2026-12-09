@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-08. A 60-minute **online assessment** in a hosted coding platform for an **insurance-workflow startup** (document automation for insurance agencies). The task: in an **existing Node and Express codebase** (events, venues, sections, orders, tickets, payments), **implement a dynamic pricing API**. The interviewer also **enabled an AI assistant** in the platform. Part 2 (the last 8 minutes) was the candidate's questions about the company's products.
 
+Tags: node-backend-api, python, engineering-practices
+
 Quick version for revision: [2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-quick.md](../quick/2026-09-08-ai-assisted-api-task-dynamic-ticket-pricing-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

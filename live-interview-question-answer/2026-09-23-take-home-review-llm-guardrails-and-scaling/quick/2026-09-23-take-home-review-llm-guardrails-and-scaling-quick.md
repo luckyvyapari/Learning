@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-23. Fast revision. Full explanation: [2026-09-23-take-home-review-llm-guardrails-and-scaling-long.md](../long/2026-09-23-take-home-review-llm-guardrails-and-scaling-long.md). Same app as the later walkthrough: [quick guide](../../2026-09-25-take-home-walkthrough-portfolio-allocation/quick/2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md).
 
+Tags: ai-llm-agents, system-design, databases-sql
+
 ## Main question
 Demo your recommendation app, explain choices, then design: free-text rules with an LLM, 10,000 concurrent users, language choice, load testing. Then explain how weights and funds were chosen.
 

@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-09. A 19-minute **technical screen** with a senior engineering leader at an **AI-native enterprise software startup** (a platform that is configurable for large customers, with its **own agent platform and orchestration layer**, built in-house because it started before today's frameworks matured). The recording starts mid-conversation (feature gating, monorepo). Topics: **monorepo advantages**, **building an agent harness vs using frameworks**, **how much of your work agents do and what you review**, **what you would not let agents do**, **database and security limits**, **cloud and DevOps exposure**, **what you bring and what role you want**. The interviewer then described the company's stage and plans.
 
+Tags: ai-llm-agents, engineering-practices, devops-cloud
+
 Quick version for revision: [2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-quick.md](../quick/2026-09-09-ai-native-startup-technical-screen-agent-assisted-workflow-limits-and-monorepo-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

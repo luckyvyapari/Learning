@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-19. A 75-minute **live pair-programming round** with a founder-level interviewer at a small legal-technology company. The candidate prepared a **boilerplate** (Next.js, MongoDB with Mongoose, Docker, health endpoint) and used an **AI coding agent**. The task: build a **Kanban board system** where users create boards, columns and tasks, move tasks between columns, **reorder** them, and keep everything saved. The interviewer said clearly: **good approach and design matter more than finishing.**
 
+Tags: engineering-practices, coding-dsa, databases-sql, ai-llm-agents
+
 Quick version for revision: [2026-06-19-pair-programming-kanban-board-with-ai-agent-quick.md](../quick/2026-06-19-pair-programming-kanban-board-with-ai-agent-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**. The last third of the recording is mostly unclear audio, so this guide covers the clear first hour and the closing feedback.

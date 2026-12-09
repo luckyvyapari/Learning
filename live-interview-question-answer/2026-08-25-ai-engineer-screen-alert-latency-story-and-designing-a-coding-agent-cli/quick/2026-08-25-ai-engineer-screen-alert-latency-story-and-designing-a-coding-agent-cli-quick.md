@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-25. Fast revision. Full explanation and the full design: [2026-08-25-ai-engineer-screen-alert-latency-story-and-designing-a-coding-agent-cli-long.md](../long/2026-08-25-ai-engineer-screen-alert-latency-story-and-designing-a-coding-agent-cli-long.md).
 
+Tags: ai-llm-agents, caching-queues-search, databases-sql
+
 ## Main question
 "Tell me a challenging problem. Have you studied tool internals? Which AI coding tools and why? If you only had a model API, how would you build a coding-agent CLI?"
 

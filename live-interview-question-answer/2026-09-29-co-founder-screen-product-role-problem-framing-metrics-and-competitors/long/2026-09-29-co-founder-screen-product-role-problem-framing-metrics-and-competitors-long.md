@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-29. A **15-minute first conversation** with a **co-founder** of an early-stage startup building **long-running autonomous agents** for a **regulated profession** (the legal industry). The role: a **founding product person** who is a builder: talks to customers, studies how they work, reads support conversations, learns what competitors do well, and runs feedback loops. The job description stressed **"a builder first, high taste, low tolerance for confusing product experiences"**, and listed who the role is **not** for (people whose strength is writing requirement documents, managing a backlog or running ceremonies). The call **ended early**: the co-founder said they were looking for someone with more direct product-management experience. This guide turns the questions that sank the call into a plan you can use.
 
+Tags: product-management, behavioral-hr
+
 Quick version for revision: [2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors-quick.md](../quick/2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

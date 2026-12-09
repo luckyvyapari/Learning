@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-12. Fast revision. Full explanation: [2026-08-12-engineering-manager-screen-ai-observability-rca-agents-long.md](../long/2026-08-12-engineering-manager-screen-ai-observability-rca-agents-long.md).
 
+Tags: ai-llm-agents, engineering-leadership, devops-cloud
+
 ## Main question
 "Can you build an AI layer on an observability platform: root-cause analysis across hundreds of services, within token and cost limits?"
 

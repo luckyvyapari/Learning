@@ -2,6 +2,8 @@
 
 ## Main Question
 
+Tags: system-design, php-laravel, caching-queues-search, node-backend-api, devops-cloud
+
 > **Design a task orchestration system.**
 > The user (UI or API) should see a simple, quick flow. Behind it, many slow steps run across many microservices and serverless functions. The system must handle different workflows with branches, for example an e-commerce checkout (reserve inventory, reserve payment, charge) or a media pipeline (transcode video, compress images, update metadata, push to CDN).
 

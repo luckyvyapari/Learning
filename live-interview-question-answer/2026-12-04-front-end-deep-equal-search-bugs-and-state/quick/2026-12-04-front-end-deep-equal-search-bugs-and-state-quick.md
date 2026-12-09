@@ -2,6 +2,8 @@
 
 Interview date: 2026-12-04. Fast revision. Full explanation and code: [2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md](../long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md).
 
+Tags: react-nextjs-frontend, javascript-typescript, coding-dsa
+
 ## Main question
 Three parts: stack questions (Next.js, Redux vs Context, React Query, micro front ends), live **`deepEqual`**, and **find the bugs in a React search box**.
 

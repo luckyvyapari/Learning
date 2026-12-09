@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-15. A 50-minute **front-end technical round** (two interviewers, screen shared, a prepared TSX project). Part 1 (about 20 minutes): **machine coding**, build a **folder and file tree** from given data, with **collapsible folders**, "do not worry about looks, make it work". Part 2: **concept questions**: event loop, closures (and memory leaks), React virtual DOM and rendering, `useEffect`, memoization. The recording's audio gets unclear in the second half, so this guide gives the standard answers for the questions that were asked.
 
+Tags: react-nextjs-frontend, javascript-typescript, coding-dsa
+
 Quick version for revision: [2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-quick.md](../quick/2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**.

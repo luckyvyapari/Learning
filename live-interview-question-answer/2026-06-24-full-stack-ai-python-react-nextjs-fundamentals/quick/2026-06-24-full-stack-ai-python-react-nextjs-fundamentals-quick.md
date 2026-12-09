@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-24. Fast revision. Full explanation: [2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-long.md](../long/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-long.md).
 
+Tags: python, react-nextjs-frontend, ai-llm-agents, node-backend-api
+
 ## Main question
 Back end (REST security, JWT, performance, an LLM content service) then front end (re-renders, reconciliation, rendering modes, bundle size, Context, dashboard design).
 

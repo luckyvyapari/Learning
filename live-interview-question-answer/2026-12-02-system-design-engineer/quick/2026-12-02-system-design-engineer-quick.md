@@ -2,6 +2,8 @@
 
 Fast revision. For the full explanation, code and tables see [2026-12-02-system-design-engineer-long.md](../long/2026-12-02-system-design-engineer-long.md).
 
+Tags: system-design, php-laravel, caching-queues-search, node-backend-api, devops-cloud
+
 ## Main question
 Design a system that gives the user a **simple, fast reply**, while many **slow async steps** run across microservices and serverless functions (checkout, media pipeline).
 

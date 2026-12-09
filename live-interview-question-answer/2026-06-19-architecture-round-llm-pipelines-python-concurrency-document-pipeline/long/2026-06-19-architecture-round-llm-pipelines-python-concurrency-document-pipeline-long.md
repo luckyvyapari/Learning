@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-19. A 45-minute **technical round** (one interviewer) for a **software architect / senior full-stack AI** role. Topics: a sentiment-analysis platform architecture, the hardest production issue, LangChain vs LangGraph, hallucination and evaluation, **Python concurrency and the GIL**, FastAPI vs Flask, a **document pipeline design (1,000 uploads per second)**, database read and write load, Kafka vs RabbitMQ, duplicates, and debugging a stuck multi-file upload UI.
 
+Tags: python, ai-llm-agents, system-design, caching-queues-search
+
 Quick version for revision: [2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline-quick.md](../quick/2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

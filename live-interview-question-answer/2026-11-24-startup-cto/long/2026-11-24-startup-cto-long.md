@@ -2,6 +2,8 @@
 
 Quick version: [2026-11-24-startup-cto-quick.md](../quick/2026-11-24-startup-cto-quick.md)
 
+Tags: engineering-leadership, product-management, behavioral-hr
+
 ## Main Question
 
 > **Why should we trust you to lead technology in our company?**

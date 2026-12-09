@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-15. Fast revision. Full explanation and code: [2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-long.md](../long/2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-long.md).
 
+Tags: react-nextjs-frontend, javascript-typescript, coding-dsa
+
 ## Main question
 Build a **collapsible folder and file tree** from nested data (no styling). Then event loop, closures, React rendering, `useEffect`, memoization.
 

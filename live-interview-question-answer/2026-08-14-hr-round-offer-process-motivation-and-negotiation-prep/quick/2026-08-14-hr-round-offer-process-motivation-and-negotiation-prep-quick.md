@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-14. Fast revision. Full explanation: [2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep-long.md](../long/2026-08-14-hr-round-offer-process-motivation-and-negotiation-prep-long.md).
 
+Tags: behavioral-hr
+
 ## Main question
 The recruiter round after technical rounds: motivation, reasons for leaving, notice, other offers, pay structure, joining date.
 

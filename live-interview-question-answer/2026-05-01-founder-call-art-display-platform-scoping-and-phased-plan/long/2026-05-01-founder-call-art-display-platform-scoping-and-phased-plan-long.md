@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-01. A 18-minute **first call with a non-technical founder** hiring a **lead full-stack engineer** for a **new platform**. Artists subscribe and upload artworks; the platform shows them on screens in public venues; the founder wants **ideas, not just execution**. There was **no coding**. The follow-up task: **write a phased execution plan with time estimates and suggestions**, then a second call, then a call with a partner.
 
+Tags: product-management, system-design
+
 Quick version for revision: [2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-quick.md](../quick/2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**. The guide ends with a **sample phased plan** you can reuse.

@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-12. A 45-minute **first technical screening** for a full-stack role at a large product company. Two interviewers. The candidate talks through **one project** (an alerts system on serverless functions and a search database), and the interviewers probe **architecture ownership, database choice, notifications, event-driven design and delivery risk**.
 
+Tags: caching-queues-search, databases-sql, system-design
+
 Quick version for revision: [2026-06-12-screening-project-deep-dive-search-and-events-quick.md](../quick/2026-06-12-screening-project-deep-dive-search-and-events-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**. Related guide with the same project: [2026-09-18-screening-alert-latency-and-architecture](../../2026-09-18-screening-alert-latency-and-architecture/long/2026-09-18-screening-alert-latency-and-architecture-long.md).

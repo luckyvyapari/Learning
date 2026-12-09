@@ -2,6 +2,8 @@
 
 Interview date: 2026-04-22. A 10-minute **HR screening call** for a **full-stack role** at a startup that lets online stores offer **subscriptions** (a **B2B2C** product: the business customer is the store, and the end customer is the store's shopper). The recruiter had a **resume and a professional-profile page that did not match**, asked **why switch**, **whether the candidate works on his own projects while employed**, **why earlier stints were short**, **how the current company is doing**, **what kind of company he wants**, **how his skills evolved**, and **one product with large impact**. The result: "I will share feedback; if you move forward, we will send the next test."
 
+Tags: behavioral-hr, product-management
+
 Quick version for revision: [2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project-quick.md](../quick/2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate did / what to add**. Compensation and personal talk from the recording are left out on purpose.

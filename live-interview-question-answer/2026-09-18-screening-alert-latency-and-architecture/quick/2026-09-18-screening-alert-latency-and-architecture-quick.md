@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-18. Fast revision. Full explanation: [2026-09-18-screening-alert-latency-and-architecture-long.md](../long/2026-09-18-screening-alert-latency-and-architecture-long.md).
 
+Tags: system-design, caching-queues-search, behavioral-hr
+
 ## Main question
 "Tell me about your most important technical decisions: problem, options, choice." Then Lambda, monolith vs microservices, a product-thinking story, career fit.
 

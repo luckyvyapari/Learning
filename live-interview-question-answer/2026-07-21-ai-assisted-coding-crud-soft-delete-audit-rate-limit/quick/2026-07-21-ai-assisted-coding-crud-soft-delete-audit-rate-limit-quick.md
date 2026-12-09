@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-21. Fast revision. Full explanation and code: [2026-07-21-ai-assisted-coding-crud-soft-delete-audit-rate-limit-long.md](../long/2026-07-21-ai-assisted-coding-crud-soft-delete-audit-rate-limit-long.md).
 
+Tags: node-backend-api, databases-sql, engineering-practices, security-auth
+
 ## Main question
 Build a FastAPI CRUD app with an AI tool, then add **soft delete, an audit trail and rate limiting** live. Also: SSE vs polling, Node vs FastAPI, PUT vs PATCH.
 

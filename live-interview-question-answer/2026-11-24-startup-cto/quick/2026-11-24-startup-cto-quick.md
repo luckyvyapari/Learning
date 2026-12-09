@@ -2,6 +2,8 @@
 
 Full explanation: [2026-11-24-startup-cto-long.md](../long/2026-11-24-startup-cto-long.md)
 
+Tags: engineering-leadership, product-management, behavioral-hr
+
 ## Main question
 "Why should we trust you to lead technology?" No coding. Leadership, ownership, outcomes vs outputs, commitment, salary.
 

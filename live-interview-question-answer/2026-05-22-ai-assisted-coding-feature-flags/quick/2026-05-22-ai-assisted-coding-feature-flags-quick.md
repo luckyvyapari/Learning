@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-22. Fast revision. Full explanation: [2026-05-22-ai-assisted-coding-feature-flags-long.md](../long/2026-05-22-ai-assisted-coding-feature-flags-long.md).
 
+Tags: engineering-practices, node-backend-api, ai-llm-agents
+
 ## Main question
 Build **per-tenant feature flags** (FastAPI plus React) with an AI tool: create and list flags, get a tenant's flags, set a tenant's value, and show default versus customized. Interviewers watch **how you work with the AI**.
 

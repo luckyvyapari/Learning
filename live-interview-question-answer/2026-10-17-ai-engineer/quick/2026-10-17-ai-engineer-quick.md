@@ -2,6 +2,8 @@
 
 Full explanation: [2026-10-17-ai-engineer-long.md](../long/2026-10-17-ai-engineer-long.md)
 
+Tags: ai-llm-agents, caching-queues-search, databases-sql
+
 ## Main question
 Explain your multi-agent document pipeline and the AI basics around it: chunking, retrieval, embeddings, search, cache, evals, agents, enterprise security.
 

@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-16. Fast revision. Full explanation, schema and tables: [2026-07-16-ai-assisted-coding-usage-dashboard-long.md](../long/2026-07-16-ai-assisted-coding-usage-dashboard-long.md).
 
+Tags: engineering-practices, react-nextjs-frontend, databases-sql, ai-llm-agents
+
 ## Main question
 Build a **web dashboard** for the head of engineering showing **usage of AI coding tools** (two tools, several employees, dummy JSON data), using an AI coding tool. Then: "how does the real data flow from the tools' usage APIs?"
 

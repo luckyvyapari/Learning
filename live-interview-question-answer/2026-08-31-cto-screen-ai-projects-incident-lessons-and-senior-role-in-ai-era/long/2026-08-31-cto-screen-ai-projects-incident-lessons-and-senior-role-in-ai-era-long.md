@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-31. A 30-minute **first conversation with the CTO** of a small AI startup (a voice agent that answers calls and handles bookings for hotels). They had a small tech team abroad, were opening a new office, and needed **a senior engineer**. The CTO said: "I am going to grill you about many things." It was a **conversation about judgment**, not a coding test.
 
+Tags: engineering-leadership, ai-llm-agents, behavioral-hr
+
 Quick version for revision: [2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era-quick.md](../quick/2026-08-31-cto-screen-ai-projects-incident-lessons-and-senior-role-in-ai-era-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

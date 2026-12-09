@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-12. A 25-minute **technical-fit screening** with an engineering manager (who also leads AI operations) at a large company's new technology center. The role: **senior individual contributor** on an **AI-powered observability product** built on open-source tools (a dashboard plugin, a metrics, logs and traces stack, a graph database and a vector store). The interviewer explained the product and its hardest problem (**root-cause analysis across hundreds of services**), which makes this a good **learning guide for AIOps**.
 
+Tags: ai-llm-agents, engineering-leadership, devops-cloud
+
 Quick version for revision: [2026-08-12-engineering-manager-screen-ai-observability-rca-agents-quick.md](../quick/2026-08-12-engineering-manager-screen-ai-observability-rca-agents-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

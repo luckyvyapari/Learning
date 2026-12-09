@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-07. Fast revision. Full explanation and the worked math: [2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning-long.md](../long/2026-08-07-intelligence-platform-intro-call-micro-frontends-elasticsearch-and-capacity-planning-long.md).
 
+Tags: system-design, react-nextjs-frontend, caching-queues-search
+
 ## Main question
 "What problems have you solved? What is a micro-frontend? How does your platform work? How have you used Elasticsearch?" Then the interviewer explained their challenge: **capacity**.
 

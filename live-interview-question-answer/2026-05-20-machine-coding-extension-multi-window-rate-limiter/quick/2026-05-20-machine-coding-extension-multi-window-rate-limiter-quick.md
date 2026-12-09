@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-20. Fast revision. Full explanation and code: [2026-05-20-machine-coding-extension-multi-window-rate-limiter-long.md](../long/2026-05-20-machine-coding-extension-multi-window-rate-limiter-long.md).
 
+Tags: coding-dsa, javascript-typescript, node-backend-api, system-design
+
 ## Main question
 Extend a one-user sliding-window limiter to **many users and many rules per user** (for example 10 per 15 s AND 20 per 30 s). Allow only if **all rules pass**. Graded on **extensibility**, then **scale**.
 

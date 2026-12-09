@@ -2,6 +2,8 @@
 
 Interview date: 2026-12-03. A management consulting company is building an AI platform where managers **chat with their business data** (finance, hiring, HR, branding). The interview is about **frontend architecture for many AI agents**, **streaming LLM answers**, and **trusting what the AI says**.
 
+Tags: ai-llm-agents, python, security-auth, node-backend-api
+
 Quick version for revision: [2026-12-03-full-stack-ai-engineer-quick.md](../quick/2026-12-03-full-stack-ai-engineer-quick.md)
 
 How to read this guide: every question has **What it really asks** (easy words), **A strong answer** (technical), and **What to avoid or add**.

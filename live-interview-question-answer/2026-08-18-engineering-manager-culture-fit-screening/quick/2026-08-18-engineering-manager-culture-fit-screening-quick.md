@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-18. Fast revision. Full explanation: [2026-08-18-engineering-manager-culture-fit-screening-long.md](../long/2026-08-18-engineering-manager-culture-fit-screening-long.md).
 
+Tags: engineering-leadership, behavioral-hr
+
 ## Main question
 A non-technical recruiter screening for an **engineering manager** role: what you do, why you want to leave, whether you fit the founders and the hard parts of the job.
 

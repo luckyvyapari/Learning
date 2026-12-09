@@ -2,6 +2,8 @@
 
 Quick version: [2026-11-30-full-stack-engineer-quick.md](../quick/2026-11-30-full-stack-engineer-quick.md)
 
+Tags: react-nextjs-frontend, javascript-typescript, node-backend-api, security-auth
+
 ## Main Question
 
 > **Explain what you personally built and owned, then prove your fundamentals.**

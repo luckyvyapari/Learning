@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-09. A 35-minute evening round for a **lead engineer** role. The interviewer first asked for the **most technically challenging project**, then moved to **serverless, databases, scaling and CAP**. The first half is a project story. The second half is fundamentals where the candidate lost marks.
 
+Tags: databases-sql, system-design, node-backend-api
+
 Quick version for revision: [2026-06-09-lead-engineer-backend-fundamentals-quick.md](../quick/2026-06-09-lead-engineer-backend-fundamentals-quick.md)
 
 How to read this guide: every question has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

@@ -2,6 +2,8 @@
 
 Interview date: 2026-04-22. Fast revision. Full explanation: [2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project-long.md](../long/2026-04-22-hr-screen-subscription-commerce-startup-career-story-and-impact-project-long.md).
 
+Tags: behavioral-hr, product-management
+
 ## Main question
 A recruiter checks consistency: introduction, why switch, a profile that differs from the resume, side projects, short tenures, company health, target company, skills timeline, one impact project.
 

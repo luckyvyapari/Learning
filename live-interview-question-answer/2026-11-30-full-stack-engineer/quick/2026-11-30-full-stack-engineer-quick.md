@@ -2,6 +2,8 @@
 
 Full explanation and code: [2026-11-30-full-stack-engineer-long.md](../long/2026-11-30-full-stack-engineer-long.md)
 
+Tags: react-nextjs-frontend, javascript-typescript, node-backend-api, security-auth
+
 ## Main question
 Explain what you personally built, then prove fundamentals: how Python and JavaScript run, a retry function, React basics, and blocking vs non-blocking.
 

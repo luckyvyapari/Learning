@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-15. Fast revision. Full explanation: [2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline-long.md](../long/2026-05-15-founder-second-call-art-display-platform-demo-ai-tool-stack-and-build-timeline-long.md). The first call is a separate guide: [2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-quick.md](../../2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan/quick/2026-05-01-founder-call-art-display-platform-scoping-and-phased-plan-quick.md).
 
+Tags: product-management, ai-llm-agents
+
 ## Main question
 A non-technical founder asks: show your past work, which AI tools you use, walk through your plan, how long and what monthly cost, and how to control screens in remote venues.
 

@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-26. A long (about 90 minutes) **AI-assisted full-stack coding round**. The interviewer (a front-end lead who works on a design system and "agentic repositories") gave one product problem: **build a website builder** where users drag and drop components and publish a site. The AI writes most of the code. The candidate **directs** it. Then the interviewer probed **schema change, safe rollout, and guardrails for AI-written code**.
 
+Tags: engineering-practices, ai-llm-agents, react-nextjs-frontend
+
 Quick version for revision: [2026-05-26-ai-assisted-coding-website-builder-quick.md](../quick/2026-05-26-ai-assisted-coding-website-builder-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate did / what to add**.

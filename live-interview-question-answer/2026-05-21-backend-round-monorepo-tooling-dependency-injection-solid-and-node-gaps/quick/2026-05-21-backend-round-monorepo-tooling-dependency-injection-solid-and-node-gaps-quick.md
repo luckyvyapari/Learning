@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-21. Fast revision. Full explanation: [2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-long.md](../long/2026-05-21-backend-round-monorepo-tooling-dependency-injection-solid-and-node-gaps-long.md).
 
+Tags: engineering-practices, javascript-typescript, databases-sql
+
 ## Main question
 Topics reported as asked: **monorepo build tool, dependency injection, SOLID, Node.js, database indexing**. The audio is mostly commentary, so this guide covers the **concepts to know**.
 

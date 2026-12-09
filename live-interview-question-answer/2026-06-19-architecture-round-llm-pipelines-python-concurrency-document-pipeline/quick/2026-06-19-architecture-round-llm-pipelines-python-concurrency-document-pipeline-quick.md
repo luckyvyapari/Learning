@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-19. Fast revision. Full explanation: [2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline-long.md](../long/2026-06-19-architecture-round-llm-pipelines-python-concurrency-document-pipeline-long.md).
 
+Tags: python, ai-llm-agents, system-design, caching-queues-search
+
 ## Main question
 Design a pipeline for **1,000 document uploads per second** (React, FastAPI, background processing, Postgres). Plus LangGraph, hallucination, evaluation, the GIL, Kafka vs RabbitMQ, duplicates.
 

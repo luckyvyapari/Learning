@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-13. A 60-minute system design round. The task: **a dashboard where clients upload media files, three AI models analyze them, and the user sees status and results.** About 70 percent backend, 30 percent UI (boxes only). Using AI tools for the UI was encouraged.
 
+Tags: system-design, ai-llm-agents, caching-queues-search
+
 Quick version for revision: [2026-07-13-system-design-media-analysis-quick.md](../quick/2026-07-13-system-design-media-analysis-quick.md)
 
 How to read this guide: every question has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate said / what to add**.

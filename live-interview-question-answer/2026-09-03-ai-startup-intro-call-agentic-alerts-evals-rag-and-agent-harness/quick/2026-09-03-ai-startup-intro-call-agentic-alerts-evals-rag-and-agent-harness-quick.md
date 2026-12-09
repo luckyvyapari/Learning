@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-03. Fast revision. Full explanation: [2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness-long.md](../long/2026-09-03-ai-startup-intro-call-agentic-alerts-evals-rag-and-agent-harness-long.md).
 
+Tags: ai-llm-agents, system-design
+
 ## Main question
 "Tell me your deepest project. Is it truly agentic? Have you built a full agent stack (harness, memory, orchestration)? Why change?"
 

@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-22. A 75-minute **AI-assisted coding round** for a senior engineer. Two interviewers, one of whom runs an AI-first team. The candidate was given a small starter project (FastAPI backend, React with Vite frontend, Docker) and had to **build a feature with an AI coding tool**. The round tests **how you work with the AI** more than the feature itself: planning, documents, tests, review.
 
+Tags: engineering-practices, node-backend-api, ai-llm-agents
+
 Quick version for revision: [2026-05-22-ai-assisted-coding-feature-flags-quick.md](../quick/2026-05-22-ai-assisted-coding-feature-flags-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer** (technical), and **What the candidate did / what to add**.

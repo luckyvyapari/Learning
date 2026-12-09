@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-19. A 27-minute **first-round screen** with the **head of product** at a trading-charts platform (about 3 million mostly Indian retail users, recently investor-backed, growing the team). The role: a **product manager for back-end-heavy work**: market-data integrations, broker connections, data quality, payments. The interviewer tested **trading-domain knowledge** ("if you do not know, say so, do not guess"), then **product process** and **AI in the product and in your own work**. The candidate had **not researched the company** and said so afterwards. This guide teaches the **domain answers** and the **product-manager answers** the round wanted.
 
+Tags: product-management, behavioral-hr
+
 Quick version for revision: [2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization-quick.md](../quick/2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

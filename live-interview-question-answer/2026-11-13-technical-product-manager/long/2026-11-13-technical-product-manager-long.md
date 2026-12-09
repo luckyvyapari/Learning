@@ -2,6 +2,8 @@
 
 Quick version: [2026-11-13-technical-product-manager-quick.md](../quick/2026-11-13-technical-product-manager-quick.md)
 
+Tags: product-management, ai-llm-agents, system-design
+
 ## Main Question
 
 > **You are the only product manager in a small team. Show how you run the product: how requirements reach you, how you prioritize, how you decide between client-specific and generic work, how you measure, and how you write a requirements document for a technical integration.**

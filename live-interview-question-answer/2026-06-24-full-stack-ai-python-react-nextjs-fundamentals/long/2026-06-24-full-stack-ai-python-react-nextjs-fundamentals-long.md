@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-24. A 45-minute **two-interviewer technical round** for a **full-stack AI engineer** on an internal coding-agent tool (a plugin inside the editor). Part 1 (Python and back end): REST security, JWT, API performance, an LLM content service. Part 2 (front end): React re-renders, reconciliation, micro front ends, rendering modes, bundle size, Context pitfalls, a dashboard design.
 
+Tags: python, react-nextjs-frontend, ai-llm-agents, node-backend-api
+
 Quick version for revision: [2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-quick.md](../quick/2026-06-24-full-stack-ai-python-react-nextjs-fundamentals-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

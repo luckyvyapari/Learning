@@ -2,6 +2,8 @@
 
 Quick version: [2026-10-16-ai-product-manager-quick.md](../quick/2026-10-16-ai-product-manager-quick.md)
 
+Tags: product-management, ai-llm-agents
+
 ## Main Question
 
 > **Walk through the product decisions behind an AI feature you built, then solve a live product case.**

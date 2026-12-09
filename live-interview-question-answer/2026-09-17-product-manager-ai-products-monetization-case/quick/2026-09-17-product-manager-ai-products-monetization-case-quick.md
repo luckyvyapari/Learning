@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-17. Fast revision. Full explanation: [2026-09-17-product-manager-ai-products-monetization-case-long.md](../long/2026-09-17-product-manager-ai-products-monetization-case-long.md).
 
+Tags: product-management, ai-llm-agents
+
 ## Main question
 "Pick a product you built. I will judge your product skills." Then: how does it make money, why would anyone pay, what stops a free AI chat?
 

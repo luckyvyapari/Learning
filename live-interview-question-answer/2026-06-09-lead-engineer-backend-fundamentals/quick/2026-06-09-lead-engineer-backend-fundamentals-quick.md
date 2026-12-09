@@ -2,6 +2,8 @@
 
 Interview date: 2026-06-09. Fast revision. Full explanation: [2026-06-09-lead-engineer-backend-fundamentals-long.md](../long/2026-06-09-lead-engineer-backend-fundamentals-long.md).
 
+Tags: databases-sql, system-design, node-backend-api
+
 ## Main question
 "Most challenging thing you built?" (a stock alert system on Lambda, Elasticsearch, Redis), then **fundamentals**: Lambda, SQL vs NoSQL, sharding, failover, CAP.
 

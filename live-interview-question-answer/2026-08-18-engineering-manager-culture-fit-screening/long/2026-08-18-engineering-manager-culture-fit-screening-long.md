@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-18. A 35-minute **recruiter-led screening** for an **engineering manager** role at an early-stage startup with founders in another country. Not technical. The interviewer wanted to know whether the candidate's **expectations, working style and goals** fit the founders, and described the process and the hard parts of the job honestly.
 
+Tags: engineering-leadership, behavioral-hr
+
 Quick version for revision: [2026-08-18-engineering-manager-culture-fit-screening-quick.md](../quick/2026-08-18-engineering-manager-culture-fit-screening-quick.md)
 
 How to read this guide: every section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**. This is a good guide for **behavioural and "tell me about yourself" rounds**, and for moving from engineer to manager.

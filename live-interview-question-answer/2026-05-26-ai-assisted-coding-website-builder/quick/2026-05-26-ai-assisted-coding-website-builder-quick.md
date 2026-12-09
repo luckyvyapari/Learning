@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-26. Fast revision. Full explanation: [2026-05-26-ai-assisted-coding-website-builder-long.md](../long/2026-05-26-ai-assisted-coding-website-builder-long.md).
 
+Tags: engineering-practices, ai-llm-agents, react-nextjs-frontend
+
 ## Main question
 Build a **website builder** with an AI coding tool: drag and drop components, save, publish. Every future feature must be easy to add. Give a reason for each library. Then: change the schema for layouts, ship it safely, keep AI code high quality.
 

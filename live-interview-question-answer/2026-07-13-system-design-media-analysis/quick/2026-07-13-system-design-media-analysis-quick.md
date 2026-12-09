@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-13. Fast revision. Full explanation, schema and tables: [2026-07-13-system-design-media-analysis-long.md](../long/2026-07-13-system-design-media-analysis-long.md).
 
+Tags: system-design, ai-llm-agents, caching-queues-search
+
 ## Main question
 Dashboard: users **upload media files**, **three AI models** (different speeds) analyze them, user sees **status and results**. Last **6 months hot**, older **on demand**. Scale: **100 to 500 users, 1 to 2 files a day, about 2 MB**.
 

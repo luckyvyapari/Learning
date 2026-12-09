@@ -2,6 +2,8 @@
 
 Interview date: 2026-05-26. A high-level-design round (low-level design "if time permits", and it was not reached). The task: **design a notification system** used by internal and external clients. About 45 minutes of discussion.
 
+Tags: system-design, caching-queues-search, node-backend-api
+
 Quick version for revision: [2026-05-26-system-design-notification-service-quick.md](../quick/2026-05-26-system-design-notification-service-quick.md)
 
 **A note on this guide's source.** The audio of this interview is poor and much of the Hindi is not recognised, so some of the interviewers' follow-up questions are only partly readable. Where a follow-up is **inferred from the context and the candidate's reply**, it is marked **(reconstructed)**. The problem statement, the candidate's design and the main topics (scale, Kafka, database connections, priority, rate limiting, template rendering) are clear.

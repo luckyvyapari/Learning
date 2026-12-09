@@ -2,6 +2,8 @@
 
 Interview date: 2026-08-19. Fast revision. Full explanation: [2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization-long.md](../long/2026-08-19-product-manager-screen-trading-domain-prd-and-prioritization-long.md).
 
+Tags: product-management, behavioral-hr
+
 ## Main question
 A head of product tests **trading basics**, then **process, PRDs, prioritization and AI quality**. Know the company's product before the call.
 

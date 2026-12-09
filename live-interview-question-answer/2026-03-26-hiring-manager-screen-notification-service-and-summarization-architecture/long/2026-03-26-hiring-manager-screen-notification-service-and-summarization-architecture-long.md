@@ -2,6 +2,8 @@
 
 Interview date: 2026-03-26. A 28-minute **first-round conversation with a product and engineering leader** at a private-equity firm's new AI lab (energy sector). The role: **full-stack engineer with AI and retrieval experience**. The interviewer's feedback at the end: **"when I asked why, you jumped to the technology. Probe the problem first."** That feedback is the main lesson.
 
+Tags: system-design, ai-llm-agents, caching-queues-search
+
 Quick version for revision: [2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture-quick.md](../quick/2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture-quick.md)
 
 How to read this guide: each section has **What it really asks** (easy words), **A strong answer**, and **What the candidate said / what to add**.

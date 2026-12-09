@@ -2,6 +2,8 @@
 
 Interview date: 2026-09-29. Fast revision. Full explanation: [2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors-long.md](../long/2026-09-29-co-founder-screen-product-role-problem-framing-metrics-and-competitors-long.md).
 
+Tags: product-management, behavioral-hr
+
 ## Main question
 "What problem did you solve? What does your accuracy number mean? Who are your competitors? Are you a product manager or an engineer?"
 

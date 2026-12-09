@@ -2,6 +2,8 @@
 
 Full explanation: [2026-11-02-product-manager-hr-screening-long.md](../long/2026-11-02-product-manager-hr-screening-long.md)
 
+Tags: behavioral-hr, product-management
+
 ## Main question
 "Tell me about your career and what you are looking for next." A recruiter screen: story, reasons, company fit, location, notice period, salary.
 

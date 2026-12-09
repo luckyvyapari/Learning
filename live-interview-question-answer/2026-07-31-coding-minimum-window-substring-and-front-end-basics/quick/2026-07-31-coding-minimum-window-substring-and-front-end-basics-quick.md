@@ -2,6 +2,8 @@
 
 Interview date: 2026-07-31. Fast revision. Full explanation and code: [2026-07-31-coding-minimum-window-substring-and-front-end-basics-long.md](../long/2026-07-31-coding-minimum-window-substring-and-front-end-basics-long.md).
 
+Tags: coding-dsa, react-nextjs-frontend, javascript-typescript
+
 ## Main question
 Return the **smallest substring of `s` containing every character of `t`** (with duplicates). Then four front-end basics.
 
