@@ -77,7 +77,7 @@ OVERRIDES = {k: v for k, v in json.loads(_ov.read_text()).items() if not k.start
 def load_guides():
     guides = []
     for d in sorted(ROOT.iterdir(), reverse=True):
-        if not d.is_dir() or d.name.startswith((".", "by-topic")):
+        if not d.is_dir() or d.name.startswith((".", "by-topic", "hinglish")):
             continue
         longs = [p for p in (d / "long").glob("*-long.md") if not p.name.startswith("._")]   # skip macOS AppleDouble files
         quicks = [p for p in (d / "quick").glob("*-quick.md") if not p.name.startswith("._")]
