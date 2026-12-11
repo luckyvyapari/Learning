@@ -54,3 +54,18 @@ Tags: system-design, react-nextjs-frontend, caching-queues-search
 - Estimates mein duplicates ignore karna.
 - Andhadhund scaling.
 - Freshness monitoring nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Koi khaas problem? | Pichhli job mein micro-frontend aur current job mein alerting system bataya | Interviewer ne toka "problem statement kya hai?"; solution se pehle 1-line problem bolo |
+| 2. Micro-frontend kya hai? | Kai apps/components ko orchestrator ke through ek site mein compose karna bataya | Core idea sahi tha; Module Federation naam se bolna tha |
+| 3. Kaise banate hain? | Sirf "orchestrator" (single-spa style) aur alag repos ka zikr kiya | Module Federation, web components, iframes aur edge composition options jodo |
+| 4. Nuksan? | Benefits (independent deploy, team ownership) bataye, trade-offs nahi | Duplicate bundles, shared state/styling aur testing complexity ke costs jodo |
+| 5. Kab avoid? | Call par is par alag se baat nahi hui | Saaf bolo chhoti team ya chhote product ke liye micro-frontends avoid karein |
+| 6. Elasticsearch kab fit? | Full-text search aur nested aggregations ke liye primary DB ki tarah use bataya | Inverted index aur yeh ki ES ledger/transactional DB nahi, search index hai, jodo |
+| 7. Exact vs fuzzy? | Fuzzy aur full-text use bataya, custom embeddings nahi | Analyzers, BM25 aur `fuzziness` settings ko crisp samjhao |
+| 8. Matlab se? | Embeddings use nahi kiye kyunki setup inherited tha | Dense vectors/kNN aur BM25 ke saath hybrid search + labelled eval jodo |
+| 9. Alternatives? | Inherited choice kaha, par concrete alternatives (ClickHouse, pgvector) nahi ginaye | Vector DB, Postgres FTS/`pgvector` aur analytics ke liye ClickHouse ka naam lo |
+| 10. Same naam, alag cheez? | Interviewer ne khud capacity aur contextual relevance ("Amazon") challenge bataya | Capacity math (`sources * tokens * 0.9`) aur entity disambiguation/reranker jodo |

@@ -56,3 +56,16 @@ AI tool se FastAPI CRUD app banao, phir **soft delete, audit trail aur rate limi
 - Kai servers par in-memory limiter.
 - Aisa code demo karna jo samjha nahi sakte.
 - PUT aur PATCH confuse.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. SSE vs polling? | Polling frontend/DB heavy thi isliye SSE par gaye (pehle WebSockets bol diya) | WebSockets aur SSE mix mat karo; comparison table aur Redis pub/sub jodo |
+| 2. Node ya FastAPI? | I/O ke liye Node aur AI/agent services ke liye FastAPI bataya | Criteria sahi the; cold starts/timeouts aur crisp bol sakte the |
+| 3. Service-to-service auth? | Call par is sawal ka jawab nahi diya | JWKS se JWT verify, short-lived service tokens (mTLS/OAuth) aur user context pass jodo |
+| 4. PUT vs PATCH? | PUT "major upgrade" aur PATCH "minor upgrade" bataya | "Full replacement vs partial update" aur idempotency ka rule bolo |
+| 5. Lambda kyun? | Independent endpoints, no server management, kam cost bataya | Sahi; bas serverless timeout aur cold-start trade-offs ek line mein jodo |
+| 6. Rate limiter: session ya database? | Bola "`slowapi` pehli baar suna", aur code padhkar sunaya | Demo se pehle library samjho: client-keyed memory counters (prod mein Redis) aur `429` |
+| 7. Soft delete ke jaal? | `is_deleted` + restore API banaya; code review mein deleted filter aur username reuse pakda | `deleted_at` timestamp, partial unique index aur `.db` file kholna seekho |
+| 8. RAG role ko kya chahiye? | LangChain, Pydantic, semantic cache, Celery/BullMQ aur Grafana/OTel bataye | Invoices/reports ke liye RAG pipeline (OCR, chunking, metadata retrieve, rerank, cite) jodo |

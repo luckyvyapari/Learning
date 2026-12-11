@@ -118,6 +118,8 @@ Yeh pehle kuch minutes mein zor se bolo. Domain ki galat picture galat data mode
 
 ### Cross Question 1: "Tum third party ho aur har tool ki usage API tak access hai. End to end batao data un APIs se dashboard tak kaise pahunchta hai."
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki admin ko employee add karna hoga aur phir periodic sync API / organization API se har tool ka usage pull karke store karenge, lekin normalization, watermark aur upsert key jaise pipeline steps clear nahi kiye.
+
 **Yeh asal mein kya poochta hai:** "Mock ke aage, kya tum ingestion, storage aur read path design kar sakte ho?"
 
 **Ek strong answer:**
@@ -137,7 +139,11 @@ Tool B usage API --/                                       |
 6. **Read path:** dashboard API daily table par **SQL aggregations** chalati hai. 10 se 1,000 employees par yeh tez hai. Indexes aur caching baad mein jodo.
 7. **Operations:** har run `sync_runs` mein log karo (start, end, rows, errors). Agar kisi tool ka 24 ghante se successful sync na ho to **alert**. **Rate limits** ka dhyan rakho (backoff). **API keys** secrets manager mein rakho, kabhi front end mein nahi.
 
+**Farq / kya jodna hai:** Periodic sync ka idea sahi tha; 5-step pipeline — connector adapter, watermarked scheduled sync, email/model normalization, unique-key upsert aur `sync_runs` monitoring — structure mein bolna chahiye tha.
+
 ### Cross Question 2: "Scheduled sync kyun, admin page kholte hi tool APIs live call kyun nahi?"
+
+**Candidate ne kya jawab diya:** Candidate ne rate limits aur ek external tool fail hone ke risk ka zikr kiya, aur latency bachane ke liye hourly sync job suggest kiya.
 
 **Ek strong answer (trade-off table):**
 
@@ -151,9 +157,11 @@ Tool B usage API --/                                       |
 | History | **Rakhi jaati hai** (6 mahine chart kar sakte ho) | Aksar vendor ki window se limited |
 | Tools compare karna | Same schema, aasaan joins | Har call par alag formats |
 
-**Admin dashboard** ke liye "ek ghante tak purana" theek hai. Ek sync trigger karne wala optional **"Refresh now"** button do. Candidate ne achhi wajah di (rate limits aur ek tool fail hona), aur latency aur hourly job ka zikr kiya. **History retention** aur **ek normalized schema** jodo.
+**Farq / kya jodna hai:** Rate limits aur reliability sahi wajahen thin; history retention (6 mahine chart karna), ek normalized schema aur "Refresh now" option jodna chahiye.
 
 ### Cross Question 3: "Vendor ka data tumhare data model mein kaise map hota hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne pehle kaha ki admin ko employee add karna padega, phir pushback par bola ki vendor ki organization/members API se periodic sync karke users aur unki IDs pull kar sakte hain.
 
 **Yeh asal mein kya poochta hai:** "Kya tum identity-mapping problem jaante ho?"
 
@@ -164,7 +172,11 @@ Tool B usage API --/                                       |
 - `model` ko normalized id ke roop mein store karo. Vendor ka original name debugging ke liye ek column mein rakho.
 - **Cost:** agar vendor cost deta hai to store karo. Agar sirf tokens hain to `model_prices (model_id, input_per_1k, output_per_1k, valid_from)` table se compute karo, taaki price badlav history ko rewrite na kare.
 
+**Farq / kya jodna hai:** Members API sync sahi tha; `external_accounts` mapping table (email match + manual override), normalized `model_id` aur `model_prices` history table jodna chahiye.
+
 ### Cross Question 4: "Tumhara data model kaisa dikhta hai? Kya `usage.json` time series hai? Kya tum ise aise store karoge?"
+
+**Candidate ne kya jawab diya:** Candidate ne maana ki usne time-series databases par kaam nahi kiya aur AI-generated `usage.json` ko poori tarah samajh nahi paya tha; phir tool vs model `type` aur SQL fit hone ki baat ki.
 
 **Yeh asal mein kya poochta hai:** "Kya tum samajhte ho tumne kya generate kiya, aur asli tables design kar sakte ho?"
 
@@ -192,9 +204,11 @@ sync_runs        (id PK, tool_id, started_at, finished_at, status, rows_written,
   - Time range: `WHERE date >= :from AND date < :to`, ek parameter jo **har** widget use karta hai.
 - **Rollups:** table badhe to monthly summary table jodo.
 
-**Candidate ne kya kaha:** ek tool vs LLM `type` field, employee par subscription arrays, aur "main service id store karunga". Woh is idea tak pahunchaa ki tool aur model alag hain (tool kai models use karta hai), lekin der se aur unclear tareeke se. Upar ki table poora jawab hai.
+**Farq / kya jodna hai:** AI-generated JSON ko bina review kiye accept karna sabse bada gap tha; seedhe bolo ki `usage_daily` ek daily time-series table hai aur `(employee_id, tool_id, model_id, date)` upsert key ke saath plain Postgres kaafi hai.
 
 ### Cross Question 5: "Dashboard ko kaise test aur verify karoge?"
+
+**Candidate ne kya jawab diya:** Yeh sawal call par seedha nahi poochha gaya (call mein time khatam ho gaya aur filters/time-range bugs poore fix nahi ho paye the).
 
 (Seedha nahi poochha gaya, lekin AI-assisted round mein expected.)
 
@@ -203,6 +217,8 @@ sync_runs        (id PK, tool_id, started_at, finished_at, status, rows_written,
 - **Ek time-range state** (URL mein, jaise `?range=30d`) jo saare widgets ko feed kare. Yeh yahan dikhe bug ko rokta hai, jahan selector kuch nahi badal raha tha.
 - **Click karke smoke check:** har selector, har page, khali range ke saath har chart.
 - Ek component ke liye AI se **apna code samjhane** ko kaho, check ke roop mein ki tum use samajhte ho.
+
+**Farq / kya jodna hai:** Aggregations ke unit tests, deterministic seeded data, shared URL time-range state (`?range=30d`), aur har phase ke baad click-through verification se filters tootne se bach sakte the.
 
 ---
 

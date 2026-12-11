@@ -54,3 +54,16 @@ Tags: ai-llm-agents, engineering-leadership, devops-cloud
 - Agents ko write access.
 - Evaluation set nahi.
 - Hot shard key.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. MongoDB sharding? | 6 saal use kiya par sharding prod mein nahi ki, sirf theory samajhta hai | Shard key rules (high cardinality, even spread, hot shard se bachna) aur `explain()` bolo |
+| 2. Graph database? | Neo4j use nahi kiya, par 1 din mein POC kar sakta hai; social network se joda | Social network ki jagah service dependency graph aur upstream impact analysis bolo |
+| 3. Scraping ki jagah AI kyun? | Open-source app mein browser-use + sub-agents + Pydantic validation bataya | Rule-based vs non-deterministic summarization/extraction ka farq aur crisp bolo |
+| 4. Token monitoring? | Open-source app mein abhi monitor nahi kiya; zaroorat par open-source tool dekhega | Pehle din se `(user, feature, model, tokens, cost)` logging aur budgets bolo |
+| 5. Teams ke across token spend control? | Call par token attribution aur gateway quotas par deep jawab nahi diya | Per-team API keys, quotas aur AI gateway enforcement jodo |
+| 6. DevOps? | AWS, Docker Swarm, GitHub Actions bataya; Kubernetes limited (alag team) | Ek concrete CI/CD pipeline aur K8s basics (pods, deployments, probes, limits) jodo |
+| 7-9. Sirf traces / Logs compress / Agent safety? | Interviewer ne RCA product aur governance samjhaya; candidate ne MCP/security par sawal poochhe | System design ke liye signal correlation, log clustering aur read-only + PR approval jodo |
+| 10. Ideas kahan se aate hain? | Candidate ne product exploration aur roadmap par sawal poochha; interviewer ne engineer-led proposals bataye | Product-engineering bridge achha dikha; roadmap alignment ke liye concrete idea pitch taiyaar rakho |

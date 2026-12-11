@@ -30,9 +30,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apna product aur apna hissa describe karo."
 
-**Ek strong answer:** ek platform jo **social aur news data pull karta hai**, **analysis models** chalata hai, documents ko **search database** mein store karta hai; tumhari team upar **dashboards aur tools** banati hai. Candidate ne yeh kaha aur phir **agent-based summary feature** describe kiya: users ko ek stock ke liye 10,000 se 20,000 documents milte hain aur woh padh nahi sakte, isliye **summary button** banaya gaya.
+**Candidate ne kya jawab diya:** Candidate ne bataya ki platform social/news data ko Elasticsearch mein store karta hai aur jab users ko ek stock ke 10,000-20,000 documents milte hain to woh sab nahi padh sakte, isliye unhone agent-based summary button banaya.
+
+**Ek strong answer:** ek platform jo **social aur news data pull karta hai**, **analysis models** chalata hai, documents ko **search database** mein store karta hai; tumhari team upar **dashboards aur tools** banati hai.
+
+**Farq / kya jodna hai:** Product aur summary feature ki zaroorat sahi batayi; bas data pipeline vs dashboard team ki ownership aur apna specific hissa aur crisp bolna chahiye.
 
 ### Cross Question 2: "Summary request end to end kaise kaam karti hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki Summarize click par Lambda call microservices se documents fetch karta hai aur ~100 ke batches mein LangChain agent flow mein bhejkar summary/sentiment combine karta hai, lekin "documents model tak kaise pahunchte hain?" poochhne par chunking/retrieval nahi samjha paya.
 
 **Ek strong answer (candidate ka flow, saaf kiya hua):**
 1. User document section par **Summarize** click karta hai.
@@ -42,13 +48,21 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 **Interviewer ne kis par dabaya:** "LangChain **model ko call karne** ka framework hai. Model ko tumhare documents pehle se nahi pata. **Documents us tak kaise pahunchte hain?**" Yeh key point hai.
 
-**Ek strong answer:** **LangChain sirf orchestrate karta hai.** Documents ko **prompt mein daalna** hoga (batch ke hisaab se) ya bahut zyada hone par **vector store se retrieve** karna hoga. Model aur kuch nahi jaanta. Isliye pipeline hai: **fetch, chunk, (zaroorat par embed aur retrieve), prompt, summarize, combine**. Candidate ne jawab diya "hum ek baar mein 100 documents pass karte hain", jo map-reduce ke liye sahi hai, lekin usne **chunking aur retrieval** nahi samjhaya, jo interviewer chahta tha.
+**Ek strong answer:** **LangChain sirf orchestrate karta hai.** Documents ko **prompt mein daalna** hoga (batch ke hisaab se) ya bahut zyada hone par **vector store se retrieve** karna hoga. Model aur kuch nahi jaanta. Isliye pipeline hai: **fetch, chunk, (zaroorat par embed aur retrieve), prompt, summarize, combine**.
+
+**Farq / kya jodna hai:** Batch size (100 docs) bataya jo map-reduce ke liye sahi hai, lekin yeh saaf nahi samjha paya ki LangChain sirf orchestrator hai aur data model tak chunking + prompt/retrieval ke through hi pahunchta hai.
 
 ### Cross Question 3: "Kaun sa model use karte ho?"
 
-**Ek strong answer:** models ke naam honestly batao (candidate: **kuch jagah Gemini, kuch jagah OpenAI models**), aur **kyun**: cost, speed, context length, tumhare task par quality, aur unhe **kaise compare karte ho** (chhota evaluation set).
+**Candidate ne kya jawab diya:** Candidate ne honestly bataya ki kuch jagah Gemini aur kuch jagah OpenAI models use karte hain.
+
+**Ek strong answer:** models ke naam honestly batao, aur **kyun**: cost, speed, context length, tumhare task par quality, aur unhe **kaise compare karte ho** (chhota evaluation set).
+
+**Farq / kya jodna hai:** Model names batane ke saath cost, latency, context window aur ek chhote eval set par comparison ka logic jodna chahiye.
 
 ### Cross Question 4: "Chunks aur vector context kaise banate ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne call par chunking aur vector context pipeline (chunk size, overlap, metadata, embedding, hybrid search) cover nahi kiya (audio bhi kuch hisson mein unclear tha).
 
 **Yeh asal mein kya poochta hai:** "Kya tum retrieval samajhte ho, sirf prompting nahi?"
 
@@ -74,6 +88,8 @@ Samjhane layak choices:
 - **Evaluation:** sahi source chunks ke saath labelled sawalon ka set, **recall at k** aur answer faithfulness naapo.
 
 **Kab retrieve, kab map-reduce:** **sab kuch ki summary** ko **map-reduce** chahiye (saare documents matter karte hain). **Question answering** ko **retrieval** chahiye (sirf kuch chunks matter karte hain).
+
+**Farq / kya jodna hai:** Poora RAG pipeline — clean, structure-aware chunking (~500 tokens, 10-20% overlap), metadata filters, same embedding model, hybrid search, rerank aur `recall@k` eval — taiyaar karke bolna chahiye.
 
 ---
 

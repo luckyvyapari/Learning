@@ -62,3 +62,15 @@ for (let r=0;r<nums.length;r++){ sum+=nums[r];
 - Mixed embedding models.
 - Sort skip karna.
 - Array mein na hone wala target.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Summary request flow? | Summarize click -> Lambda -> microservices fetch -> ~100 ke batches mein LangChain flow | Flow sahi tha; bas chunking aur retrieval ka link saaf karna baaki tha |
+| 2. LangChain kya karta hai? | Sirf "ek baar mein 100 docs pass karte hain" bola, model ko data kaise milta hai nahi samjhaya | Bolo LangChain sirf orchestrator hai; data chunking + prompt/retrieval se jaata hai |
+| 3. Map-reduce ya retrieval? | Summary flow bataya par map-reduce vs QA retrieval distinction nahi diya | Sabki summary = map-reduce, QA = retrieval saaf alag karo |
+| 4-7. Chunk size / Hybrid / Embedding / Eval? | Call par chunking aur vector context pipeline cover nahi hua | ~500 tokens + overlap, metadata filters, same embedding model, hybrid search aur `recall@k` jodo |
+| 8. Coding problem mein sort kyun? | Example samjha, sorting aur two pointers ki baat ki | Sort karke `nums[r]` ke sabse kareeb chhote elements lena sabse sasta hai — yeh rule bolo |
+| 9. Complexity? | Cost formula (`max * count - sum`) aur validity check par atka, time se aage gaya | Running sum se O(1) cost check aur O(n log n) sort + O(n) window saaf bolo |
+| 10. Coding mein atke? | Kaafi der chupchaap ideas try kiye, ant mein sahi insight par aaya | 3-element example haath se chalao, invariant bolo aur 5 min baad hint maango |

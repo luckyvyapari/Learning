@@ -54,3 +54,15 @@ Tags: product-management, behavioral-hr
 - Aisa experience claim karna jo detail mein nahi bata sakte.
 - "Koi competitor nahi."
 - Sawal poochhne ki jagah bachav.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Kaun si problem solve ki? | Pehle company pitch ki, phir alerting/20-25 min research bataya; interviewer ko problem clear nahi hui | Company nahi, user -> job -> cost -> evidence -> solution -> metric frame mein bolo |
+| 2. 95 percent ka matlab? | Teen factors (buzz, sentiment, price) par 1 mahine mein 95% sahi bola | Outcome definition, sample size, baseline, precision/recall aur limits define nahi kiye |
+| 3. Trading firm kyun nahi bane? | Advisory SaaS product hai aur trading se compliance load badhta hai bola | Advice vs execution risk aur time-saving value ko aur crisp bolo |
+| 4. Competitors kaun? | US space mein koi direct competitor nahi bata paya, sirf in-house bank tools bola | Har call se pehle 1-page market map (3 direct, 2 substitutes) taiyaar rakho |
+| 5. Competitors nahi pata? | Space crowded hai kaha, par competitors dhoondhne ka method nahi bataya | Honest raho aur discovery method (users ke tools, reviews, 5 user calls) dikhao |
+| 6. PM ya engineer? | "Dono" bola, jisse co-founder ne PM skills par sawal uthaye | Apna asli role (engineer jo product decisions own karta hai, formal PM title nahi) bolo |
+| 7-10. Back-test / JD / Product / Closing? | JD call se thik pehle padhi; competitors/PM gap par call jaldi khatam hui | Ek din pehle JD + product use karo, aur end mein "strong candidate kya dikhata?" poochho |

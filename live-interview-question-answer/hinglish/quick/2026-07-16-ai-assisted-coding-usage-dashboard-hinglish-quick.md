@@ -57,3 +57,13 @@ Scoping, **AI ko drive karna** (plan, phases, review), **data samajhna**, aur **
 - Unique key nahi, isliye duplicates.
 - Selector jo sirf ek chart badalta hai.
 - Tests nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. End to end data flow? | Admin add kare aur periodic sync / org API se usage pull karne ko kaha | 5-step pipeline (connector, watermark sync, normalize, upsert, `sync_runs` monitor) saaf bolo |
+| 2. Scheduled sync vs live API calls? | Rate limits, tool failure risk aur hourly sync job bataya | History retention (6 mahine charts), normalized schema aur "Refresh now" jodo |
+| 3. Vendor data apne model mein map? | Pehle manual admin add kaha, phir org/members API se sync bataya | `external_accounts` mapping table (email match), normalized models aur `model_prices` jodo |
+| 4. Data model? Kya time series hai? | Maana time-series DB nahi kiya; AI-generated `usage.json` samjha nahi tha | Apna schema pehle define karo: `usage_daily` table + `(employee_id, tool_id, model_id, date)` key |
+| 5. Testing? | Call par seedha nahi poochha gaya; app mein time-range filter aur charts toote the | Aggregation unit tests, seeded data, shared URL `?range=` state aur har phase ke baad run/click |

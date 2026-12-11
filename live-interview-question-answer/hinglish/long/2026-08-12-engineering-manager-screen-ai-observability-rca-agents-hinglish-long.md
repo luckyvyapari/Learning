@@ -33,6 +33,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "MongoDB ka experience? Sharding aur performance?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki usne 6 saal alag-alag startups mein MongoDB use kiya hai, lekin early-stage startups mein scaling ki wajah se production sharding nahi ki — sirf theory mein samajhta hai.
+
 **Yeh asal mein kya poochta hai:** "Kya tumne ise scale par chalaya hai, aur kya tum concepts samajhte ho?"
 
 **Ek strong answer:** **honestly** batao kya use kiya (document models, indexes) aur kya production mein **nahi** chalaya. Phir concepts dikhao:
@@ -40,11 +42,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 - **Replica sets** high availability aur read scaling dete hain.
 - Performance: **query ke shape se match karte indexes**, projections, unbounded arrays se bacho, `explain()` use karo.
 
-Candidate ne kaha ki woh sharding theory mein samajhta hai aur is database ke saath production mein use nahi ki, kyunki woh chhote startups mein tha. **Honest, achha. Shard key rule jodo.**
+**Farq / kya jodna hai:** Honest hona achha tha, lekin sirf "theory samajhta hoon" bolne ke bajaye shard key rules (high cardinality, even spread, hot shard se bachna) aur `explain()`/indexes bolna chahiye tha.
 
 ### Cross Question 2: "Graph databases?"
 
-**Ek strong answer:** graph database **nodes aur relationships** rakhta hai, **dependency maps** (kaun si service kisko call karti hai), **impact analysis** aur **multi-hop sawal** ("is failing service ke upstream mein kya hai?") ke liye ideal. Query language: **Cypher**. Candidate ne use nahi kiya tha lekin bola ki woh **ek din mein basic proof of concept** bana sakta hai. **Strong move: use case ka naam lo (service dependency graph) taaki woh dekhein tum samajhte ho woh ise kyun use karte hain.** Baad mein usne andaza lagaya ki yeh social networks se related hai aur ek cloud provider ke document database (jo MongoDB-compatible hai) ke baare mein poochha: theek, lekin **call se pehle ek use case seekho**.
+**Candidate ne kya jawab diya:** Candidate ne kaha ki usne Neo4j jaise graph DBs ko production mein use nahi kiya, lekin woh ek din mein basic POC bana sakta hai (baad mein usne graph/document DBs ko social networks se joda).
+
+**Ek strong answer:** graph database **nodes aur relationships** rakhta hai, **dependency maps** (kaun si service kisko call karti hai), **impact analysis** aur **multi-hop sawal** ("is failing service ke upstream mein kya hai?") ke liye ideal. Query language: **Cypher**.
+
+**Farq / kya jodna hai:** Ek din mein POC karne ki willingness achhi thi; lekin social media ki jagah is role ke use case — **service dependency graph aur upstream impact analysis** — ka naam lena chahiye tha.
 
 ---
 
@@ -52,17 +58,25 @@ Candidate ne kaha ki woh sharding theory mein samajhta hai aur is database ke sa
 
 ### Cross Question 1: "Kya tumne agents banaye hain? Plain scraping ki jagah AI kyun?"
 
+**Candidate ne kya jawab diya:** Candidate ne apni open-source civic app ka example diya jahan woh browser-use skill se pages scrape karta hai, missing fields ke liye sub-agents chalakar Pydantic se validate karta hai, aur FastAPI + Next.js monorepo mein configurable models (Ollama, Gemini, Perplexity) use karta hai.
+
 **Ek strong answer (candidate ki open-source civic-data app):**
 - **AI kyun:** kai alag pages se extraction (**browser-automation skill** use karo), poore profiles ki **summaries**, aur **ratings** (jaise education se) rule-based nahi hain.
 - **Architecture:** ek command-line job records chunta hai, **missing fields** dhoondhta hai, **har field ke liye sub-agents** chalata hai (political background, education, cases), aur **har result ko Pydantic schema se validate** karta hai. Data JSON files mein rehta hai (pull request se editable) jo har hafte hosted database se sync hoti hain. Back end FastAPI, front end Next.js ek hi repository mein. Model layer **configurable** hai (local models, Gemini, ek search-grounded model).
 
+**Farq / kya jodna hai:** Architecture aur validation kaafi strong the; bas yeh saaf bolna ki non-rule-based summarization/extraction ke liye AI chuna aur scraping ko deterministic rakha, jawab ko aur sharp banata hai.
+
 ### Cross Question 2: "Kya token usage monitor karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki abhi open-source app mein token monitoring nahi lagayi hai; zaroorat padne par LangSmith paid hone ki wajah se koi open-source observability tool use karega.
 
 **Yeh asal mein kya poochta hai:** "Kya tum cost aur attribution ke baare mein sochte ho?"
 
-**Ek strong answer:** **haan, hamesha**: tokens **har request, har user, har feature** par ginो, **budgets aur alerts** lagao, **caching** use karo, aasaan steps ke liye chhote models, aur **input trim** karo. Tools: provider usage dashboards, tracing tool (LangSmith paid hai; open-source alternatives hain), ya apni table `(user, feature, model, tokens_in, tokens_out, cost, latency)` ke saath. Candidate ne kaha ki free project ke liye zaroorat nahi padi, woh open-source observability tool use karega, aur usne ek ke baare mein **suna** tha. **Behtar:** "Main pehle din se har call ka usage table mein log karunga."
+**Ek strong answer:** **haan, hamesha**: tokens **har request, har user, har feature** par gino, **budgets aur alerts** lagao, **caching** use karo, aasaan steps ke liye chhote models, aur **input trim** karo. Tools: provider usage dashboards, tracing tool (LangSmith paid hai; open-source alternatives hain), ya apni table `(user, feature, model, tokens_in, tokens_out, cost, latency)` ke saath.
 
 Interviewer ne observability context mein wahi point dabaya: **"bahut saare tokens use ho rahe hain: kaise pata chalega kaun use kar raha hai aur ise kaise control karoge?"** Jodo: **per-team keys, quotas, ek gateway jo limits log aur enforce kare.**
+
+**Farq / kya jodna hai:** "Abhi monitor nahi karte" bolne ke bajaye bolo ki production mein pehle din se har call `(user, feature, model, tokens, cost)` log karoge aur per-team keys + gateway quotas lagayoge.
 
 ---
 
@@ -70,7 +84,11 @@ Interviewer ne observability context mein wahi point dabaya: **"bahut saare toke
 
 ### Cross Question: "Kya DevOps ka experience hai?"
 
-**Ek strong answer:** role engineer se apna kaam **build, test aur deploy** karne ki ummeed rakhta hai (GitHub Actions ke saath CI/CD, **Kubernetes**, cloud). Candidate ne ek cloud par serverless functions, search service, containers, virtual machines, storage aur DNS, doosre par personal projects, GitHub Actions experience, **Kubernetes limited** (alag team ke paas tha) gina, aur "end to end chalane ko taiyaar" kaha. **Ek pipeline example jodo jo tumne likhi** (build, test, image, deploy, rollback), aur Kubernetes basics ki list: pods, deployments, services, ingress, config maps aur secrets, probes, resource limits.
+**Candidate ne kya jawab diya:** Candidate ne AWS (EC2, S3, Route 53, Lambda, Elasticsearch, Docker Swarm), GCP (personal), aur GitHub Actions ka experience bataya, lekin maana ki Kubernetes par zyada kaam nahi kiya kyunki alag team sambhalti thi.
+
+**Ek strong answer:** role engineer se apna kaam **build, test aur deploy** karne ki ummeed rakhta hai (GitHub Actions ke saath CI/CD, **Kubernetes**, cloud).
+
+**Farq / kya jodna hai:** Cloud aur GitHub Actions experience sahi tha; ek concrete CI/CD pipeline example (build -> test -> image -> deploy -> rollback) aur Kubernetes basics (pods, deployments, services, probes, resource limits) jodna chahiye.
 
 ---
 

@@ -100,14 +100,18 @@ Candidate ne har stock ke liye **10,000 se 20,000 documents summarize** karna bh
 
 ### Cross Question 1: "Yeh kis kaam mein achha hai, aur tumne ispar kya banaya?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki unki company mein sab kuch Elasticsearch par hi bana hai kyunki woh isse primary database ki tarah use karte hain; keyword search aur complex nested aggregations ke liye tez hai, lekin base layer banane mein kam comfortable hai (queries optimize kar sakta hai).
+
 **Ek strong answer:**
 - Elasticsearch **inverted indexes** par bana **distributed search aur analytics engine** hai. Yeh bade document sets par **full-text search**, **filters**, aur **aggregations** (time ke saath counts aur trends) mein mazboot hai.
 - **Tab use karo jab:** tumhe **kai text documents tezi se dhoondhne aur aggregate** karne ho (jaise "pichhle 24 ghante mein is company ka zikr karne wale saare documents, ghante aur source ke hisaab se grouped").
 - **Fit nahi jab:** tumhe **strong transactional consistency**, kai **joins** chahiye, ya tum paise ka system of record ho. Uske liye relational database use karo, aur Elasticsearch ko usse fed **search index** maano.
 
-**Candidate ka jawab:** "Sab kuch ispar bana hai, team ise documents ke main database ki tarah use karti hai; kisi company naam jaise keyword se hazaaron documents mein search **tez** hai; maine ise chuna nahi tha; main **base layer banane mein kam comfortable** hoon, lekin optimize kar sakta hoon." **Honest aur theek.** Neeche ke points se **behtar karo**.
+**Farq / kya jodna hai:** Honest jawab tha; lekin inverted index, sharding, aur yeh clear karna ki Elasticsearch transactional primary DB ki jagah search index ke roop mein best fit hota hai, jodna chahiye tha.
 
 ### Cross Question 2: "Exact search ya fuzzy search? Koi custom embeddings?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki woh fuzzy aur full-text search use karte hain, lekin custom embeddings use nahi kiye kyunki setup pehle se inherited tha.
 
 **Ek strong answer:**
 - **Exact aur structured:** `term` aur `match` queries, date aur source se filters.
@@ -115,15 +119,19 @@ Candidate ne har stock ke liye **10,000 se 20,000 documents summarize** karna bh
 - **Matlab ke hisaab se:** Elasticsearch **dense vectors aur kNN** support karta hai, isliye tum **embeddings** store kar sakte ho aur behtar relevance ke liye keyword scoring ke saath mila sakte ho (**hybrid search**).
 - **Relevance:** keyword scoring **BM25** hai; boosts, filters aur **reranking** models se tune karo.
 
-**Candidate ne kya kaha:** fuzzy aur full-text use hue; **custom embeddings nahi**; technology inherited thi. Yeh acceptable hai. **Agli baar jodo** "Main contextual matching ke liye embeddings jodunga, aur labelled set se fayda naapunga".
+**Farq / kya jodna hai:** Inherited hone ki wajah batana theek tha; aage bolna chahiye ki contextual matching ke liye dense vectors/kNN aur BM25 ke saath hybrid search kaise jodoge aur labelled set par measure karoge.
 
 ### Cross Question 3: "Agar Elasticsearch nahi, to kya use karoge?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki long-format news aur social data ke liye vector DB se alag Elasticsearch keyword/aggregation ke liye use hota hai, aur inherited choice hone ki wajah se alternatives par deep comparison nahi diya.
 
 **Ek strong answer:** kaam par depend karta hai.
 - **Sirf vector similarity:** vector database (ya apne database ke andar vector index).
 - **Relational database ke andar halka search:** Postgres full-text search (aur `pgvector`).
 - **Bade event data par analytics:** ClickHouse jaisa column store.
 - **Managed search:** hosted search service jab clusters chalana nahi chahte.
+
+**Farq / kya jodna hai:** Use case ke hisaab se alternatives (vector similarity ke liye vector DB/pgvector, light search ke liye Postgres FTS, analytics ke liye ClickHouse) saaf bolna chahiye.
 
 ---
 

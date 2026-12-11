@@ -32,6 +32,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Tum har 15 minute mein alerts push karte ho. Plain polling ki jagah server-sent events kyun?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki shuru mein interns ne regular polling banayi thi jo frontend-heavy aur database par load daalti thi, isliye 15-minute alert updates push karne ke liye SSE (shuru mein WebSockets bolkar phir server-sent notifications kaha) par shift hue.
+
 **Yeh asal mein kya poochta hai:** "Kya tum technology choice ko asli wajah se justify kar sakte ho, fashion se nahi?"
 
 **Ek strong answer:**
@@ -41,22 +43,32 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 - **Scale detail:** kai khule connections memory kharch karte hain. Har event chhota rakho, **shared pub/sub (Redis)** use karo taaki koi bhi server kisi bhi user ko push kar sake, **heartbeats** lagao, aur connection fail ho to polling par fallback karo.
 - **Data ka source:** alerts har 15 minute mein compute hote hain aur **Redis mein store**, isliye jo user kisi bhi pal page kholta hai use **on demand latest result** milta hai, aur live push sirf agla update deta hai.
 
-**Candidate ne kya kaha:** unhone polling se shuru kiya (interns ne banaya), 15-minute cycles par yeh database par bahut load daalta tha, isliye server push par gaye. Alerts har 15 minute mein generate hote hain, web app ko deliver, Redis se on-demand read ke saath. Samajhdaar. Comparison table aur **Redis pub/sub** point jodo. (Usne pehle "web sockets" kaha, phir "server sent notifications": saaf bolo tumhara matlab kaun sa hai.)
+**Farq / kya jodna hai:** Polling vs push ki wajah sahi thi, lekin "WebSockets" aur "SSE" ko mix nahi karna chahiye tha; saaf trade-off comparison aur Redis pub/sub fan-out jodo.
 
 ### Cross Question 2: "AI kahan use karte ho, aur Lambda aur search database kaise fit hote hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne do AI uses bataye: ek early Streamlit chatbot aur ek summarization agent jo ~60,000 docs ke liye pehle cached summary check karta hai aur na milne par generate karta hai; Lambdas (~20-30% APIs) independent endpoints aur kam server maintenance ke liye use hote hain.
 
 **Ek strong answer (structure):**
 - **AI uses:** (1) shuruaati chat bot (hosted model ko API se call karta quick Streamlit app). (2) **Summarisation agent**: ek stock ke liye chhe mahine mein lagbhag **60,000 documents** ho sakte hain. Ek button agent shuru karta hai jo **pehle maujooda summary dhoondhta hai** (cache), aur **sirf na ho to naya generate karta hai**.
 - **Lambda:** lagbhag **20 se 30 percent APIs** independent functions hain (lagbhag 20 Lambdas, Python). Wajah: **independent endpoints, manage karne ke liye server nahi, chhote scale par kam cost, cron ya server maintenance nahi**. Kuch search database ko call karte hain.
 - **Search database:** data team ke ingestion se enriched documents rakhta hai.
 
+**Farq / kya jodna hai:** AI cache check aur Lambda reasoning kaafi achhi thi; bas cold starts ya Lambda timeouts ke limits aur search DB se data flow ko ek line mein aur crisp karna chahiye.
+
 ### Cross Question 3: "Node aur FastAPI mein kaise chunte ho? Services ek doosre ko authenticate kaise karti hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne Node ko I/O APIs/jobs ke liye aur FastAPI ko AI/agent services (Python ecosystem) ke liye bataya, lekin dono services ke beech authentication kaise handle hoti hai iska jawab nahi diya.
 
 **Ek strong answer:**
 - **Criteria:** **I/O-heavy API aur scheduled jobs** (database, cache, queue clients, cron) ke liye Node. **AI aur agent services** ke liye **FastAPI**, kyunki AI ecosystem (LangChain, LangGraph, Pydantic validation, vector stores) Python mein hai.
 - **Services ke beech:** do systems ke beech **authentication** ka sawal poochha gaya aur **candidate ne jawab nahi diya**. Ek strong answer: **ek identity provider JWTs issue karta hai**. Har service shared public key (JWKS) se **signature aur claims verify karti hai** (issuer, audience, expiry). **Service to service** calls ke liye **service identity ke saath short-lived tokens** (OAuth client credentials ya mTLS), **user ki identity neeche pass** karo (taaki permissions user ke saath chalein), secrets **secrets manager** mein rakho, aur **internal network par kabhi bharosa mat karo**.
 
+**Farq / kya jodna hai:** Node vs FastAPI criteria sahi the, lekin service-to-service auth skip ho gaya — JWKS JWT verification, short-lived service tokens (client credentials/mTLS) aur user context propagation zaroor bolna chahiye.
+
 ### Cross Question 4: "AI pipelines banane ke liye kaun se tools use karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne LangChain (prompts, memory, LLM calls), Pydantic (structured output), Redis/semantic caching, Celery/BullMQ queues aur Grafana/OpenTelemetry observability ka zikr kiya.
 
 **Ek strong answer (candidate ne jo ginaya, plus kya jodein):**
 - Orchestration ke liye **LangChain** (prompts, memory, tool calls), branching aur loops chahiye to **LangGraph**.
@@ -66,9 +78,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 - **Observability:** Grafana ke saath OpenTelemetry pehle se. LLM traces ke liye LangSmith (paid) ya open-source option. **Latency, token cost, failures aur quality** track karo.
 - **Unhone jo role describe kiya uske liye:** invoices aur reports ke liye **RAG pipeline**: **documents parse karo (scanned ho to OCR), clean, overlap aur structure ke saath chunk (tables ek unit ke roop mein), embed, metadata ke saath vector database mein store, filters se retrieve, rerank, citations ke saath generate, aur evaluate**. Interviewer ne kaha is role ko **RAG knowledge, FastAPI, aur LangChain/LangGraph orchestration** chahiye.
 
+**Farq / kya jodna hai:** Tooling stack achha tha; invoices/reports ke liye RAG pipeline (OCR/parse, structure-aware chunking, metadata retrieval, rerank, citations, eval) ko role ke hisaab se jodna chahiye.
+
 ### Cross Question 5: "PUT versus PATCH?"
 
-**Ek strong answer:** **PUT poori resource replace karta hai** (har field bhejo. Missing fields clear ya reset hoti hain) aur **idempotent** hai. **PATCH sirf diye gaye fields badalta hai** (partial update). Dono ko repeat karna safe hona chahiye is matlab mein ki same request same end state deti hai, haalaanki relative operations (1 jodo) wala PATCH idempotent nahi hota. Candidate ne kaha "PUT bada update hai, PATCH chhota". Bhavna mein sahi. "Replace versus partial" aur idempotency jodo.
+**Candidate ne kya jawab diya:** Candidate ne kaha ki PUT "major upgrade" (poori entity update) aur PATCH "minor upgrade" (ek piece update) ke liye hota hai.
+
+**Ek strong answer:** **PUT poori resource replace karta hai** (har field bhejo. Missing fields clear ya reset hoti hain) aur **idempotent** hai. **PATCH sirf diye gaye fields badalta hai** (partial update). Dono ko repeat karna safe hona chahiye is matlab mein ki same request same end state deti hai, haalaanki relative operations (1 jodo) wala PATCH idempotent nahi hota.
+
+**Farq / kya jodna hai:** Spirit mein sahi tha; "major vs minor" ki jagah "full replacement vs partial update" aur idempotency ka concept bolna chahiye.
 
 ---
 
