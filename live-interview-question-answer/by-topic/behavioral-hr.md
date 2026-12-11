@@ -1,6 +1,6 @@
 # Behavioral, HR and career story
 
-Tag: `behavioral-hr`. **94 questions** from **27 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `behavioral-hr`. **95 questions** from **28 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -31,6 +31,7 @@ Tag: `behavioral-hr`. **94 questions** from **27 interviews**, newest first. Aut
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-11 | Pay and joining questions? | Prepare range, currency, period and date beforehand. Same figure for everyone |  | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md#part-4-questions-about-pay-and-timing) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |  |
 | 2026-12-02 | What part of the system did you work on? What is your stack? |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md#cross-question-1-what-part-of-the-system-did-you-work-on-what-is-your-stack) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |  |
 | 2026-12-02 | What growth or change do you want in your next role? |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md#cross-question-11-what-growth-or-change-do-you-want-in-your-next-role) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |  |
 | 2026-12-02 | How are you applying for product roles? |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md#cross-question-12-how-are-you-applying-for-product-roles) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |  |

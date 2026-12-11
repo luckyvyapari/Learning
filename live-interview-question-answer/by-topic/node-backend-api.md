@@ -1,6 +1,6 @@
 # Backend and API design
 
-Tag: `node-backend-api`. **56 questions** from **20 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `node-backend-api`. **57 questions** from **21 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -12,10 +12,11 @@ Tag: `node-backend-api`. **56 questions** from **20 interviews**, newest first. 
 - [MDN server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events)
 - [Microservices (Martin Fowler)](https://martinfowler.com/articles/microservices.html)
 
-## Full guides tagged `node-backend-api` (11)
+## Full guides tagged `node-backend-api` (12)
 
 | Date | Guide | Read |
 |---|---|---|
+| 2026-12-11 | AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination Control,… | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |
 | 2026-12-03 | Full-Stack AI Engineer | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) |
 | 2026-12-02 | System Design Interview: Study Guide | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) |
 | 2026-11-30 | Full-Stack Engineering Interview | [long](../2026-11-30-full-stack-engineer/long/2026-11-30-full-stack-engineer-long.md) · [quick](../2026-11-30-full-stack-engineer/quick/2026-11-30-full-stack-engineer-quick.md) |
@@ -32,6 +33,7 @@ Tag: `node-backend-api`. **56 questions** from **20 interviews**, newest first. 
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-11 | Go platform security? | JWT and RBAC plus input limits, parameterized SQL, signed URLs, Go checks, infra least privilege | [`security-auth`](security-auth.md) | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md#cross-question-8-the-platform-is-written-in-go-users-have-accounts-use-agents-and-get-pdf-reports-what-security-measures-do-you-add-in-code-and-infrastructure) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |  |
 | 2026-12-03 | CEO dashboard with widgets from 5 zones? | Widget registry: each zone registers `widgetId, component, endpoints, permission`. Saved dashboard stores ids only. Shared component library renders. Lifecycle… | [`security-auth`](security-auth.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-3-the-ceo-dashboard-needs-charts-from-five-different-zones-on-one-screen-they-do-not-share-a-runtime-how) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) | [OpenAPI specification](https://swagger.io/specification/) |
 | 2026-12-03 | WebSocket or SSE for LLM streaming? | SSE: one-way, plain HTTP, normal auth headers, built-in reconnect with `Last-Event-ID`. WebSocket only for true two-way. | [`ai-llm-agents`](ai-llm-agents.md), [`security-auth`](security-auth.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-4-to-stream-an-llm-answer-to-the-browser-websockets-or-sse) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) | [MDN server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events) |
 | 2026-12-02 | **Main:** Design a system that gives the user a simple, fast reply, while many slow async steps run across microservices and serverless… | Client sends request, system saves a job with a unique ID and queues the work, replies `202 + jobId` at once. Workers run the steps and update the job state. Client… | [`caching-queues-search`](caching-queues-search.md), [`system-design`](system-design.md) | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) | [MDN HTTP status codes](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status)<br>[Microservices (Martin Fowler)](https://martinfowler.com/articles/microservices.html) |

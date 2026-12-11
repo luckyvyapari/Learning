@@ -1,6 +1,6 @@
 # Live Interview: Question and Answer Guides
 
-Study guides built from 51 long-form technical interviews. **One folder per role.** Inside each role folder there are two folders:
+Study guides built from 52 long-form technical interviews. **One folder per role.** Inside each role folder there are two folders:
 
 | Folder | File | Use it for |
 |---|---|---|
@@ -27,7 +27,7 @@ live-interview-question-answer/
 
 | Newest | Role folder | Interview | Type | Guides |
 |---|---|---|---|---|
-| 01 | [2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f](2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f) | Auto-generated draft: 2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services | Auto | [long](2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md), [quick](2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/quick/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-quick.md) |
+| 01 | [2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security](2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security) | AI full-stack technical screen: agent summarization pipeline with validation, harness vs sandbox, hallucination control, jailbreak defense, Go platform security | AI engineering + security | [long](2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md), [quick](2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |
 | 02 | [2026-12-04-front-end-deep-equal-search-bugs-and-state](2026-12-04-front-end-deep-equal-search-bugs-and-state) | Front-end round: deepEqual, debounce, fixing a buggy search component (abort and race conditions), Redux vs Context vs React Query | Coding + front end | [long](2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md), [quick](2026-12-04-front-end-deep-equal-search-bugs-and-state/quick/2026-12-04-front-end-deep-equal-search-bugs-and-state-quick.md) |
 | 03 | [2026-12-03-full-stack-ai-engineer](2026-12-03-full-stack-ai-engineer) | Full-stack AI engineer: multi-zone micro-frontends, shared state, widget registry, SSE streaming and resume, hallucination checks, RAG, financial chunking | Frontend architecture + AI | [long](2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md), [quick](2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) |
 | 04 | [2026-12-02-system-design-engineer](2026-12-02-system-design-engineer) | System design (task orchestration): Design a task orchestration system: queue, workers, outbox, retries, tables | System design + REST + JavaScript | [long](2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md), [quick](2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) |

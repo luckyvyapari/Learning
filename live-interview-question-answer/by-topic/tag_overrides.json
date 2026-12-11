@@ -661,5 +661,19 @@
  "2026-03-26-hiring-manager-screen-notification-service-and-summarization-architecture#06": [
   "ai-llm-agents",
   "system-design"
+ ],
+ "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security#02": [
+  "ai-llm-agents",
+  "product-management"
+ ],
+ "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security#06": [
+  "ai-llm-agents"
+ ],
+ "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security#08": [
+  "security-auth",
+  "node-backend-api"
+ ],
+ "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security#09": [
+  "behavioral-hr"
  ]
 }

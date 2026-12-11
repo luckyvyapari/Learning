@@ -13,10 +13,11 @@ Tag: `system-design`. **56 questions** from **24 interviews**, newest first. Aut
 - [Google SRE book](https://sre.google/sre-book/table-of-contents/)
 - Your own notes: [System design notes in this repo](../../system-design)
 
-## Full guides tagged `system-design` (16)
+## Full guides tagged `system-design` (17)
 
 | Date | Guide | Read |
 |---|---|---|
+| 2026-12-11 | AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination Control,… | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |
 | 2026-12-02 | System Design Interview: Study Guide | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) |
 | 2026-11-13 | Technical Product Management Interview | [long](../2026-11-13-technical-product-manager/long/2026-11-13-technical-product-manager-long.md) · [quick](../2026-11-13-technical-product-manager/quick/2026-11-13-technical-product-manager-quick.md) |
 | 2026-09-23 | Take-Home Review: LLM at the Edges, Free-Text Rules and 10,000 Users | [long](../2026-09-23-take-home-review-llm-guardrails-and-scaling/long/2026-09-23-take-home-review-llm-guardrails-and-scaling-long.md) · [quick](../2026-09-23-take-home-review-llm-guardrails-and-scaling/quick/2026-09-23-take-home-review-llm-guardrails-and-scaling-quick.md) |

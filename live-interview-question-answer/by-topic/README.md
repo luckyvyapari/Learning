@@ -8,24 +8,24 @@ Same guides as the main list, sorted by technology. Pick a topic to see every qu
 | [PHP and Laravel](php-laravel.md) | 0 | 0 | 4 |
 | [JavaScript and TypeScript](javascript-typescript.md) | 34 | 12 | 4 |
 | [React, Next.js and front end](react-nextjs-frontend.md) | 39 | 10 | 6 |
-| [Backend and API design](node-backend-api.md) | 56 | 20 | 5 |
+| [Backend and API design](node-backend-api.md) | 57 | 21 | 5 |
 | [Databases and SQL](databases-sql.md) | 59 | 27 | 6 |
 | [Caching, queues and search](caching-queues-search.md) | 97 | 32 | 6 |
 | [System design](system-design.md) | 56 | 24 | 5 |
-| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 146 | 37 | 6 |
+| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 153 | 37 | 6 |
 | [Cloud, Docker and CI/CD](devops-cloud.md) | 36 | 20 | 5 |
 | [Engineering practices and testing](engineering-practices.md) | 27 | 13 | 5 |
-| [Security and authentication](security-auth.md) | 29 | 18 | 5 |
+| [Security and authentication](security-auth.md) | 32 | 19 | 5 |
 | [Coding rounds and algorithms](coding-dsa.md) | 20 | 8 | 3 |
-| [Product and business](product-management.md) | 87 | 25 | 4 |
-| [Behavioral, HR and career story](behavioral-hr.md) | 94 | 27 | 3 |
+| [Product and business](product-management.md) | 88 | 26 | 4 |
+| [Behavioral, HR and career story](behavioral-hr.md) | 95 | 28 | 3 |
 | [Engineering leadership and incidents](engineering-leadership.md) | 14 | 8 | 3 |
 
 ## Guides and their tags
 
 | Date | Guide | Tags |
 |---|---|---|
-| 2026-12-11 | [Ai Developer / Full Stack Engineer: Fintech, Financial Services interview (2026-12-11)](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md) | [`ai-llm-agents`](ai-llm-agents.md) |
+| 2026-12-11 | [AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination…](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md) | [`ai-llm-agents`](ai-llm-agents.md), [`security-auth`](security-auth.md), [`node-backend-api`](node-backend-api.md), [`system-design`](system-design.md) |
 | 2026-12-04 | [Front-End Round: Deep Equal, Search Component Bugs and State Management](../2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md) | [`react-nextjs-frontend`](react-nextjs-frontend.md), [`javascript-typescript`](javascript-typescript.md), [`coding-dsa`](coding-dsa.md) |
 | 2026-12-03 | [Full-Stack AI Engineer](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) | [`ai-llm-agents`](ai-llm-agents.md), [`python`](python.md), [`security-auth`](security-auth.md), [`node-backend-api`](node-backend-api.md) |
 | 2026-12-02 | [System Design Interview: Study Guide](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) | [`system-design`](system-design.md), [`php-laravel`](php-laravel.md), [`caching-queues-search`](caching-queues-search.md), [`node-backend-api`](node-backend-api.md), [`devops-cloud`](devops-cloud.md) |

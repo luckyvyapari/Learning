@@ -1,6 +1,6 @@
 # Product and business
 
-Tag: `product-management`. **87 questions** from **25 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `product-management`. **88 questions** from **26 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -34,6 +34,7 @@ Tag: `product-management`. **87 questions** from **25 interviews**, newest first
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-11 | Do you predict the market? | No. Summarize and organize research. Say what you do not do | [`ai-llm-agents`](ai-llm-agents.md) | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md#cross-question-2-any-advanced-feature-how-do-you-predict-the-market-with-ai) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |  |
 | 2026-12-02 | 10,000 users act at the same time and the DB gets hammered. What do you do? |  |  | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md#cross-question-24-10000-users-act-at-the-same-time-and-the-db-gets-hammered-what-do-you-do) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) |  |
 | 2026-12-02 | **Main:** You are an engineer moving into product. Show you can own a feature from problem to measured result, explain value in money, and… |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) | [Product metrics: retention and churn](https://amplitude.com/blog/retention-analytics) |
 | 2026-12-02 | Walk me through a feature with a target goal. How did you make sure it achieved the goal? |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md#cross-question-2-walk-me-through-a-feature-with-a-target-goal-how-did-you-make-sure-it-achieved-the-goal) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |  |

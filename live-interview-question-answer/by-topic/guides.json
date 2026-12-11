@@ -1,14 +1,17 @@
 [
  {
-  "guide": "2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f",
+  "guide": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security",
   "date": "2026-12-11",
-  "title": "Ai Developer / Full Stack Engineer: Fintech, Financial Services interview (2026-12-11)",
+  "title": "AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination Control, Jailbreaks and Go Security",
   "tags": [
-   "ai-llm-agents"
+   "ai-llm-agents",
+   "security-auth",
+   "node-backend-api",
+   "system-design"
   ],
-  "questions": 1,
-  "long": "2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md",
-  "quick": "2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/quick/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-quick.md"
+  "questions": 10,
+  "long": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md",
+  "quick": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md"
  },
  {
   "guide": "2026-12-04-front-end-deep-equal-search-bugs-and-state",
