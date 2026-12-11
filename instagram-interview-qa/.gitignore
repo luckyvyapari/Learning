@@ -1,0 +1,15 @@
+# Pipeline code is tracked. Everything below stays local.
+.venv/
+.hf_cache/
+.tmp/
+__pycache__/
+data/
+models/
+logs/
+*.log
+study-guides/
+INTERVIEW_QA.md
+STUDY_*.md
+local_settings.json
+._*
+.DS_Store

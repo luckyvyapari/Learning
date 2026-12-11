@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.luckyvyapari.reelsync</string>
+  <key>ProgramArguments</key><array><string>/Volumes/SSD/WORK/LEARNING/instagram-interview-qa/.venv/bin/python</string><string>/Volumes/SSD/WORK/LEARNING/instagram-interview-qa/sync.py</string><string>--quiet</string></array>
+  <key>WorkingDirectory</key><string>/Volumes/SSD/WORK/LEARNING/instagram-interview-qa</string>
+  <key>StartInterval</key><integer>10800</integer>
+  <key>RunAtLoad</key><true/>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string></dict>
+  <key>StandardOutPath</key><string>/tmp/reelsync.out</string><key>StandardErrorPath</key><string>/tmp/reelsync.err</string>
+</dict></plist>

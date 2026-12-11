@@ -1,0 +1,5 @@
+yt-dlp
+instaloader
+faster-whisper
+requests
+numpy
