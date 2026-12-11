@@ -90,7 +90,7 @@ Har sawal mein teen hisse: **Candidate ne kya jawab diya** (asli call se), **Ek 
 
 ### Kahani
 
-Research page par hazaaron documents ek stock ka zikr karte hain. Sentiment se sort karne par negatives page 100 par dub jaate hain. Isliye team ne **summarization engine** banaya: user **ticker, period aur filters** chunta hai, system **documents summarize karta hai aur result email karta hai**, kyunki isme **minutes** lagte hain. **LangChain agents**, **manager agent plus workers**, **ek ही task ke liye duplicate agent runs rokne ke liye in-memory guard**, results **vector database mein store** aur **cache** hue, taaki kal wahi request dobara na chale. Models: **OpenAI models** (pehle mini model, phir naye).
+Research page par hazaaron documents ek stock ka zikr karte hain. Sentiment se sort karne par negatives page 100 par dub jaate hain. Isliye team ne **summarization engine** banaya: user **ticker, period aur filters** chunta hai, system **documents summarize karta hai aur result email karta hai**, kyunki isme **minutes** lagte hain. **LangChain agents**, **manager agent plus workers**, **ek hi task ke liye duplicate agent runs rokne ke liye in-memory guard**, results **vector database mein store** aur **cache** hue, taaki kal wahi request dobara na chale. Models: **OpenAI models** (pehle mini model, phir naye).
 
 ### Cross Question: "30,000 documents kaise summarize karte ho?"
 

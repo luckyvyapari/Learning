@@ -9,6 +9,10 @@ Study guides built from 52 long-form technical interviews. **One folder per role
 
 Each guide starts with the **Main Question**, then the **Cross Questions** (the follow-ups the interviewer asks).
 
+## Hinglish version
+
+Har guide ka Hinglish pair (long aur quick) alag folder mein hai: [hinglish/README.md](hinglish/README.md). Har cross question mein candidate ka jawab, strong answer aur farq dikhta hai. English guides jaise the waise hain.
+
 ## Find questions by technology
 
 Same guides sorted by topic (Python, PHP, system design, AI, databases and more), each question with a one-line answer, a link to the guide section and reference links: **[by-topic/](by-topic/README.md)**. Every guide carries a `Tags:` line; rules in [by-topic/TAGGING.md](by-topic/TAGGING.md).
