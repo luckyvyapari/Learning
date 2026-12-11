@@ -31,15 +31,24 @@ User question
 
 ### Cross Question 1: Intro, aur "hamari company ke baare mein kya jaante ho?"
 
+**Candidate ne kya jawab diya:** Intro: senior full-stack engineer, teen saal sentiment-analysis platform par, React, Node, Next, Python (Django, Flask, FastAPI), LangChain, LangGraph aur ChromaDB, kai databases aur AWS aur GCP, founding engineer, teen engineers lead karta hai. Company ke baare mein bola ki unka AI enterprise platform hai jo "reusable libraries" se development tez karta hai, lekin "reusable libraries" kya hain ye nahi bata paya (ek article se padha tha).
+
+
 **Matlab:** Kya tum interview se pehle research karte ho, aur company ko apne words mein samjha sakte ho?
 
 **Answer (easy):** Ek sentence mein bolo company kya karti hai, phir apne experience se jodo.
 
 **Answer (technical):** "Meri research ke hisaab se, aap ek AI platform banate ho jo enterprises ko reusable components aur agents se tezi se build karne mein madad karta hai. Yeh mere background se match karta hai: maine agent pipeline banayi aur mujhe reliability aur reuse ki parwah hai." Agar koi word saaf nahi (interviewer ne poocha "reusable libraries se kya matlab?"), to seedha jawab do: "ready-made building blocks ki libraries jo teams reuse kar sakein."
 
+
+**Farq / kya jodna hai:** Company ke baare mein ek article ki line dohrana kaafi nahi. 15 minute research karo: kya banate hain, forward deployed engineer ka kaam kya hai (client ke saath baithkar solution banana), aur ek smart sawal taiyaar rakho.
+
 ---
 
 ### Cross Question 2: "Apni multi-agent document pipeline detail mein batao."
+
+**Candidate ne kya jawab diya:** Problem: stock research mein 15 se 20 minute lagte hain, isliye 2 se 3 minute ka summarizer. BullMQ queue, phir teen hisse: filtering (data quality, jaise news ko priority aur Reddit ko kam), summarization (har worker 10 documents, 1000 docs par 100 workers), aur scoring (social buzz aur sentiment data se). Citations ke saath, score threshold se kam ho to loop mein naye documents, phir report email. Run mein 1 se 5 minute.
+
 
 **Matlab:** Flow ko agent ke hisaab se chalo, aur batao har ek kyun hai.
 
@@ -57,9 +66,15 @@ User question
 
 Bolne wali key idea: **LLM sirf wahi use karo jahan language understanding chahiye**. Fetch step plain code hai.
 
+
+**Farq / kya jodna hai:** Pipeline achhi samjhayi. Jodo: **kyun ye design** (pehle chhota version kyun nahi chala), failure par kya hota hai, aur final result ka ek number (20 minute se kitna).
+
 ---
 
 ### Cross Question 3: "Data ko chunk kaise karte ho aur vector search kaise? Kaun sa algorithm?"
+
+**Candidate ne kya jawab diya:** Usne kaha ki abhi ChromaDB zyada use nahi karte, agentic flow aur Redis semantic caching hai; same stock aur time frame ke reports S3 mein store karke wahi se serve karte hain. Chunking: documents independent hain, long-form nahi, isliye tukdon mein baant kar validation agent mein jodte hain. Vector search algorithm nahi bataya.
+
 
 **Matlab:** Basic RAG knowledge. Chunking = documents ko tukdon mein katna. Vector search = matlab se tukde dhoondhna.
 
@@ -82,9 +97,15 @@ def chunk(text, size=500, overlap=80):
     return out
 ```
 
+
+**Farq / kya jodna hai:** Interviewer ne **algorithm** poochha (embedding, similarity, chunk size). Candidate ne kaha ki use nahi karte. Seedha bolo "hum abhi ye nahi karte", phir batao tum kaise karoge (chunk size, overlap, cosine similarity, top-k).
+
 ---
 
 ### Cross Question 4: "Kya tum data scrape karte ho? Data system mein kaise aata hai?"
+
+**Candidate ne kya jawab diya:** Usne kaha scrape nahi karte; data platform team Elasticsearch mein sab ingest karti hai (social media aur news). Pehle sawal samajhne mein thoda ghuma.
+
 
 **Matlab:** Data kahan se aata hai?
 
@@ -92,9 +113,15 @@ def chunk(text, size=500, overlap=80):
 
 **Answer (technical):** Data **data platform team** pipelines ke through ingest karti hai (news aur social sources ke liye APIs, scheduled jobs ya Kafka ya Airflow jaise streams), clean aur normalize karti hai, phir **Elasticsearch** mein index karti hai. Application Elasticsearch se padhti hai. Scrape nahi karti. Batao kaun kya own karta hai: ingestion = data team, query aur summary = tumhari team.
 
+
+**Farq / kya jodna hai:** Saaf bolo: "Data team ingest karti hai; mera hissa query aur summarization hai." Phir ye jodo ki ingestion kaise hota hai (queue, schedule) ek line mein.
+
 ---
 
 ### Cross Question 5: "User poochhe to relevant data kaise dhoondhte ho?"
+
+**Candidate ne kya jawab diya:** User ke sawal se teen cheezein nikalte hain: stock, start date, end date. Lambda function Redis mein check karta hai ki report bani hai ya nahi; nahi bani to Elasticsearch par aggregation pipeline chalate hain.
+
 
 **Matlab:** Sawal se sahi documents tak ka raasta.
 
@@ -106,9 +133,15 @@ def chunk(text, size=500, overlap=80):
 3. **Fetch:** filters (stock, date range) aur aggregations ke saath Elasticsearch query.
 4. **Process aur summarize**, phir result store karo.
 
+
+**Farq / kya jodna hai:** Flow sahi tha. Jodo kaise stock aur dates question se nikalte ho (parsing ya LLM), aur cache key kaisi banti hai.
+
 ---
 
 ### Cross Question 6: "Elasticsearch kaise use hota hai? Agar main query likhne bolun to kya likhoge?"
+
+**Candidate ne kya jawab diya:** Interviewer ne query likhne ko kaha. Candidate ne kaha ki wo "algorithm" ke baare mein pakka nahi, aggregation pipeline use karta hai, aur averaging runtime par ho sakti hai lekin yahan zaroorat nahi padi. Query likh kar nahi dikhayi.
+
 
 **Matlab:** Kya tum sach mein Elasticsearch jaante ho, aur ranking algorithm kya hai?
 
@@ -144,9 +177,15 @@ GET /news/_search
 
 Agar us pal algorithm yaad na aaye to "I am not sure" ki jagah bolo "text relevance ke liye BM25, exact conditions ke liye filters, numbers ke liye aggregations".
 
+
+**Farq / kya jodna hai:** **Ek chhoti sample query** likh sakne ki taiyari rakho (filter by stock aur date range, group by day, average). Aggregation pipeline ka naam lena kaafi nahi.
+
 ---
 
 ### Cross Question 7: "Embedding model aur GPT model mein kya fark hai?"
+
+**Candidate ne kya jawab diya:** Usne kaha embedding model data ke embeddings banata hai, GPT jaise generative models jawab banate hain. Detail mein "pakka nahi" kaha.
+
 
 **Matlab:** Basic AI vocabulary check.
 
@@ -158,9 +197,15 @@ Agar us pal algorithm yaad na aaye to "I am not sure" ki jagah bolo "text releva
 - **RAG mein saath mein:** embedding model sahi text dhoondhta hai, generative model use use karke jawab likhta hai.
 - Embeddings generation se bahut sasti aur tez hain.
 
+
+**Farq / kya jodna hai:** Ek line aur jodo: embedding model text ko numbers (vector) mein badalta hai taaki similar cheezein paas aayein, generative model next-token se text likhta hai. Dono alag kaam, alag cost.
+
 ---
 
 ### Cross Question 8: "Data ko embed kyun karte hain, aur kahan rakhte hain?"
+
+**Candidate ne kya jawab diya:** Usne kaha embedding ek data structure jaisa hai jo ChromaDB ya kisi vector database mein jaata hai.
+
 
 **Matlab:** Sirf keyword search kyun nahi?
 
@@ -174,9 +219,15 @@ def cosine(a, b):
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
 ```
 
+
+**Farq / kya jodna hai:** Kyun embed karte hain: **meaning se dhundhne ke liye** (keyword nahi). Kahan: vector database (ya pgvector, Elasticsearch dense vectors). Ye "kyun" wali line jodo.
+
 ---
 
 ### Cross Question 9: "Harness kya hai?"
+
+**Candidate ne kya jawab diya:** Harness ka matlab usne guess kiya: LangChain jaisa in-house system jo agentic system ke aas paas sab control karta hai.
+
 
 **Matlab:** Agent vocabulary.
 
@@ -184,9 +235,15 @@ def cosine(a, b):
 
 **Answer (technical):** **Agent harness** LLM ke aas-paas sab kuch hai: woh loop jo model ko call karta hai, **tool calling**, **memory** aur context management, **state tracking**, retries, guardrails, logging, aur kab rukna hai uske rules. LangChain ya LangGraph harness ke kuch hisse dete hain. In-house banane ka matlab hai in pieces ke tum maalik ho.
 
+
+**Farq / kya jodna hai:** Guess sahi disha mein tha lekin pakka nahi. Saaf bolo: **harness = model ke aas paas ka code**: tools, loop, memory, guardrails, aur uska control. Phir ek example do.
+
 ---
 
 ### Cross Question 10: "Tumne response time 1.5s se 0.5s kiya. Kaise?"
+
+**Candidate ne kya jawab diya:** Usne kaha response time 1.5 se 0.5 second kai phases mein kiya: Elasticsearch ke multiple calls ke saath built-in functions se averaging, 70 stocks ko 30-30 ke pages ki jagah ek saath fetch karna, aur Redis mein alert responses ka 15 minute TTL cache.
+
 
 **Matlab:** Number ko concrete steps se prove karo.
 
@@ -200,9 +257,15 @@ def cosine(a, b):
 5. Jahan calls independent thi wahan **parallelism**.
 Hamesha bolo **kaise naapa** (p50 aur p95 latency, pehle aur baad).
 
+
+**Farq / kya jodna hai:** Jawab achha tha. Jodo: **pehle kya naapa** (kahan samay ja raha tha) aur har phase se kitna bacha.
+
 ---
 
 ### Cross Question 11: "Redis 15 minute baad expire hota hai. Cold start kaise bachate ho?"
+
+**Candidate ne kya jawab diya:** Cold start ke liye: har 15 minute par cron job cache ko pehle se bhar deta hai, isliye invalidation aur cold start dono theek. Agar ye na hota to Lambda ke baare mein sochna padta.
+
 
 **Matlab:** Cache invalidation aur "thundering herd".
 
@@ -223,9 +286,15 @@ if not (val := redis.get(key)):
         val = wait_for(key)
 ```
 
+
+**Farq / kya jodna hai:** Achha jawab. Jodo ki cron fail ho to kya hota hai (purana data kitni der tak dikhe, alert).
+
 ---
 
 ### Cross Question 12: "SQL database ke upar RAG design karo. User poochta hai: 'Pichhle do saal ka revenue dikhao.' Hallucinations kaise bachaoge?"
+
+**Candidate ne kya jawab diya:** Usne kaha RAG pipeline use nahi kiya, lekin design: data dictionary (tables, columns, foreign keys) ke embeddings vector DB mein, question par sirf relevant tables nikalo, LangGraph mein SQL generation node, validation node (SQL documentation ki doosri RAG ke saath), guardrails (drop ya delete rok), execution node. Evals golden set se, observability (OTel ya Signoz), aur errors store karna jo forward deployed engineer dekh sake.
+
 
 **Matlab:** Text-to-SQL. Risk: model koi column ya number gadh deta hai.
 
@@ -246,9 +315,15 @@ if not (val := redis.get(key)):
 
 Yeh hallucination kyun bachata hai: **numbers database se aate hain, model ki memory se nahi.**
 
+
+**Farq / kya jodna hai:** Design bahut achha aur structured tha. Jodo: read-only DB user, query timeout, row limit, aur galat SQL par retry se pehle error model ko dikhana.
+
 ---
 
 ### Cross Question 13: "Evals kaise implement karoge?"
+
+**Candidate ne kya jawab diya:** Usne kaha chhote level par evals kiye hain: golden set (input aur output), har LLM ke outputs ko khud evaluate karwana. Frameworks aur eval ke types (kaun se evals hote hain) yaad nahi aaye.
+
 
 **Matlab:** AI system ko test kaise karte ho?
 
@@ -265,9 +340,15 @@ Yeh hallucination kyun bachata hai: **numbers database se aate hain, model ki me
 - **Online:** user feedback, sampled human review.
 - Bolo kya kiya hai aur aage kya hai. Jitna banaya usse zyada claim mat karo.
 
+
+**Farq / kya jodna hai:** **Evals ke types** yaad rakho: exact match, LLM-as-judge, human review, regression set. Aur metric kya hoga (SQL accuracy, result match).
+
 ---
 
 ### Cross Question 14: "Apne platform ka agentic flow samjhao."
+
+**Candidate ne kya jawab diya:** Ye sawal candidate ne interviewer se poocha. Interviewer ne bataya ki unka platform agents banane ke liye hai, aur harness generic hai, client jo use karte hain wahi use kar sakte hain.
+
 
 **Matlab:** Aise product mein agents saath kaise kaam karte hain jahan customers apne agents define karte hain?
 
@@ -282,9 +363,15 @@ Yeh hallucination kyun bachata hai: **numbers database se aate hain, model ki me
 - **Observability:** har step trace karo.
 - [2026-12-02-system-design-engineer](../../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) ke orchestration design se compare karo: wahi ideas (state, retries, undo).
 
+
+**Farq / kya jodna hai:** Achha sawal poochha. Taiyaar raho ki wahi sawal tumse bhi poocha ja sakta hai: apna agent flow ek minute mein samjhao.
+
 ---
 
 ### Cross Question 15: "Bade enterprises ke liye data isolation, security aur compliance kaise sambhalte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne poochha (interviewer se): bade enterprises mein compliance, data isolation aur security kaise sambhalte hain. Jawab mila: client ke saath compliance samjho, shuru mein data OpenAI ya Anthropic ko nahi ja sakta tha, ab partnerships ke saath cloud par hota hai.
+
 
 **Matlab:** Bade companies private data AI ko bhejne se darti hain.
 
@@ -299,6 +386,9 @@ Yeh hallucination kyun bachata hai: **numbers database se aate hain, model ki me
 - **Access control aur audit:** role-based access, SSO, kisne kya poocha uske full audit logs.
 - **Compliance:** jahan relevant ho GDPR, SOC 2, HIPAA. Data residency (data sahi region mein rakho).
 - **Encryption:** transit aur rest mein, customer-managed keys.
+
+
+**Farq / kya jodna hai:** Achha sawal. Jab tumse poocha jaye: data isolation (tenant ID, alag schema), secrets, audit logs, PII masking, aur model provider ka no-training agreement.
 
 ---
 
