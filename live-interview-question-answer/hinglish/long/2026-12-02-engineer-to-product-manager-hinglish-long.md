@@ -24,15 +24,24 @@ Tags: product-management, ai-llm-agents, behavioral-hr
 
 ### Cross Question 1: "System ke kis hisse par kaam kiya? Tumhara stack kya hai?"
 
+**Candidate ne kya jawab diya:** Usne bataya: dashboard (core product) par sabse zyada kaam: UI, backend microservices aur deployment bhi, kyunki dedicated DevOps nahi hai. Stack: React, Next, Node, Python (Django, Flask, FastAPI), LangChain aur graph, kuch Go open-source kaam.
+
+
 **Matlab:** Tumhare role ka scope aur honesty.
 
 **Answer (easy):** Jo own kiya woh simple words mein bolo, saath mein stack.
 
 **Answer (technical):** "Maine zyadatar dashboard par kaam kiya, core product: UI, backend services, aur deployment bhi, kyunki team mein dedicated DevOps insaan nahi hai. Stack: React, Next.js, Node, Python (Django, Flask, FastAPI), aur AI ke liye LangChain aur graph databases. Open-source kaam bhi kiya hai." Phir **product angle** jodo: "Kya banana hai yeh decide karte waqt main product manager aur founders ke saath baithta hoon." Product interviewer yahi sunna chahta hai.
 
+
+**Farq / kya jodna hai:** Sahi tha. Product angle jodo: "main product manager aur founders ke saath tay karta hoon kya banana hai."
+
 ---
 
 ### Cross Question 2: "Ek target goal wala feature batao. Tumne kaise pakka kiya ki goal achieve hua?"
+
+**Candidate ne kya jawab diya:** Usne alerting feature bataya jo strong signals dikhata hai taaki users har stock ki research na karein. Frontend aur backend architecture, serverless Lambda, Elasticsearch, kuch enterprise customers par test, phir user settings. Dashboard 0.5 second mein dikhana tha aur har 15 minute notifications, isliye Redis cache. Measurement ka metric nahi bataya.
+
 
 **Matlab:** Kya tum **results** ki taraf kaam karte ho ya sirf tasks deliver karte ho?
 
@@ -47,9 +56,15 @@ Tags: product-management, ai-llm-agents, behavioral-hr
 - **Learn:** kaun se signals noisy the, aur kya hataya.
 Achhi closing line: "Maine product manager ke saath tay kiya ki code likhne se **pehle** kaun sa result success maana jayega."
 
+
+**Farq / kya jodna hai:** Architecture achhi thi, **measurement missing**. Goal, metric (click-through, retention) aur before/after jodo.
+
 ---
 
 ### Cross Question 3: "Tumhare platform ka pricing model kya hai?" (jab sales-led ho)
+
+**Candidate ne kya jawab diya:** Pricing ke baare mein kaha ki product B2B aur closed hai, sales aur marketing teams sambhalti hain, public pricing nahi.
+
 
 **Matlab:** Kya tum samajhte ho business kaise kamata hai? "Mujhe nahi pata" mat bolo.
 
@@ -68,9 +83,15 @@ Achhi closing line: "Maine product manager ke saath tay kiya ki code likhne se *
 - **Sales-led vs self-serve:** sales-led high contract value aur complex needs ke liye. Self-serve low price aur bahut chhote customers ke liye.
 - **Yeh poochne ki baat jodo:** kaun pay karta hai, kaun use karta hai, value metric kya hai, competitors kitna charge karte hain?
 
+
+**Farq / kya jodna hai:** "Closed product" par ruko mat. Pricing models (per seat, usage, tiered) ek line mein batao aur poochho kaun pay karta hai aur value metric kya hai.
+
 ---
 
 ### Cross Question 4: "E-commerce returns kam karne wale product ka core logic kya hai?"
+
+**Candidate ne kya jawab diya:** Merchant ko sale par paisa milta hai, return par jaata hai. Dashboard, shopper widget (return, exchange ya credit), aur ML flags jo bataate hain kaun sa order return hone ki sambhavna rakhta hai. Merchant ko flag dikhta hai, aur return par pickup integrations.
+
 
 **Matlab:** Business logic ko simple words mein samjhao.
 
@@ -83,9 +104,15 @@ Achhi closing line: "Maine product manager ke saath tay kiya ki code likhne se *
 - **Platform logic:** har merchant ke rules (kaun si items returnable, low-risk returns auto-approve, abuse flag).
 - **Value:** kam refunds, zyada exchanges, return-reason data se behtar product pages.
 
+
+**Farq / kya jodna hai:** Samjhaya achha. Jodo: levers ki list (refund, shipping, handling, khoyi sale) aur platform rules per merchant.
+
 ---
 
 ### Cross Question 5: "'Reduced returns' metric kaise track karte ho? Bachaya hua paisa kaise dikhate ho?"
+
+**Candidate ne kya jawab diya:** Return count track kiya (100 se 60, yaani 40% kami). Dollars mein exact number nahi bata paya; kaha tech team ne ye track nahi kiya aur merchants alag hote hain.
+
 
 **Matlab:** Value prove karo. Interviewer ne kaha "sab paise wale hisse ko dekhte hain".
 
@@ -107,9 +134,15 @@ Add: exchanges/store credit that kept revenue = extra revenue retained
 - **Agar paisa track nahi kiya to honest answer:** "Tech team ke taur par humne return counts track kiye. Money view business side se aaya. Agar main own karta to dashboard mein average order value aur return cost jodta." Phir formula dikhao.
 - **Apni charge ki hui price se compare karo:** agar tum $200 per month charge karte ho aur $1,000 bachate ho, to value price ki 5 guna hai.
 
+
+**Farq / kya jodna hai:** Interviewer ne kaha "sab paise dekhte hain". **Paise ka formula jodo**: bache returns x ek return ki average cost. Control group ya A/B test se proof.
+
 ---
 
 ### Cross Question 6: "Conversion do quarters se 20% par atka hai (100 visitors, 20 kharidte hain). Kaise badhaoge?"
+
+**Candidate ne kya jawab diya:** Pehle poochha tech sawal hai ya product. Phir bola: market expand karo (naye interview-prep topics), freemium, upsell, metrics dekho, A/B tests feature flags ke saath. Primary metric: content par samay dene wale users ka percent; guardrail: subscription mein girawat. Activation pehle din par.
+
 
 **Matlab:** Classic growth case. Woh **structure** chahte hain, random ideas nahi.
 
@@ -136,9 +169,15 @@ Add: exchanges/store credit that kept revenue = extra revenue retained
 
 Audience niche ho to bolo: "Percentage badhane ki ek limit hoti hai. Audience expand karna ya revenue per user badhana zyada matter kar sakta hai."
 
+
+**Farq / kya jodna hai:** Ideas theek the, lekin **funnel breakdown** nahi tha (visit, view, cart, payment). Sabse bada drop dhundo, phir uska ek test.
+
 ---
 
 ### Cross Question 7: "Kya karna hai yeh jaanne ke liye kaun si metrics track karoge?"
+
+**Candidate ne kya jawab diya:** Usne kaha ki primary metric hoga kitne users kitna samay content par dete hain, aur guardrail metric subscription mein percentage drop. Activation (pehle kaam jaldi milna) par zor.
+
 
 **Matlab:** Aisi metrics chuno jo action tak le jayein.
 
@@ -156,9 +195,15 @@ Audience niche ho to bolo: "Percentage badhane ki ek limit hoti hai. Audience ex
 
 Rule: har metric ek decision tak le jaye ("agar X girta hai to hum Y karte hain"). **Guardrail** ek aisi "jeet" se bachata hai jo product ko nuksan pahunchaye (jaise discount jo sales badhaye lekin refunds double kar de).
 
+
+**Farq / kya jodna hai:** Metrics sahi the. Jodo: **conversion ka funnel per step**, source ke hisaab se split, aur success ka ek number.
+
 ---
 
 ### Cross Question 8: "Coding agents use karte ho? Process mein woh kahan fit hote hain?"
+
+**Candidate ne kya jawab diya:** Claude Code, GitHub Copilot (code review), Cursor, aur research ke liye Claude aur Gemini.
+
 
 **Matlab:** Kya tum AI tools achhe aur safe tareeke se use karte ho?
 
@@ -176,9 +221,15 @@ Rule: har metric ek decision tak le jaye ("agar X girta hai to hum Y karte hain"
 - **Guardrails:** tests pass hon, prompts mein secrets nahi, har change review, chhote pull requests.
 - **Result jo quote karna hai:** har feature par bachaya time, kam bugs, tez prototypes.
 
+
+**Farq / kya jodna hai:** Tools ki list ke saath **review rule** jodo: "AI draft karta hai, main review karke decide karta hoon."
+
 ---
 
 ### Cross Question 9: "Ek problem statement aata hai (ya vague wala). Delivery tak poora flow kya hai?"
+
+**Candidate ne kya jawab diya:** Founders ya sales ki badi problem par meeting, product managers ke saath prioritize, Claude se feature aur architecture dekhna, PRD, architecture doc (AI se, har step par human check), phir spec-driven design, specs Jira par, chhote model se build, CI aur integrated tests, review, production.
+
 
 **Matlab:** Tumhara end-to-end process. Vague problem ke liye, kya tum clarity bana sakte ho?
 
@@ -202,9 +253,15 @@ Rule: har metric ek decision tak le jaye ("agar X girta hai to hum Y karte hain"
 **Vague problem ke liye:** pehle steps 2 se 4 karo. Bolo: "Main vague statement ko **ek-page brief** mein badalta hoon: user, problem, metric, aur hum kya nahi karenge. Phir sabse patla slice banata hoon aur seekhta hoon."
 Example (ek e-commerce business unit): customer **koi bhi hai jo online bechta hai aur order le sakta hai**. Pehle segment karo (enterprise, mid-size, small), kyunki zarooratein alag hain.
 
+
+**Farq / kya jodna hai:** Flow bahut achha. Jodo: vague problem ke liye **sawal poochna aur assumptions likhna** pehle, aur success metric.
+
 ---
 
 ### Cross Question 10: "AI naye feature ki effort planning kaise badalta hai?"
+
+**Candidate ne kya jawab diya:** Ye sawal candidate ne interviewer se poochha. Interviewer ne bataya ki har ek ko default $500 ka cloud plan milta hai, zyada chahiye to credits maang sakte ho; AI ko research assistant ya staff engineer ki tarah use karte hain; tech spec par AI se sawal-jawab, phir tech council.
+
 
 **Matlab:** Kya tum AI-first development ke cost aur speed trade-offs samajhte ho?
 
@@ -218,9 +275,15 @@ Example (ek e-commerce business unit): customer **koi bhi hai jo online bechta h
 - **Risk:** tez code matlab zyada code review ke liye. Pull requests chhote aur tests mazboot rakho.
 - **Simple bolo:** "AI ne bottleneck typing se deciding aur verifying par shift kar diya."
 
+
+**Farq / kya jodna hai:** Achha sawal poochha. Jab tumse poocha jaye: "AI boilerplate aur tests tez karta hai, effort estimate ghatata hai, lekin review aur design insaan ka rehta hai."
+
 ---
 
 ### Cross Question 11: "Agle role mein kaisi growth ya badlav chahte ho?"
+
+**Candidate ne kya jawab diya:** Usne kaha ki aisi team chahiye jahan woh sabse senior na ho, taaki autonomy ke saath direction aur second opinion mile. AI ke baad zyada code release hota hai, isliye cross-functional product ownership chahiye, leadership position zaroori nahi.
+
 
 **Matlab:** Kyun move kar rahe ho, aur kya wajah achhi hai?
 
@@ -228,9 +291,15 @@ Example (ek e-commerce business unit): customer **koi bhi hai jo online bechta h
 
 **Answer (technical):** "Main khud se build kar sakta hoon, lekin aisi jagah chahta hoon jahan main **sabse senior nahi hoon**, aur seekhne ke liye strong product leaders hon. Jab main lead karta hoon tab bhi deeper product analysis par doosre ki raay chahiye. Main apni technical strength rakhna chahta hoon aur product strategy aur metrics mein badhna chahta hoon." Positive, specific, aur honest.
 
+
+**Farq / kya jodna hai:** Jawab honest tha. Jodo ek concrete cheez (jaise product ownership ka ek example).
+
 ---
 
 ### Cross Question 12: "Product roles ke liye apply kaise kar rahe ho?"
+
+**Candidate ne kya jawab diya:** Usne kaha ki job portals par normally apply karta hai, resume update karke; kuch automate nahi karta. Ek PM call aaya, doosre Gmail par.
+
 
 **Matlab:** Kya tum switch ke baare mein serious aur organized ho?
 
@@ -243,6 +312,9 @@ Example (ek e-commerce business unit): customer **koi bhi hai jo online bechta h
 - Volume ke liye **job portals**, aur aisa resume jo **product outcomes se shuru** ho.
 - **Ek primary email** rakho aur roz check karo, taaki recruiter ka mail kisi unused inbox mein na jaye.
 - Applications ko simple sheet mein track karo (stage, next step, date).
+
+
+**Farq / kya jodna hai:** Ye casual baat call ke baad ki thi. Interview mein: "Main targeted apply karta hoon aur ek product project bana raha hoon" jaisa jawab do.
 
 ---
 

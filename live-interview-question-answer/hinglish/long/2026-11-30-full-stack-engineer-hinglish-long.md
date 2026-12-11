@@ -22,15 +22,24 @@ Tags: react-nextjs-frontend, javascript-typescript, node-backend-api, security-a
 
 ### Cross Question 1: "Tumhare product ka scale kya hai?"
 
+**Candidate ne kya jawab diya:** Usne bataya ki lagbhag 1,000 daily active users hain, company mein kul 10 log, uski platform team mein teen engineers.
+
+
 **Matlab:** Kya tumhe numbers pata hain? Scale sahi design tay karta hai.
 
 **Answer (easy):** Asli numbers do aur batao unka matlab kya hai.
 
 **Answer (technical):** "Lagbhag 1,000 daily active users. Data side user side se bada hai: hum roz bahut saare stocks ka bahut data ingest karte hain." Peak load, request rate, data size aur sabse bada bottleneck jodo. Numbers fulao mat: interviewers follow-up poochte hain.
 
+
+**Farq / kya jodna hai:** Sahi. Ek aur number jodo (requests per second ya data size) taaki scale samajh aaye.
+
 ---
 
 ### Cross Question 2: "Batao API response time kaise improve kiya."
+
+**Candidate ne kya jawab diya:** Alerting system banate waqt Lambda ya EC2 mein Lambda chuna. Phir Elasticsearch par multiple calls ke bajaye ek saath kai entities ka data nikalna, purane pipeline ko optimize karna, aur caching se response time 1.5 se 0.5 second kiya.
+
 
 **Matlab:** Performance claim ko words se nahi, steps se prove karo.
 
@@ -55,9 +64,15 @@ Tags: react-nextjs-frontend, javascript-typescript, node-backend-api, security-a
 | Limits | Time limit, cold starts | Patching aur scaling khud sambhalna |
 Uneven traffic wali alerting feature ke liye Lambda ek theek fit hai.
 
+
+**Farq / kya jodna hai:** Steps ginaye lekin **kahan samay ja raha tha (pehle naapa)** aur har step se kitna bacha yeh nahi bataya. Ek table jaisa jawab do.
+
 ---
 
 ### Cross Question 3: "Tumne personally kya own aur deliver kiya? Ek feature ya microservice batao jo end to end likha ho."
+
+**Candidate ne kya jawab diya:** Usne bataya ki Lambda functions layer, user aur authentication microservice, aur DevOps (deployment aur CI-CD pipelines) ka owner raha. Specific feature ke liye alerting system (frontend, Elasticsearch, aur stock data service).
+
 
 **Matlab:** "Hum" jawab nahi hai. "Main" use karo.
 
@@ -70,9 +85,15 @@ Uneven traffic wali alerting feature ke liye Lambda ek theek fit hai.
 - **Result:** ek number.
 **Ek feature** taiyaar rakho jise tum 3 minute samjha sako, jisme ek bug bhi ho jo tumhe mila.
 
+
+**Farq / kya jodna hai:** Interviewer ne ek specific feature maanga. Ek feature chuno aur 3 hisson mein batao: kya, tumne kya kiya, result.
+
 ---
 
 ### Cross Question 4: "User aur authentication microservice kya hai? Kaun se features?"
+
+**Candidate ne kya jawab diya:** User service authentication aur authorization karta hai: Google sign-in aur kuch jagah JWT. Payment nahi hai kyunki B2B hai.
+
 
 **Matlab:** Kya tum authentication aur authorization ka fark jaante ho?
 
@@ -93,9 +114,15 @@ API -> verifies signature, expiry, role -> allows or denies (401 vs 403)
 - JWTs chhote time ke rakho, refresh tokens rotate karo, safely store karo (httpOnly cookie), token mein kabhi secrets mat daalo.
 - B2B note: complex payments nahi, lekin **SSO**, roles aur **audit log** chahiye ho sakte hain.
 
+
+**Farq / kya jodna hai:** Jawab general tha. Jodo: token expiry, refresh, role check kahan hota hai (authorization), aur ek real flow.
+
 ---
 
 ### Cross Question 5: "Elasticsearch kab kaam ka hai? Tumne kahan use kiya?"
+
+**Candidate ne kya jawab diya:** Elasticsearch read-heavy hai, roz bahut sara data har stock ka ingest hota hai, aur ticker se documents aur fuzzy search aasaani se hota hai. Frontend mein nahi, sirf backend mein.
+
 
 **Matlab:** Tools wajah se chuno.
 
@@ -106,9 +133,15 @@ API -> verifies signature, expiry, role -> allows or denies (401 vs 403)
 - **Sirf SQL kyun nahi:** text relevance (BM25), bade data par tez aggregations, horizontal scaling.
 - **Kab nahi:** transactions, strict consistency, ya akela source of truth. Main data database mein rakho aur search ke liye uski copy index karo.
 
+
+**Farq / kya jodna hai:** Jawab sahi tha. Jodo: kab SQL behtar hai (transactions) aur kab Elasticsearch (text search, aggregations).
+
 ---
 
 ### Cross Question 6: "Tumhare Lambda functions kaun sa runtime use karte hain? Code kaise bundle hota hai? Runtime kahan se aata hai?"
+
+**Candidate ne kya jawab diya:** Lambda runtime Python 3.14 hai, AWS SAM se build aur deploy, koi bundling ya minification nahi; runtime AWS configuration (YAML) se aata hai, global aur per-function dono set ho sakte hain. Node ke liye bola ki runtime AWS deta hai, bundle mein nahi. Interviewer ne kaha serverless tool runtime ke saath bundle karta hai aur common packages ko alag layer mein nikalna optimization hai.
+
 
 **Matlab:** Kya tum samajhte ho ki kahan deploy kar rahe ho?
 
@@ -120,9 +153,15 @@ API -> verifies signature, expiry, role -> allows or denies (401 vs 403)
 - **Runtime ka source:** AWS **managed runtimes** deta hai (jaise Python 3.12, Node 20 ya 22). Tumhare package mein sirf tumhara code aur dependencies hote hain. Shared dependencies **Lambda layer** mein ja sakti hain.
 - **Cold start:** idle ke baad pehli call runtime aur code load karti hai, isliye slow. Package size chhota karo, ya provisioned concurrency use karo.
 
+
+**Farq / kya jodna hai:** Python aur Node dono ke liye saaf bolo: **managed runtime** AWS deta hai, **dependencies layer** mein jaati hain. Interviewer ka layer wala point yaad rakho.
+
 ---
 
 ### Cross Question 7: "Python compiled hai ya interpreted? Chalane par kya hota hai? JavaScript ka kya?"
+
+**Candidate ne kya jawab diya:** Usne kaha Python interpreted hai, line by line chalta hai, compile nahi hota; JavaScript bhi aise hi, lekin browser ke liye Babel se transpile hota hai. "Build karne par Python mein output kya hota hai" par pakka nahi tha.
+
 
 **Matlab:** Famous trap. Honest answer hai "dono".
 
@@ -140,9 +179,15 @@ API -> verifies signature, expiry, role -> allows or denies (401 vs 403)
 - **JavaScript ke liye "build" step:** browsers aur Node modern JavaScript seedha chala sakte hain. Build **transpiling** (Babel ya TypeScript se purani syntax), **bundling** (kai files se kam files), aur **minifying** ke liye chahiye. Uska output plain JavaScript hota hai.
 - **To "Python build karne par output kya hai?"** Bytecode. JavaScript ke liye build tool ka output **JavaScript** hai (transpiled ya bundled).
 
+
+**Farq / kya jodna hai:** Behtar: Python source ko pehle **bytecode** (`.pyc`) mein compile karta hai, phir VM chalata hai. JavaScript engines (V8) JIT compile karte hain. "Interpreted" aur "compiled" ke beech ka farak aisa samjhao.
+
 ---
 
 ### Cross Question 8: "Client synchronization ke liye retry utility likho. Retries, errors aur delays kaise handle honge?"
+
+**Candidate ne kya jawab diya:** Usne `sleep` function aur `isRetriable` function banaya (4xx retry nahi, 5xx aur network retry), loop mein try ya catch, `lastError` store, delay sleep ke saath, aur max attempts ke baad last error throw. Test cases chalaye to error object ke `status` ke saath masla aaya (error ko plain object ki tarah pass kiya), usne debug kiya. Interviewer ne kaha 90% code ho gaya.
+
 
 **Matlab:** Reliability par coding task. Woh clarity aur edge cases dekhte hain.
 
@@ -195,9 +240,15 @@ await withRetry(() => fetchJson('/sync'), { maxAttempts: 4 });
 - **Total timeout** jodo aur `Retry-After` header ho to uska samman karo.
 - Test: pehli baar success, 3rd try par success, permanent error turant rukta hai, saari attempts fail.
 
+
+**Farq / kya jodna hai:** Logic sahi tha. **Pehle test cases soch kar likhna aur error ka shape (status property) pehle confirm karna** time bachata. Aakhir mein delay badhane (exponential backoff aur jitter) ki baat jodo.
+
 ---
 
 ### Cross Question 9: "Library vs framework?"
+
+**Candidate ne kya jawab diya:** Usne kaha React library hai, framework nahi: framework rules aur structure deta hai (Angular), React ke saath alag tareeke se code organize kar sakte ho, aur kisi bhi web app ke ek hisse mein bhi use ho sakta hai. Interviewer ne pushback kiya ki hooks aur lifecycle jaise framework lagte hain; candidate ne kaha kuch built-in API hain lekin structure tum tay karte ho.
+
 
 **Matlab:** Classic fundamentals check.
 
@@ -209,9 +260,15 @@ await withRetry(() => fetchJson('/sync'), { maxAttempts: 4 });
 - Trade-off: library flexible hai lekin tumhe bahut decisions lene padte hain. Framework shuru karne mein tez aur consistent hai lekin kam flexible.
 - React ko library kehte hain, lekin Next.js ke saath woh framework jaisa ban jaata hai.
 
+
+**Farq / kya jodna hai:** Aasan rule: **library mein tum function call karte ho; framework tumhara code call karta hai** (inversion of control). Ye line jodo.
+
 ---
 
 ### Cross Question 10: "Custom hook kab likhoge?"
+
+**Candidate ne kya jawab diya:** Custom hook ke liye usne kaha ki dropdown ka toggle logic agar baad mein API call jaisa complex ho ya kai jagah use ho to hook mein nikal sakte hain.
+
 
 **Matlab:** Kya tum React mein logic reuse karna jaante ho?
 
@@ -239,9 +296,15 @@ function useFetch(url) {
 ```
 Achhe use: data fetching, form handling, debounce, `useLocalStorage`, API call karne wale toggles.
 
+
+**Farq / kya jodna hai:** Jawab theek, lekin chhota. Jodo: **jab logic reuse ho ya state aur side effects component se alag karne hon** tab hook. Example: `useDropdown`, `useFetch`.
+
 ---
 
 ### Cross Question 11: "Functional (callback) state update kyun use karte hain?"
+
+**Candidate ne kya jawab diya:** Interviewer ne dikhaya ki `setState` previous state par depend karta hai to callback form use karna chahiye. Candidate ne maana aur kaha inconsistent rendering ho sakti hai, lekin "kyun" ka saaf reason nahi de paya. Interviewer ne batching samjhayi.
+
 
 **Matlab:** Kya tum samajhte ho React updates ko batch kaise karta hai?
 
@@ -260,9 +323,15 @@ setCount((prev) => prev + 1);
 ```
 Timers, async callbacks aur effects ke andar bhi zaroori, jahan `count` purana ho sakta hai. Rule: **agar naya state pichhle state par depend karta hai to functional form use karo.**
 
+
+**Farq / kya jodna hai:** Saaf line: React updates ko **batch** karta hai, isliye purani state par depend update galat ho sakta hai. `setX(prev => !prev)` hamesha latest state par chalta hai.
+
 ---
 
 ### Cross Question 12: "List render karte waqt `key` kyun use karte hain?"
+
+**Candidate ne kya jawab diya:** Usne bhula ki `map` mein `key` nahi lagayi, phir bola key component ko identify karne ke liye hai taaki React dekh sake kaun badla; aur kaha key re-render rokne ke liye hai.
+
 
 **Matlab:** Aam galatfehmi: keys sirf speed ke liye nahi hain.
 
@@ -274,9 +343,15 @@ Timers, async callbacks aur effects ke andar bhi zaroori, jahan `count` purana h
 - **Stable unique id** (`item.id`) use karo, array index nahi aur `Math.random()` nahi.
 - Keys ke bina app "chalta" hai, lekin warnings, elements ka extra re-creation aur subtle bugs milte hain.
 
+
+**Farq / kya jodna hai:** **Key re-render nahi rokta**, balki list mein items ko stable pehchan deta hai taaki reconciliation sahi item reuse kare aur state galat item par na lage. Index ko key banane se bacho.
+
 ---
 
 ### Cross Question 13: "React ko kaise pata chalta hai kya re-render karna hai? Virtual DOM kyun?"
+
+**Candidate ne kya jawab diya:** Usne bataya ki React virtual DOM use karta hai, purani aur nayi virtual DOM ko diffing (reconciliation) se compare karke sirf badla hua hissa patch karta hai; props aur state badalne par re-render. Vanilla JS mein poora DOM dobara paint hone ki baat kahi.
+
 
 **Matlab:** Rendering model.
 
@@ -289,9 +364,15 @@ Timers, async callbacks aur effects ke andar bhi zaroori, jahan `count` purana h
 - **Kyun:** real DOM operations (layout, paint) mehnge hain. Plain objects compare karna sasta hai. Fayda ek **declarative** programming model hai (state ke liye UI describe karo), efficient updates tumhare liye ho jaate hain.
 - Note: virtual DOM jaadui tarah fast nahi hai. Haath se tune kiya update tez ho sakta hai. Jeet scale par correctness aur developer experience ki hai.
 
+
+**Farq / kya jodna hai:** Jawab achha tha. Interviewer ne state loss wala point challenge kiya; behtar: virtual DOM ka fayda **batched aur minimal DOM updates** hai, state ka loss sirf form jaise uncontrolled inputs mein dikhta hai.
+
 ---
 
 ### Cross Question 14: "Blocking aur non-blocking define karo."
+
+**Candidate ne kya jawab diya:** Usne kaha JavaScript single-threaded hai; blocking = main thread ko rokna jaise `fs.readFileSync`, non-blocking = callbacks se kaam delegate karna. Kaha ki `readFileSync` poori file RAM mein laata hai; interviewer ne kaha buffer use hota hai.
+
 
 **Matlab:** Event loop.
 
@@ -310,9 +391,15 @@ const data = await fs.promises.readFile('big.json');
 ```
 - Zaroori: non-blocking **intezaar** (I/O) mein madad karta hai. Bhari **CPU kaam** mein **nahi**, jo ab bhi thread block karta hai.
 
+
+**Farq / kya jodna hai:** Blocking aur non-blocking ek example se batao: `readFileSync` vs `readFile` (callback ya promise), aur event loop kaise baaki requests chalne deta hai.
+
 ---
 
 ### Cross Question 15: "Compute-heavy task bina block kiye kaise karoge?"
+
+**Candidate ne kya jawab diya:** Usne pehle chunking aur streaming bola (file ke liye), phir child processes aur worker threads. Jab interviewer ne kaha threads nahi hain to buffering socha jo sahi nahi tha.
+
 
 **Matlab:** Single-threaded runtime mein CPU-bound kaam.
 
@@ -337,9 +424,15 @@ function runHeavy(input) {
 }
 ```
 
+
+**Farq / kya jodna hai:** Compute-heavy ke liye: **worker threads ya alag process**, ya kaam ko **chhote chunks mein tod kar** event loop ko beech mein saans lene do (`setImmediate`). Streaming sirf I/O ke liye.
+
 ---
 
 ### Cross Question 16: "Threads ke bina, bade task ko pause kaise karoge, doosron ko chalne doge, aur baad mein resume?"
+
+**Candidate ne kya jawab diya:** Usne generator functions socha jo resume ho sakte hain, interviewer ne maana ki ye ek tareeka hai aur promises generator jaise hain. Doosre tareeke (cooperative yielding) yaad nahi aaye.
+
 
 **Matlab:** Ek thread mein cooperative multitasking.
 
@@ -370,9 +463,15 @@ const it = work(items);
 ```
 - Browsers mein: `requestIdleCallback` ya `scheduler.yield()` (React ki concurrent rendering yahi idea use karti hai).
 
+
+**Farq / kya jodna hai:** Bolo: **kaam ko chunks mein baanto aur har chunk ke baad control wapas do** (`await`, `setTimeout(0)`, `setImmediate`, generator `yield`). Yahi cooperative multitasking hai.
+
 ---
 
 ### Cross Question 17: "Purely single-threaded environment mein context switching kaise hoti hai?"
+
+**Candidate ne kya jawab diya:** Is sawal tak baat poori tarah nahi pahunchi; candidate ne kaha "yaad nahi" aur interview wrap up ho gaya.
+
 
 **Matlab:** Pichhle sawal ka deep version.
 
@@ -384,6 +483,9 @@ const it = work(items);
 - Loop ka order: current task chalao, phir saare **microtasks** (promises), phir agla **macrotask** (timers, I/O callbacks, `setImmediate`).
 - To "non-blocking kaise rakhein" ka answer: **lambe CPU kaam ko inline kabhi mat chalao**. I/O par asynchronously wait karo, kaam ko chunk karo, ya workers, doosre processes ya services ko do.
 - Detail bhool jao to ek achhi honest line: "Runtime mere code ko interrupt nahi kar sakta, isliye mujhe khud yield karna hoga, aur asli parallel CPU kaam ke liye worker thread ya doosra process chahiye."
+
+
+**Farq / kya jodna hai:** Seedha jawab: single-thread mein context switching nahi hoti; **event loop ek ek task chalata hai**, task ke beech await ya callback par control wapas milta hai.
 
 ---
 
