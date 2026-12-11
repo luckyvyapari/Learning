@@ -51,3 +51,18 @@ Tags: ai-llm-agents, security-auth, system-design, caching-queues-search
 - Prompts mein secrets.
 - Profile kiye bina machines se scale.
 - Library ko bluff karna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. "Yeh basic lagta hai." | Alerting aur doc summarization agents bataye, client use case defend kiya | Scale numbers, eval metrics aur token-saving judgement upfront jodo |
+| 2. Chatbot mein paste kyun nahi? | 100+ clients, apna Elasticsearch data aur source ranking bataya | Scheduled runs, audit trail, daily volume/latency/cost numbers jodo |
+| 3. Keras nahi aata? | Python 4/5 rate kiya, Pandas/NumPy bataya, Keras use nahi kiya bola | Honest tha; Keras kya hai (high-level NN API) ek line mein jodna tha |
+| 4. LangChain vs LangGraph? | Pehle vague "har node ki reasoning" bola, dabav ke baad clear kiya | Pehle hi linear chain vs stateful graph (conditional edges, loops) bolo |
+| 5. Graph ka concrete example? | Alert mein pricing na chahiye ho to pricing node skip ho jaata hai | Bilkul sahi concrete example; aise hi example se shuru karo |
+| 6. Security? | Doosre attempt mein authn/authz, OWASP, SQLi, schema validation, JWT diya | Pehle minute mein identity/input se shuru karo, plus AI security jodo |
+| 7. Rate limiting security hai? | Pehle rate limit, API gateway, VPC ko security bataya | Interviewer ne toka: yeh overload/availability protection hai, access control nahi |
+| 8. Prompt injection? | Call par AI-specific prompt injection defense par baat nahi hui | Retrieved text ko data maano, least-privilege tools, output validation jodo |
+| 9. Event streaming? | Pehle WebSockets/Node streams socha, phir BullMQ queue batayi | Kafka model (topics, partitions, consumer groups, replay) 5 lines mein bolo |
+| 10. Scaling? | Docker Swarm aur autoscaling ke liye Kubernetes bataya | Stateless services, externalized state, queue depth trigger aur DB bottleneck jodo |

@@ -56,3 +56,17 @@ Tags: product-management, ai-llm-agents
 - Community ko plan banana jabki switch karne ki wajah nahi.
 - Free alternative ka jawab nahi.
 - Test ki jagah bachav.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Tumhara business numbers mein? | 10 engineers, 1,000+ traders, 150 enterprise accounts (70% paying), ~1M ARR | Users, paying accounts aur revenue shuru se alag-alag bolo |
+| 2. Kya banaya? | Research-to-signal product aur model trust ke liye confidence surfacing layer | Data vs platform team boundary, RBAC aur latency target (1.5s TTFT) jodo |
+| 3. Contribution kaise hota hai? | Data fixes ke liye PR aur public specs se features (~30 contributors) | AI-likhe code/data ke liye review rules, tests aur cited source rule jodo |
+| 4. Monetize kaise? | Free hosting par hai; political parties/media ko tagged feed, API aur community bola | Ek saath 4 ideas ki jagah 1 buyer bet chuno aur 10 buyers se WTP test karo |
+| 5. Free AI chat kyun nahi? | News feed tagging aur aggregated multi-year interlinked data bataya | Moat ko aur crisp bolo: fresh linked data, stable API dependency, workflow, trust |
+| 6. Traffic wapas kaise? | Pehle community debate socha, phir pushback par API/data product par aaya | Destination forum ki jagah embedded feeds/widgets aur alerts ko plan banao |
+| 7. Market size? | Khud maana ki agar SAM chhota hai to 100 crore revenue nahi ban sakta | Honest tha; buyers count x price ka arithmetic zor se dikhana tha |
+| 8. Galat AI data? | Har component ko editable aur contributor-fixable rakhne ki baat ki | Har field ke liye cited source aur audit trail ka rule jodo |
+| 9. Pehle 90 din (wapas poochha)? | Candidate ne khud interviewer se poochha; jawab: ramp up, strategy, revenue execution | Achha sawal tha; saath mein attach rate aur paid conversion metrics bhi poochhne the |

@@ -31,6 +31,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apne baare mein batao, jin products ko manage kiya, scale."
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki woh 10 engineers ki lean team mein akela PM hai, US stock traders ke liye sentiment product banaya (1,000+ traders, 150 enterprise accounts, 70% paying, ~1M ARR), aur usse pehle e-commerce aur language-learning startups mein kaam kiya.
+
 **Yeh asal mein kya poochta hai:** "Kya tum apna business numbers mein, tezi se aur honestly describe kar sakte ho?"
 
 **Ek strong answer (60 se 90 second):**
@@ -40,11 +42,13 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 4. **Tumhare decisions:** ek decision jo tumne own kiya (kya banana, kya band karna).
 5. **Yeh role kyun.**
 
-**Candidate ne kya kaha:** stock traders ke liye sentiment product, 10 engineers ki lean team jisme candidate akela product manager, 1,000 se zyada traders aur 150 enterprise accounts, lagbhag 70 percent enterprises paying (baaki trial par), lagbhag ek million dollar ARR. Usse pehle online stores ke liye returns-management product, aur sabse pehle ek language-learning startup mein pehla tech hire. Saaf aur numeric. **Users, paying accounts aur revenue alag karne ko taiyaar raho, kyunki interviewer ne poocha "kya woh 1,000 paying hain?" aur jawab ko doosre sentence ki zaroorat padi.**
+**Farq / kya jodna hai:** Scale aur revenue numbers saaf the, lekin "1,000 paying hain?" poochhne par clarify karna pada ki 70% enterprises paying hain; shuru se hi users, paying accounts aur revenue alag-alag bolna chahiye.
 
 ### Cross Question 2: "Wahan product ke hisaab se kya banaya?"
 
-**Ek strong answer:** **do teams aur unke beech ki seema** ka naam lo (ek data team jo pipelines aur models banati hai, ek platform team jo user-facing application banati hai), phir tumhara hissa: **clients onboard karna, enterprises ke liye role-based access, graphs aur documents dikhane wale dashboards**, ek **confidence layer** (dikhao model kitna sure hai aur low-confidence outputs ko alag treat karo) aur ek **latency promise** (pehla token 1.5 second ke andar) jo **acceptance criterion** ki tarah likha ho, ichha ki tarah nahi.
+**Candidate ne kya jawab diya:** Candidate ne bataya ki usne research-to-signal product own kiya jo raw sentiment ko trade-ready signals mein badalta hai, aur model par bharose ke liye ek confidence surfacing layer design ki.
+
+**Farq / kya jodna hai:** Confidence layer achha point tha; saath mein dono teams (data vs platform) ki seema, enterprise onboarding/RBAC, aur latency target (jaise 1.5s TTFT) ko acceptance criterion ke roop mein jodna chahiye.
 
 ---
 
@@ -54,12 +58,18 @@ Candidate ne ek **open-source civic-data website** chuni (elected representative
 
 ### Cross Question 1: "Contribution kaise hota hai? Domain kyun nahi? Monetize kaise karte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki do tarah se contribution hota hai (data fix ke liye PR aur public specs se features, ~30 contributors), abhi free hosting par hai kyunki revenue nahi bana, aur plan news media ko API/data bechne ka hai.
+
 **Ek strong answer:**
 - **Contribution:** do raaste: pull request se JSON edit karke **data fix** karna, aur GitHub par **public specs** se **features banana** jahan product manager plan aur sub-tasks likhta hai (GitHub ko ticket tool ki tarah use karke). Batao tum **review aur merge** kaise karte ho aur jab zyadatar code AI-likha ho to **quality kaise rakhte ho** (tests, reviewer rules, har field ke liye cited source ka rule).
 - **Domain ya revenue abhi kyun nahi:** honest: yeh learning product hai, hosting free hai, **monetization value ke proof ke baad aata hai**.
 - **Monetization:** ideas ki list mat do. **Unhe kaun pay karta hai aur kyun se rank karo.**
 
+**Farq / kya jodna hai:** Honest jawab tha; bas AI-likhe code/data par quality checks (tests, cited source rule) aur monetization ideas ko "kaun pay karega aur kyun" se rank karna jodna chahiye.
+
 ### Cross Question 2: "Maan lo main investor hoon. Yeh bahut bada business kaise banta hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne maana ki retention kamzor hai (user ek baar profile dekhkar chala jaata hai) aur SAM bhi limited ho sakta hai; monetization ke liye political parties/media ko tagged news feed, developer API/MCP aur community idea diya (jis par interviewer ne pushback kiya).
 
 **Yeh asal mein kya poochta hai:** "Kya tum **useful** aur **fundable** product ka fark jaante ho? Kya willingness to pay test kar sakte ho?"
 
@@ -70,13 +80,17 @@ Candidate ne ek **open-source civic-data website** chuni (elected representative
 4. **Market size:** **serviceable** market honestly estimate karo. Buyers kam hon to revenue ceiling chhoti hai. Candidate ne bhi yahi kaha ("agar market itna bada nahi to utna nahi bana sakte"). **Number logic zor se bolo**: buyers ki sankhya guna price.
 5. **Banane se pehle validate karo:** **top das possible buyers** se baat karo aur poochho "kya tum pay karoge, kitna, kiski jagah?" End mein interviewer ki salah bilkul yahi thi: **aur banane se pehle das aise dhoondho jo pay karenge**.
 
-**Candidate ne kya kaha:** chaar ideas: news app mein ads, research chat wala pro tier, parties aur media ko data aur tagged feed bechna, aur developer API ya MCP server; saath mein community. Interviewer ne har ek par pushback kiya (**research ab tez aur sasti hai; log maujooda social platforms chhod kar debate karne nahi aayenge; kaun kaafi pay karega?**). Candidate shaant raha aur kamzor ideas maan gaya. Achha. **Agli baar ek sabse achha idea aur use prove karne wala test se shuru karo.**
+**Farq / kya jodna hai:** Retention aur SAM ki kamzori maanna achha tha, lekin ek saath kai ideas (ads, pro tier, API, community) dene ke bajaye ek sabse strong buyer + API moat par focus karke "10 buyers se willingness to pay test" bolna chahiye tha.
 
 ### Cross Question 3: "Kaun sa product social platforms se baatcheet wapas tumhare paas laayega?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki political discussions par sentiment aur community banayi ja sakti hai, lekin interviewer ke pushback ke baad maana ki log bade social platforms chhodkar debate ke liye nahi aayenge aur API/data product zyada viable hai.
 
 **Ek strong answer:** honest raho ki **debate forum se logon ko bade platforms se nahi kheench sakte**. Iske bajaye **wahan jao jahan audience pehle se hai**: **news products mein embedded feed ya widget**, events par users ko wapas laane wale **alerts**, **doosre apps jis data par depend karein** (to retention partners se aata hai, individuals se nahi). **Trust problem** jodo: galat AI-likha data credibility ko nuksan pahunchata hai, isliye **har field ko source aur correction path chahiye** (candidate ne yeh kaha: har component ko editable ya contribute karne layak banao).
 
 **Takeaway:** **data product** ki retention aksar **doosre products ke andar ki layer** ban kar aati hai, destination ban kar nahi.
+
+**Farq / kya jodna hai:** Kamzor community idea maan lena achha tha; shuru se hi destination ki jagah news products mein embedded widget/feed, alerts aur auditable source trust ko retention plan banana chahiye.
 
 ---
 

@@ -58,3 +58,19 @@ AI agent ke saath live Kanban board banao (boards, columns, tasks, drag and drop
 - Har task ke liye query.
 - Client-side rank.
 - Bina padha AI output.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Pehle steps? | Clarify kiya ("request matlab task?"), user flow aur optional items bataye | Achhi shuruaat; par pehle 10 min screen-share issue mein gaye |
+| 2. Spec file kyun? | Spec file banakar bola yeh sabke liye common knowledge base hai | AI agent ko track par rakhne ke liye bahut achhi aadat thi |
+| 3. C ko B se pehle move? | Pehle default 0 aur created date se sort bola, phir renumber/array par aaya | Created date move express nahi karta; fractional rank (C) options ke saath chuno |
+| 4. `updatedAt` kyun nahi? | Khud kaha ki title/description edit par bhi `updatedAt` badal jaata hai | Bilkul sahi; timestamp ko kabhi ordering key mat banao |
+| 5. Column par order array? | Column mein `taskOrder` array ka idea diya aur sync risk pehchana | Create/update/delete par do jagah sync aur concurrent overwrite risk bhi jodo |
+| 6. Column plus tasks ka N+1? | N+1 samjhaya aur sirf zaroori fields `populate` karne ka fix diya | `boardId` se ek query aur `(boardId, columnId, rank)` sort sabse clean hai |
+| 7. Indexes? | `boardId` aur `columnId` foreign keys par indexes rakhe | Common query ke liye compound index `(boardId, columnId, rank)` jodo |
+| 8. Concurrent moves? | Call par optimistic locking par deep baat nahi hui | Server-side rank computation aur version number (optimistic lock) jodo |
+| 9. 10,000 tasks tak scale? | Read-heavy system kehkar baad mein caching layer/replicas suggest kiye | Interviewer ne kaha abhi over-optimize mat karo, simple rakho |
+| 10. AI agent ka use? | Spec likhkar phases mein build kiya, har phase commit aur output review kiya | Schema par design change aaye to rukkar code stress-test karo |
+| 11. Zyada time mein UX? | Card click detail view, icons (Edit/Delete buttons ki jagah), drag handles, search/sort | Concrete aur user-focused; pehle thin vertical slice complete karna tha |

@@ -53,6 +53,8 @@ Words jo aane chahiye:
 
 ### Cross Question 1: "Jab speed sabse zaroori ho tab yeh discipline kaise banaye rakhoge?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki agar shuru se achhe code refactoring aur clean base ke saath likho aur messy code production mein na daalo, to baad mein modules aur components nikal kar micro-frontends mein alag karna aasaan hota hai.
+
 **Asal mein kya pooch rahe hain:** "Fast teams shortcut maarti hain. Kaun sa rule use rokta hai?"
 
 **Strong answer:**
@@ -61,7 +63,11 @@ Words jo aane chahiye:
 - **State management patli rakho** (Cross Question 2 dekho). Split karte waqt sabse zyada yahi dukhta hai.
 - **Review checklist:** "Agar kal hum is domain ko alag app bana dein to kya tootega?"
 
+**Farq / kya jodna hai:** "Clean code" aur refactoring ki niyat kaafi nahi hoti; tools-enforced rules — import-boundary lint rules, CI check jo cross-domain import par fail ho, aur `index.ts` public surface — jodna chahiye.
+
 ### Cross Question 2: "Tumne Redux use kiya. Multi-zone apps ek DOM share nahi karte, isliye Redux state share nahi hoti. Kya isse multi-zone ka darwaza band ho jaata hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne maana ki multi-zone mein kaam nahi kiya, lekin kaha ki Redux frontend-only hai isliye shared data backend par shift karna hoga; auth ke liye bola ki shuru mein speed ke liye `localStorage` use karte the par badi teams mein woh option nahi rehta.
 
 **Asal mein kya pooch rahe hain:** "Jab kai alag apps hon to shared state kahan rehti hai?"
 
@@ -77,7 +83,11 @@ Words jo aane chahiye:
 
 **Kya avoid karna hai:** auth tokens aur user data `localStorage` mein rakhna. Shuru mein yeh aasaan raasta hai, aur baad mein hatana sabse mushkil. Yeh page ki kisi bhi script ko tokens bhi dikhata hai.
 
+**Farq / kya jodna hai:** Backend par shared truth rakhne ka idea sahi tha; bas HTTP-only cookies (auth), BFF + React Query (business data), aur URL query params (chhoti shared UI state) ko saaf-saaf specify karna baaki tha.
+
 ### Cross Question 3: "CEO dashboard par ek screen mein paanch alag zones ke charts chahiye. Unka runtime share nahi hota. Kaise?"
+
+**Candidate ne kya jawab diya:** Candidate ne pehle iframe socha, phir config JSON aur central widget registry ka idea diya, lekin yeh pakka nahi bataya ki widgets ka data kaise hydrate hota hai.
 
 **Asal mein kya pooch rahe hain:** "Alag apps ke pieces se ek page kaise banate ho?"
 
@@ -111,9 +121,11 @@ Words jo aane chahiye:
 - **Permissions:** JWT user ke rights ginata hai. Registry call aur data call dono unhe check karte hain, isliye jo widget user dekh nahi sakta woh kabhi return ya render nahi hota.
 - **Zor se bolne wali kamzori:** har widget ko is contract par banana hoga aur shared library mein rehna hoga. Discipline lagti hai. Badle mein, 50wa dashboard jodne ke liye base app mein change nahi chahiye.
 
-**Candidate ne kya kaha:** pehle iframe, phir config JSON, phir registry ka idea lekin pakka nahi ki data kaise hydrate hota hai. Behtar structure upar hai: options naam lo, har ek kyun fail hota hai bolo, phir lifecycle contract ke saath registry par pahuncho.
+**Farq / kya jodna hai:** Options (iframe, web components, RSC) ke failure reasons gina kar central widget registry + shared component library + `initialize/fetch/render` lifecycle contract tak structured tareeke se pahunchna chahiye.
 
 ### Cross Question 4: "LLM answer ko browser tak stream karne ke liye WebSockets ya SSE?"
+
+**Candidate ne kya jawab diya:** Candidate ne SSE chuna aur sahi bataya ki WebSockets two-way connection banate hain jo concurrent users par heavy ho sakte hain, jabki SSE HTTP par server-to-client streaming ke liye fit hai.
 
 **Asal mein kya pooch rahe hain:** "Ek transport chuno aur uska bachav karo."
 
@@ -129,7 +141,11 @@ Words jo aane chahiye:
 
 Yeh bhi bolo: bahut users hon to lambe connections memory khaate hain, isliye dono ke liye limits aur timeouts set karo.
 
+**Farq / kya jodna hai:** Choice aur reasoning sahi thi; SSE ke `EventSource` built-in reconnect + `Last-Event-ID` aur plain HTTP/proxy compatibility bhi jodna chahiye.
+
 ### Cross Question 5: "Stream 100 mein se chunk 25 par toot gaya. Chunk 26 se resume kaise karoge?"
+
+**Candidate ne kya jawab diya:** Candidate ne durable stream ID aur chunk sequence number rakhne ka sahi idea diya, jisse tootne par aakhri chunk ke baad se resume ho sake.
 
 **Asal mein kya pooch rahe hain:** "Client server ko kaise batata hai ki kahan ruka, aur server ke paas baaki kaise hai?"
 
@@ -146,7 +162,11 @@ id: 26
 data: {"token": " rate"}
 ```
 
+**Farq / kya jodna hai:** Stream ID aur chunk sequence bilkul sahi tha; bas `Last-Event-ID` header aur chunks ko server par store karne ki zaroorat saaf bolni chahiye.
+
 ### Cross Question 6: "Tumhare paas 10 BFF containers hain. Reconnect kisi alag container par aata hai, ya pehla crash ho gaya. Phir bhi chunk 26 kaise milega?"
+
+**Candidate ne kya jawab diya:** Candidate ne pehle sticky sessions socha, phir interviewer ke container crash point par "durable setup" aur stream ID/chunk ID se resume karne ki baat ki, lekin decoupled worker + shared log pattern ka naam nahi le paya.
 
 **Asal mein kya pooch rahe hain:** "Mehnga LLM kaam aur use dikhane wale connection ko kaise alag karoge?"
 
@@ -184,9 +204,11 @@ app.get('/chat/:streamId', async (req, res) => {
 
 **Trade-off jo bolna hai:** Redis Streams = simple aur tez. Kafka = zyada setup, lekin replay, lambi retention aur kai consumers.
 
-**Candidate ne kya kaha:** "durable setup", "stream id", "chunk id", lekin worker plus shared log pattern ka naam nahi le paya. Yeh pattern hai: **producer (LLM worker) aur consumer (BFF) ek log se alag kiye jaate hain.**
+**Farq / kya jodna hai:** Sticky sessions container crash par fail hoti hain; seedhe decoupled producer-consumer log pattern (LLM worker Redis Stream ya Kafka mein likhe, aur koi bhi BFF `Last-Event-ID` offset se padhe) bolna chahiye tha.
 
 ### Cross Question 7: "Quality-check agent ko hallucinate karne se kaise rokoge?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki woh database se verified context prompt mein daalte hain aur quality validation agent mein 60% confidence threshold rakhte hain — usse neeche summary drop ho jaati hai.
 
 **Asal mein kya pooch rahe hain:** "Model ko numbers ya facts gadhne se kaun rokta hai?"
 
@@ -197,7 +219,11 @@ app.get('/chat/:streamId', async (req, res) => {
 4. **Output validate karo:** numbers ko source se plain code se check karo, aur tone ya consistency ke liye doosre model ko **judge** ki tarah use karo (kabhi akela check nahi).
 5. **Sab kuch log karo** (input, sources, output, score) taaki kharab answer trace ho sake.
 
+**Farq / kya jodna hai:** DB grounding aur 60% threshold achhe the; har claim ke liye source citations, numbers ko plain code se verify karna aur audit logging jodna chahiye.
+
 ### Cross Question 8: "Yeh generation check karta hai. Retrieval sahi thi, yeh kaise pata chalega?"
+
+**Candidate ne kya jawab diya:** Candidate ne honestly bataya ki production mein RAG implement nahi kiya hai, lekin eval systems aur golden set banakar ChromaDB se aaye data ki relevance test karne ka idea diya.
 
 **Asal mein kya pooch rahe hain:** "LLM galat documents se bhi fluent likh deta hai. Documents ko khud kaise check karoge?"
 
@@ -208,9 +234,11 @@ app.get('/chat/:streamId', async (req, res) => {
 - **Generation se pehle guardrails:** agar top results **similarity ya relevance score** se neeche hain to answer **mat do**. Bolo "bharosemand data kaafi nahi".
 - **Metadata filters** (company, period, document type) taaki sahi domain mein search ho.
 
-**Candidate ne kya kaha:** production mein RAG nahi, lekin golden set ke saath evals aur citations bataye. Yeh honest aur sahi hai. "Maine ship nahi kiya, main aise karunga" bolo aur phir plan dikhao. "Pakka nahi pata" par mat ruko.
+**Farq / kya jodna hai:** Honesty aur golden set sahi tha; retrieval ko alag naapne ke metrics (`recall@k`, `precision`), source trust ranking, aur similarity threshold ke neeche answer refuse karna jodo.
 
 ### Cross Question 9: "Citation nahi mila. Kaise recover karoge? Drop karoge ya dobara try?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki roz ~200 reports aur lakhon data points par HIL possible nahi hai, isliye woh source data quality parameter check karke low-quality/unauthentic item ko silently drop kar dete hain (query broaden/narrow retry loop nahi bataya).
 
 **Asal mein kya pooch rahe hain:** "Kya failed check dead end hai, ya ek branch jise route kar sakte ho?"
 
@@ -233,7 +261,11 @@ graph.add_conditional_edges("check", route_after_check,
 - **Human in the loop (HIL):** high-value outputs ke liye achha. **Bahut bade volume mein possible nahi** (candidate ka case: roz lagbhag 200 reports, lakhon data points se bani). Wahan **chupchap drop karo lekin ginti rakho**: reason store karo aur "dropped items" metric dikhao, aur har hafte ek **sample** kisi insaan ko bhejo.
 - Bina support wala claim kisi client ko kabhi publish mat karo.
 
+**Farq / kya jodna hai:** Scale par HIL na hone ka point sahi tha, lekin silently drop karne ke bajaye query rewrite (broaden/narrow) + 2 retries ka LangGraph conditional route, aur drop count/sampling metric jodna chahiye.
+
 ### Cross Question 10: "Financial documents padhte waqt tables chunks mein tut jaate hain. Kaise chunk karoge?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki pakka nahi hai lekin guess lagaya ki document parser aur semantic chunking / table extraction use kar sakte hain.
 
 **Asal mein kya pooch rahe hain:** "Character count se simple chunking table ko aadha kaat deti hai. Kya chalega?"
 
@@ -247,6 +279,8 @@ graph.add_conditional_edges("check", route_after_check,
 7. **Numbers code se check karo:** totals match hone chahiye; na hon to extraction flag karo.
 
 Normal character chunking (jaise 500 characters, 50 overlap) plain text ke liye theek hai, tables ke liye nahi.
+
+**Farq / kya jodna hai:** Document parser aur semantic chunking achha guess tha; structure-aware chunking (table ko ek unit rakhna, header repeat, Markdown/JSON format, parent-child chunks aur totals verification) jodna chahiye.
 
 ---
 

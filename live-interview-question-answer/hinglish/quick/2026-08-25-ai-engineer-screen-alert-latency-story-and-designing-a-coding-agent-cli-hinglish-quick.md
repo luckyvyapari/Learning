@@ -56,3 +56,18 @@ Shell, agent loop, tools (read, search, patch edit, shell, MCP, sub-agent), perm
 - Bina limit ke loops.
 - Poori-file rewrites.
 - Poora repository padhna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Sabse bada bottleneck? | Sequential calls se 30s latency, batching aur aggregation se ~10s aur cache se <0.5s bataya | Kaise naapa (traces/dashboards) aur monitoring detail jodna baaki tha |
+| 2. Cache design? | 15-min TTL cache aur cron pre-warm job bataya | Pre-population fail hone par stale data serve aur alert fallback jodo |
+| 3. Trade-off? | Real-time vs pre-market alert refresh speed samjhayi | Freshness vs speed trade-off ko explicitly bolna chahiye |
+| 4. Postgres internals? | Sirf "theoretical point of view se dekha hai" kaha, koi internal nahi bataya | MVCC, vacuum, WAL, B-tree aur `EXPLAIN` jaise 2-3 concrete internals bolo |
+| 5. Redis internals? | Sirf theory padhi hai kaha, concrete internals nahi diye | Single-threaded loop, AOF/RDB persistence aur eviction policies jodo |
+| 6. Elasticsearch internals? | Sirf theory padhi hai kaha, shards/inverted index nahi bataye | Inverted index, shards/replicas, segment merge aur BM25 scoring bolo |
+| 7. Sabhi jagah sabse bada model kyun nahi? | Planning ke liye strong model aur implementation ke liye fast model (credits + speed) | Bilkul sahi; har change par tests aur diff review ek line mein jodo |
+| 8. Coding agent ka core? | CLI auth, slash commands, sub-agents graph, memory, MCP aur permission modes ginaye | Feature list se aage badhkar core agent loop (prompt -> model -> tool -> repeat) draw karo |
+| 9. Verify kaise karta hai? | Tool modes aur permissions par focus raha; verification step par depth kam thi | Edits ke baad formatter/linter/tests chalakar failures model ko wapas feed karne ka loop jodo |
+| 10. Safe kaise? | Manual/plan/auto-edit modes aur directory-level file permissions bataye | Restrictive defaults, command allow/deny lists, sandbox aur secrets protection jodo |

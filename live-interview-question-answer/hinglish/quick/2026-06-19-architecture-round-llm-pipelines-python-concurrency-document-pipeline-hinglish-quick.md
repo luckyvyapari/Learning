@@ -60,3 +60,22 @@ Tags: python, ai-llm-agents, system-design, caching-queues-search
 - Event loop mein CPU kaam.
 - Retry limit ya DLQ nahi.
 - Queue ko status store banana.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Sabse mushkil production issue? | Low-volume stocks par 300% spike, market hours aur price API timing | Detection (backtests/audit log) aur permanent guard/monitoring jodo |
+| 2. LangChain vs LangGraph? | LangChain ko linear "train" aur LangGraph ko graph bataya | Clear aur concise architecture terms use karo ("train" nahi) |
+| 3. Conditional edge? | Shuru mein definition nahi de paya, hint ke baad condition routing bataya | Ek line yaad rakho: runtime par state se agla node chunne wala edge |
+| 4. Hallucination? | RAG, tools aur structured data model (Pydantic) bataye | Citations + quote check, low temperature aur human review jodo |
+| 5. LLM system evaluate? | Human-in-the-loop check, benchmark setup aur eval frameworks | Golden test set, automatic metrics + calibrated LLM judge aur CI gate jodo |
+| 6. Threads, processes, asyncio? | Threads aur processes samjhaye par GIL ke pressure mein dagmagaya | I/O ke liye threads/asyncio, CPU ke liye processes saaf bolo |
+| 7. GIL? | Python multi-threaded hai kaha, phir "galat ho sakta hoon" aur Python 3.7 bola | Asli OS threads hain par ek samay mein ek Python bytecode; I/O par release |
+| 8. FastAPI vs Flask? | FastAPI ASGI aur native async hai, Flask WSGI sync hai | Pydantic validation, auto docs aur dependency injection jodo |
+| 9. Ek table par reads aur writes? | Replicas, critical reads primary par, eventual consistency aur cache | Postgres MVCC (table lock nahi hota), partitioning aur pooling jodo |
+| 10. Replica ka nuksan? | Eventual consistency aur critical reads primary par bhejna bataya | Replication lag ki wajah se stale reads ka exact trade-off sahi raha |
+| 11. Kafka vs RabbitMQ? | Streaming/throughput ke liye Kafka aur task routing ke liye RabbitMQ | "Low operational intensity" hatao; replay aur partition ordering bolo |
+| 12. Kafka ke saath DB mein status? | Failure par DLQ aur success par DB update karne ki baat ki | Saaf bolo Kafka queryable status store nahi hai; status table DB mein |
+| 13. Duplicates? | Payment-style idempotency key aur file hash bataya | Bilkul sahi; DB unique constraint (`ON CONFLICT`) aur upsert jodo |
+| 14. Upload UI atka? | DevTools, console, unnecessary re-renders aur memo tools par focus kiya | Network throttling, `FileReader` memory block aur concurrency limit jodo |

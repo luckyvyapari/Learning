@@ -31,6 +31,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Kaun se AI use cases kiye hain?" ("Yeh bahut basic lagta hai.")
 
+**Candidate ne kya jawab diya:** Candidate ne alerting system mein LangChain agents aur ek multi-agent document summarization system (language/intent, source value scoring, Elasticsearch se pages khinchkar HTML report aur email) bataya, aur "basic" kehne par client use case aur chatbot ka zikr kiya.
+
 **Yeh asal mein kya poochta hai:** "Kya **depth, scale aur tumhara apna judgement** hai, ya sirf model ko calls?"
 
 **Ek strong answer:** "basic" par behes mat karo. **Teen hisson mein depth jodo: design, scale, evidence.**
@@ -45,9 +47,15 @@ Candidate ne bataya:
 - **Judgement:** "**source value se ranking** ne kam-value text par kharch hue tokens X percent kam kiye."
 - **Impact:** "**100+ clients** roz use karte hain."
 
+**Farq / kya jodna hai:** Use cases achhe the, lekin "basic" lagne par defend karne ke bajaye shuru se scale numbers (20k docs, async retries), eval metrics (faithfulness, cost), aur token-saving judgement upfront bolna chahiye tha.
+
 ### Cross Question 2: "Bahut bade scale par kya kiya hai? Input aur output kya hai?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh 100+ clients ko roz serve kar rahe hain, aur summarization engine apne Elasticsearch data se high-quality documents pehle summarize karke HTML report banata hai (sirf chatbot paste nahi hai).
+
 Interviewer ka point: "Documents ki summaries kisi bhi chatbot mein paste karke ho sakti hain. **Tum kya jodte ho?**" **Ek strong answer:** system **automation, scale, ranking, freshness, delivery aur governance** jodta hai: **scheduled** runs, **hamara apna data** (khula web nahi), **source weighting**, **consistent format**, **email se delivery**, **audit trail**. **Numbers** ke saath bolo (roz ka volume, latency, cost).
+
+**Farq / kya jodna hai:** Apna data aur source ranking sahi bataya; scheduled runs, audit trail, aur daily volume/latency/cost ke exact numbers jodna baaki tha.
 
 ---
 
@@ -87,6 +95,8 @@ Interviewer ka point: "Documents ki summaries kisi bhi chatbot mein paste karke 
 
 ### Cross Question: "Apne project mein security issues kaise sambhalte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne pehle rate limiting, API gateway aur VPC bataya; interviewer ke tokne par (ki yeh crash prevention hai, security nahi) usne authentication/authorization, OWASP, SQL injection checks, schema validation aur JWT joda.
+
 **Interviewer ne kya kaha:** candidate ka pehla jawab (**rate limiting, API gateway, private network**) **overload se bachav** hai, **poori security nahi**.
 
 **Ek strong answer (layers):**
@@ -101,7 +111,7 @@ Interviewer ka point: "Documents ki summaries kisi bhi chatbot mein paste karke 
 | **AI-specific** | **Prompt injection** defense (retrieved text ko data maano, instructions kabhi nahi), **tool permissions** (least privilege, allow-lists), **output validation**, **prompts mein secrets nahi**, **PII redaction**, savdhani se logging |
 | **Monitoring** | Audit logs, unusual access par alerts, dashboards |
 
-Candidate ne phir **authentication, authorization, OWASP mitigation, SQL-injection checks, schema validation, JWT aur observability dashboards** jode. **Achha doosra jawab.** Pehle minute mein **identity aur input handling se shuru karo**, phir rate limits ko availability protection ke roop mein batao.
+**Farq / kya jodna hai:** Doosre jawab mein identity aur input checks aa gaye, lekin pehle minute mein hi identity/authz aur input handling se shuru karna chahiye tha, aur AI-specific security (prompt injection defense, tool allow-lists, PII redaction) bhi jodni chahiye.
 
 ---
 
@@ -109,18 +119,29 @@ Candidate ne phir **authentication, authorization, OWASP mitigation, SQL-injecti
 
 ### Cross Question: "Kaun se event streaming tools par kaam kiya hai?"
 
-Interviewer ka matlab **Kafka**-style event streaming tha. Candidate ne pehle **web sockets** aur **Node streams** socha, phir **job queue (BullMQ)** se jawab diya kyunki "scale itna bada nahi hai". **Behtar:** "Maine background kaam ke liye **Redis par job queue** use ki hai. Event streaming ke liye mujhe **Kafka model** pata hai: topics, partitions, consumer groups, offsets aur replay. Jab **replay, kai consumers aur high throughput** chahiye hoga tab main ise chunta." (Production mein na chalaya ho tab bhi model batao.)
+**Candidate ne kya jawab diya:** Candidate ne pehle WebSockets aur Node streams socha, phir kaha ki scale chhota hone ki wajah se BullMQ job queue use ki hai (Kafka production mein nahi chalaya).
+
+Interviewer ka matlab **Kafka**-style event streaming tha. **Behtar:** "Maine background kaam ke liye **Redis par job queue** use ki hai. Event streaming ke liye mujhe **Kafka model** pata hai: topics, partitions, consumer groups, offsets aur replay. Jab **replay, kai consumers aur high throughput** chahiye hoga tab main ise chunta." (Production mein na chalaya ho tab bhi model batao.)
+
+**Farq / kya jodna hai:** WebSockets/Node streams se confuse hona galat gaya; job queue sach batana theek tha, bas Kafka ka mental model (topics, partitions, consumer groups, replay) saaf bolna chahiye tha.
 
 ### Cross Question: "Horizontally aur vertically scale kaise karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne Docker Swarm aur autoscaling ke liye Kubernetes use karne ki baat ki.
 
 **Ek strong answer:**
 - **Vertical:** bada machine: tez, limited, ek single point of failure.
 - **Horizontal:** **load balancer** ke peeche **stateless** services, CPU, memory ya queue depth par **autoscaling**; **state bahar** (database, cache, object storage); **database** read replicas, indexes, partitioning.
-- Candidate: abhi **Docker Swarm**, scale ko autoscaling chahiye to **Kubernetes**. **Theek**; **kis par scale karoge** (queue depth, latency) aur **bottleneck kahan hai** (pehle database) jodo.
+
+**Farq / kya jodna hai:** Container tools (Swarm/K8s) ke alawa stateless services, externalized state, kis metric par autoscale karoge (queue depth, latency), aur DB bottleneck ka zikr jodna chahiye.
 
 ### Cross Question: "UI frameworks aur ek achha example?"
 
+**Candidate ne kya jawab diya:** Candidate ne React, Next.js, component/utility CSS libraries aur ek monorepo mein shared component package ka example diya.
+
 React aur Next.js, ek component library, ek utility CSS framework, ek headless component library. Example: **charts** wala main product aur **monorepo** jisme **shared component package**, monorepo build tool se manage. **Achha:** **design tokens**, **accessibility** aur **performance** ka ek-ek sentence mein zikr.
+
+**Farq / kya jodna hai:** Monorepo aur shared components achha example tha; design tokens, accessibility aur performance par ek-ek line jodna jawab ko complete banata hai.
 
 ---
 

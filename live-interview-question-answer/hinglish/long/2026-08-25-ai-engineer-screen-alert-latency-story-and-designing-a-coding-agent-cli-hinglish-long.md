@@ -65,15 +65,17 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question: "Kya tumne dekha hai ki Postgres, Redis ya Elasticsearch jaise tools andar se kaise kaam karte hain?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki usne Redis, Postgres aur Elasticsearch ke internals sirf theoretical point of view se dekhe hain, kyunki uske use cases ko deep internals mein jaane ki zaroorat nahi padi.
+
 **Yeh asal mein kya poochta hai:** "Kya tum samajhte ho tumhare tools **aise kyun** behave karte hain, sirf unhe call karna nahi?"
 
-**Candidate ne kya kaha:** sirf **theory**, kyunki use case ko iski zaroorat nahi thi. **Strong answer do ya teen concrete internals deta hai** jo tum jaante ho:
+**Ek strong answer:** do ya teen concrete internals batao jo tum jaante ho:
 
 - **Postgres:** **MVCC** (readers writers ko block nahi karte; purane row versions **vacuum** se saaf hote hain), durability ke liye **write-ahead log**, **B-tree indexes**, **query planner** (`EXPLAIN`).
 - **Redis:** **single-threaded command execution** (tez, locks nahi, lekin ek slow command sabko block kare), **in-memory aur optional persistence** (snapshots aur append-only file), **eviction policies**, data structures.
 - **Elasticsearch:** **inverted index**, **shards aur replicas**, **segments** jo background mein merge hote hain, **near-real-time** refresh, **BM25** scoring.
 
-**Har tool ke teen facts** seekho aur har ek ko **kisi solve ki hui problem** se jodo (jaise tumhare cache mein **TTL aur eviction**; search queries mein **shards**).
+**Farq / kya jodna hai:** Sirf "theoretical padha hai" kehne ke bajaye har tool ke 2-3 concrete internals (jaise MVCC/WAL, single-threaded Redis/eviction, inverted index/shards) aur unhe apni caching/search problem se jodna chahiye tha.
 
 ---
 

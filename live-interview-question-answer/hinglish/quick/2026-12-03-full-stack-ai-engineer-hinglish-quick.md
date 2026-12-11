@@ -48,3 +48,18 @@ Tags: ai-llm-agents, python, security-auth, node-backend-api
 - Web container ke andar LLM.
 - Answer check karna lekin documents nahi.
 - Financial tables ko character count se chunk karna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Tezi mein discipline kaise? | Clean base aur refactoring se baad mein modules nikalne ki baat ki | Tools-enforced lint rules, CI cross-domain import check aur `index.ts` boundary jodo |
+| 2. Redux multi-zone mein nahi chalta? | Multi-zone nahi kiya, par shared data backend par rakhne aur `localStorage` avoid karne ko kaha | HTTP-only cookie (auth), BFF + React Query (data), aur URL params (shared UI state) jodo |
+| 3. CEO dashboard mein 5 zones? | Pehle iframe, phir config JSON aur registry idea, par hydration par pakka nahi | Options fail kyun hote hain batakar widget registry + `initialize/fetch/render` lifecycle bolo |
+| 4. LLM streaming: WebSocket ya SSE? | SSE chuna aur concurrent users par WebSocket connection overhead bataya | SSE ka `EventSource` built-in reconnect, `Last-Event-ID` aur plain HTTP/proxy fayda jodo |
+| 5. Chunk 25 par stream toota? | Durable stream ID aur chunk sequence number rakhne ka sahi idea diya | `Last-Event-ID` header aur chunks ko server par store karne ki zaroorat saaf bolo |
+| 6. Reconnect alag BFF container par? | Pehle sticky sessions socha, phir durable setup kaha par pattern ka naam nahi liya | Decoupled producer-consumer log (LLM worker Redis Stream/Kafka mein likhe, BFF offset se padhe) |
+| 7. Quality agent hallucination? | DB context grounding aur 60% confidence threshold ke neeche drop bataya | Source citations, numbers ko plain code se verify karna aur audit logging jodo |
+| 8. Retrieval sahi thi, kaise pata? | Honest raha ki prod mein RAG nahi kiya, golden set aur evals ka idea diya | `recall@k`, `precision`, source trust ranking aur low-relevance par answer refuse karna jodo |
+| 9. Citation nahi, ab? | ~200 reports/day par HIL nahi ho sakta isliye low-quality silently drop karte hain | Query rewrite (broaden/narrow) + 2 retries route aur dropped items metric/sampling jodo |
+| 10. Tables chunks mein tootein? | Guess lagaya: document parser, extraction aur semantic chunking | Structure-aware chunking: table unit, header repeat, Markdown/JSON, parent-child aur totals check |
