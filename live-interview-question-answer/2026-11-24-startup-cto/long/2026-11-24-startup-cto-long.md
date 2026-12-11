@@ -154,7 +154,7 @@ If asked "would you stop it if you joined?", have a clear answer (reduce, hand o
 
 **Answer (technical):**
 - **Know the market** for the role, location and company stage (benchmark with salary surveys and peers).
-- **Give a range**, not a single number. Example: "I am looking at 50 to 55 LPA total compensation, based on the scope of a head-of-technology role."
+- **Give a range**, not a single number. Example: "I am looking at a range of X to Y total compensation, based on the scope of a head-of-technology role." (Figures are left out here on purpose.)
 - **Say what is flexible:** fixed vs variable, **ESOPs**, joining bonus, learning budget. In a startup, ESOPs and role scope can matter as much as the fixed amount.
 - **State the facts:** your last working day or notice period, so the timeline is clear.
 - Do not lie about your current pay. Anchor on the role's value.

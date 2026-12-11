@@ -154,9 +154,9 @@ Rule: **toward, not away.** Never criticize your employer, founders, or team.
 **Answer (technical):**
 - **Monthly in-hand (net):** a fixed amount after tax. Say exactly.
 - **Variable pay:** yes or no. If no, say "fully fixed".
-- **Gross (CTC) per year:** about 48 LPA.
+- **Gross (CTC) per year:** the exact yearly total on your payslip.
 - **ESOPs:** yes or no. If yes, say vested vs unvested.
-- **Math check:** 3.5 lakh a month in hand is about 42 lakh a year in hand. A gross of 48 LPA is consistent once tax is taken out. Practise the conversion, because a mismatch looks careless.
+- **Math check:** monthly in-hand x 12 gives yearly in-hand. Your gross should be higher once tax is taken out. Practise the conversion, because a mismatch looks careless.
 Be factual. Salary is not a place to exaggerate (it can be verified through payslips). Do **not** volunteer extras they did not ask about.
 
 ---
@@ -208,7 +208,7 @@ Avoid: asking the recruiter to pitch you to other companies in the middle of thi
 
 **Answer (easy):** Multiply by 12, then consider tax.
 
-**Answer (technical):** If X is **net per month**, then net per year is X x 12. CTC (gross) is higher, because of income tax and other deductions. The earlier example (3.5 lakh per month net) and a 48 to 49 LPA CTC are consistent after tax. Always state clearly whether a number is **net or gross, monthly or yearly**. Mixing "lakh per month" and "lakh per annum" is a common slip.
+**Answer (technical):** If X is **net per month**, then net per year is X x 12. CTC (gross) is higher, because of income tax and other deductions. A yearly CTC is consistent with a monthly net once tax is taken out, so check your own numbers before the call. Always state clearly whether a number is **net or gross, monthly or yearly**. Mixing "lakh per month" and "lakh per annum" is a common slip.
 
 ---
 
