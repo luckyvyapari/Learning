@@ -99,6 +99,8 @@ Asli answer, step by step, woh hai jo tumhe dena aana chahiye:
 
 ### Cross Question: "Weights sahi dikhte hain, lekin conservative investor ke liye chune hue instruments kharab hain. Debug kaise karoge?"
 
+**Candidate ne kya jawab diya:** Candidate ne logs aur debugger lagane, rank map ke tests dekhne, aur scoring code padhne ki baat ki, lekin code ko pehle step-by-step na chalane ki wajah se trace karne mein kaafi time ganwaya.
+
 **Ek strong answer (debugging recipe jo zor se bol sako):**
 1. **Ek fixed input** se reproduce karo (conservative profile). Use **test fixture** ke roop mein save karo.
 2. **Pipeline ko bisect karo.** Har stage ka output check karo: band ke baad, group weights ke baad, sleeves ke baad, candidate filter ke baad, scoring ke baad, pick ke baad, redistribution ke baad. Jis pehle stage ka output galat hai bug wahin hai.
@@ -107,7 +109,7 @@ Asli answer, step by step, woh hai jo tumhe dena aana chahiye:
 5. "conservative band instrument X nahi chun sakta" bolne wala **failing test** likho, fix karo, test rakho.
 6. **Sahi layer par fix** karo (data, config weights, ya scoring code), ek case ke liye `if` laga kar nahi.
 
-**Candidate ne kya kaha:** logs aur debugger, rank map ke tests, aur scoring code padhna shuru kiya. Sahi idea. Usne time ganwaya kyunki call se pehle code ko **kabhi step by step chalaya nahi tha**.
+**Farq / kya jodna hai:** Logs aur debugger ka idea sahi tha; bas fixed test fixture se stages bisect karna, sort direction/nulls check karna aur 3 instruments ka hand calculation compare karna pehle se prepare karke bolna chahiye tha.
 
 **Kisi bhi take-home ke liye aise taiyaari karo:** app ko debugger ke saath ek baar chalao, ek case ke liye har stage print karo, aur us run ke **asli numbers ke saath ek-page flow** likho.
 
@@ -116,6 +118,8 @@ Asli answer, step by step, woh hai jo tumhe dena aana chahiye:
 ## Part 4: AI-likhe code ka bachav
 
 ### Cross Question 1: "Sab kuch AI ne ek hi shot mein banaya. Developers ko apna approach kaise badalna chahiye?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki fintech mein AI par end-to-end bharosa nahi karna chahiye, PRD likho, sub-tasks aur slices mein baanto aur planning skills se step-by-step banao (lekin yeh apna code na jaanne ke bahane jaisa sunai diya).
 
 **Yeh asal mein kya poochta hai:** "Jab AI code likhe to kya tum control mein rehte ho?"
 
@@ -131,9 +135,11 @@ Asli answer, step by step, woh hai jo tumhe dena aana chahiye:
 - **Apna code debug karne ko taiyaar raho:** logs daalo, critical path ke generated functions padho (product ka dil), boilerplate nahi.
 - **Critical systems (paisa, health):** core logic ko landing page se zyada insaani padhai milti hai.
 
-**Candidate ne kya kaha:** fintech mein AI par end to end bharosa mat karo, PRD likho, sub-tasks aur slices mein baanto, planning skills use karo, step by step banao. Achha answer, lekin woh code na jaanne ke bahane ke roop mein aaya. Ise **aisi process ke roop mein pesh karo jo tum pehle se follow karte ho**, aur dikhao ki tumne **is** assignment par bhi follow ki.
+**Farq / kya jodna hai:** Process theory achhi thi, lekin isse pehle se follow ki hui aadat ke roop mein dikhana tha aur critical scoring/weights decisions ka khud bachav karna tha.
 
 ### Cross Question 2 (candidate ki taraf se): "Team AI aur haath se likhe code ka balance kaise rakhti hai?"
+
+**Candidate ne kya jawab diya:** Yeh sawal candidate ne khud interviewers se poochha; interviewers ne bataya ki woh lagbhag haath se code nahi likhte balki ask mode -> plan mode -> plan review -> build -> user-story testing karte hain aur author code trace karne ke liye accountable rehta hai.
 
 Interviewers ne kya kaha (aaj ki teams kaise kaam karti hain yeh jaanne ke liye):
 - Lagbhag **haath se code nahi**. Time **planning aur verification** mein jaata hai.
@@ -141,6 +147,8 @@ Interviewers ne kya kaha (aaj ki teams kaise kaam karti hain yeh jaanne ke liye)
 - Ek asli example: unhone teen din mein bada instrument database generate kiya, phir galat data mila, upstream mein **root cause** mila, aur refactor karna pada. Sabak: **chhote chunks mein kaam karo aur data ko jaldi check karo**.
 - **Accountability:** "commit par naam mera hai", isliye poochhe jaane par author code mein jaakar data flow trace karta hai.
 - Chinta ("mujhe ab nahi pata har function kahan baitha hai") **AI se pehle** bhi thi: bade teams, doosron ka likha code. Jawab wahi hai: **system ko conceptually jaano, cheezein dhoondhna jaano, achhe docs aur tests rakho.**
+
+**Farq / kya jodna hai:** Achha sawal poochha; sabak yahi hai ki commit par naam tumhara hai isliye review se pehle core data flow khud trace karke aao.
 
 ---
 

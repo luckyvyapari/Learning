@@ -129,6 +129,8 @@ def create_order(body: OrderRequest, user: dict = Depends(current_user)):
 
 ### Cross Question 1: "RabbitMQ vs Kafka?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki Kafka "enterprise" hai aur "distributed ledger jaisa" hai, aur maana ki usne RabbitMQ use nahi kiya hai.
+
 **Yeh asal mein kya poochta hai:** "Kya tum broker ko kaam ke hisaab se chunte ho?"
 
 **Ek strong answer:**
@@ -141,13 +143,21 @@ def create_order(body: OrderRequest, user: dict = Depends(current_user)):
 | Scaling | Consumers jodo; throughput ke liye cluster scale karna mushkil | Partitions aur brokers jodo |
 | Replay | Default mein nahi | Haan, design se |
 
-**Rule:** retries wale background jobs RabbitMQ (ya simple queue) use karte hain; event streams, analytics aur replay Kafka. Candidate ne kaha Kafka "enterprise" hai aur "distributed ledger jaisa", aur usne **RabbitMQ use nahi kiya**. **Bolo kya use nahi kiya, phir upar wala model farq do.** "Ledger" dheela wording hai; "replayable, partitioned log" accurate phrase hai.
+**Rule:** retries wale background jobs RabbitMQ (ya simple queue) use karte hain; event streams, analytics aur replay Kafka.
+
+**Farq / kya jodna hai:** "Ledger" dheela word tha; "replayable partitioned log" (Kafka) vs "smart broker/task queue with acks" (RabbitMQ) ka model difference bolna chahiye tha.
 
 ### Cross Question 2: "Template-driven vs reactive forms (Angular)?"
 
-Candidate ko nahi pata tha aur woh aage badh gaya, jo acceptable hai. Chhota jawab: **template-driven forms** logic ko **HTML template mein** rakhte hain (`ngModel` ke saath), **simple forms** ke liye achhe. **Reactive forms** form model ko **component class mein** define karte hain (`FormGroup`, `FormControl`), complex forms ke liye **test, dynamic validate aur scale** karna **aasaan** hai.
+**Candidate ne kya jawab diya:** Candidate ko Angular forms ka difference nahi pata tha (pehle hi kaha tha ki Angular mein strong nahi hai) aur woh aage badh gaya.
+
+**Ek strong answer:** **template-driven forms** logic ko **HTML template mein** rakhte hain (`ngModel` ke saath), **simple forms** ke liye achhe. **Reactive forms** form model ko **component class mein** define karte hain (`FormGroup`, `FormControl`), complex forms ke liye **test, dynamic validate aur scale** karna **aasaan** hai.
+
+**Farq / kya jodna hai:** Honest rehna theek tha; bas 1-line summary (template HTML `ngModel` vs component-class `FormGroup`) yaad rakhni chahiye.
 
 ### Cross Question 3: "JWT, API keys ya OAuth kab use karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne JWT ko stateless token, API keys ko third-party access, aur OAuth ko client aur server ke beech "middle man" bataya.
 
 **Ek strong answer:**
 
@@ -157,7 +167,7 @@ Candidate ko nahi pata tha aur woh aage badh gaya, jo acceptable hai. Chhota jaw
 | **API key** | **Client app** ko pehchanne wali **lambi random string** | **Server-to-server** access, simple public APIs. Hashed store karo, rotate karo, har key ko scope do |
 | **OAuth 2.0** | **Delegation protocol**: user app ko apne account par kaam karne deta hai **password share kiye bina** | **Third-party access** ("sign in with X", mera calendar padho). Yeh tokens (aksar JWTs) issue karta hai |
 
-Candidate ke "JWT stateless hai", "API keys third-party tool ka access pehchanti hain" aur "OAuth client aur server ke beech middle man hai" kareeb the. **Fix:** OAuth **delegated permission** ke baare mein hai, aur JWT ek **token format** hai jo OAuth use kar sakta hai.
+**Farq / kya jodna hai:** JWT aur API keys kareeb the; OAuth ko "middle man" bolne ke bajaye **delegated permission protocol** (bina password share kiye access dena, jo JWTs issue kar sakta hai) bolna chahiye.
 
 ---
 

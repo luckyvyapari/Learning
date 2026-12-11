@@ -54,3 +54,15 @@ Plan, sawal poochhne wale skill se spec, issues mein todo, project rules ke saat
 - Flags kabhi hataye nahi.
 - Caching ke bina monorepo.
 - "Agents sab kuch karte hain" bolna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Feature gating? | Recording call ke beech mein feature gating ke end par shuru hui | Flags ke uses (gradual rollout, kill switch, A/B) aur purane flags hatana bolo |
+| 2-3. Monorepo ke fayde / costs? | Bola single language (JavaScript/Next.js) ke liye monorepo achha hai | Atomic commits, single source of truth aur build caching ki zaroorat jodo |
+| 4. Framework ya apna harness? | LangChain aur LangGraph frameworks use karne ki baat ki | Speed vs control trade-off aur custom harness ke components (loop, state, tracing) bolo |
+| 5-6. Agent pipeline / Haath ka code? | Plan -> "grill me" spec -> issues -> build -> tests -> auto + human review; <5% manual code | Metrics (bugs kam, review time) aur ownership proofs se claim support karo |
+| 7-8. Agents ko kya nahi / Safely kaise? | Security, inter-service communication, cross-functional design aur DB (no Postgres MCP) | Principle jodo: agents draft kar sakte hain, sirf narrow permissions se act karein |
+| 9. DevOps exposure? | AWS aur GCP dono, solo engineer se servers banaye, "DevOps specialist nahi" | Concrete items (containers, LB, managed DB, secrets, CI) aur K8s scope saaf bolo |
+| 10. Kaisa role chahte ho? | End-to-end ownership batayi par "problem solving ka excitement khatam" bola | Negative phrasing hatao: agents routine karte hain, main design aur customers par focus karta hoon |

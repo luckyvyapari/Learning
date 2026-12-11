@@ -63,3 +63,18 @@ WHERE o.created_at >= NOW() - INTERVAL '30 days' GROUP BY c.id,c.name ORDER BY t
 - Sirf cache wala duplicate guard.
 - Bada `OFFSET`.
 - Ghadi se aage plan karna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Bahut badi orders table optimize? | Customer ID aur shayad status par index suggest kiya | Composite index `(customer_id, created_at DESC)`, partial index aur `EXPLAIN` jodo |
+| 2. FastAPI validate kaise karta hai? | Models banaye par syntax yaad karne mein time gaya aur handler poora nahi hua | Pydantic validation (422) aur core pehle likhne par focus rakho |
+| 3. Route kaise protect karein? | JWT ko shabdon mein describe kiya par `Depends` handler complete nahi hua | `Depends(current_user)` se JWT decode aur 401 return stub karke dikhao |
+| 4. Status codes? | Validation aur auth ki baat ki par time khatam hone se saare codes nahi likhe | 201 created, 401 bad token, 403 wrong owner, 422 bad body crisp bolo |
+| 5. Kafka vs RabbitMQ? | Kafka ko "enterprise/ledger" bataya aur RabbitMQ use nahi kiya kaha | Kafka = replayable partitioned log; RabbitMQ = task queue with acks |
+| 6. JWT vs API key vs OAuth? | JWT stateless, API keys third-party access, OAuth "middle man" bataya | OAuth delegated permission protocol hai (aur JWT token format hai) |
+| 7. Yahan inner vs right join? | Plan sahi tha par `RIGHT JOIN` use kiya aur 30-din filter (`NOW() - INTERVAL`) nahi likh paya | `INNER JOIN` aur `o.created_at >= NOW() - INTERVAL '30 days'` yaad rakho |
+| 8. Duplicate processing kaise rokein? | UUID + cache se idempotency suggest ki | Cache expire ho sakta hai; DB mein `processed_events(event_id)` unique constraint jodo |
+| 9. Retry design? | Limited tries ke saath worker retry aur DLQ bataya | Backoff schedule (1s, 5s, 30s) aur max tries ke baad DLQ + alert sahi raha |
+| 10. Outbox pattern? | DB models aur event queue class banayi par outbox pattern nahi bola | Order insert aur outbox row ko ek hi DB transaction mein save karna jodo |

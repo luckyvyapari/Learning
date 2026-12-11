@@ -75,6 +75,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Event loop samjhao. Hamein iski zaroorat kyun? Worker threads aur libuv?"
 
+**Candidate ne kya jawab diya:** Candidate ne single thread, blocking vs non-blocking, libuv ko C++ extension ke roop mein, aur thread pool dwara async kaam delegate karke callback se resolve hona bataya.
+
 **Ek strong answer:**
 - JavaScript tumhara code **ek thread** par chalata hai. Agar woh file ya network reply ka intezaar karta to kuch aur nahi chal sakta. **Event loop** ise solve karta hai: slow kaam (I/O) system ya **libuv** ko de diya jaata hai, tumhara code chalta rehta hai, aur kaam khatam hone par uska **callback** queue hota hai aur stack khali hone par loop ise chalata hai.
 - **Loop ke phases:** timers, pending callbacks, poll (I/O), check (`setImmediate`), close callbacks. Unke beech **microtask queue** (promises, `process.nextTick`) pehle chalti hai.
@@ -82,15 +84,19 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 - **Worker threads** **CPU-heavy JavaScript** (image processing, parsing, hashing) ke liye hain jo warna loop ko block karti. Har worker ka apna loop aur memory hai, aur messages se baat karta hai.
 - **Fayda:** kam threads se kai connections sambhalta hai, I/O-heavy servers ke liye ideal. **Kamzori:** ek CPU-heavy task sabko block karta hai.
 
-**Candidate ne kya kaha:** single thread, blocking vs non-blocking, libuv C++ extension ke roop mein, thread pool async kaam delegate karta hai aur callback se resolve. Sahi idea. **Phases, microtasks, pool size aur kya use karta hai**, aur **worker threads CPU kaam ke liye hain**, I/O ke liye nahi, jodo.
+**Farq / kya jodna hai:** Core idea sahi tha; loop ke phases, microtasks priority, libuv pool size (4 threads: fs, DNS, crypto) aur yeh ki worker threads CPU-heavy JS ke liye hain (I/O ke liye nahi), jodna chahiye.
 
 ### Cross Question 2: "Event loop starvation kya hai?"
 
+**Candidate ne kya jawab diya:** Candidate ne `fs.readFileSync` ka example diya, jo synchronous blocking se event loop ko rokne ka sahi example hai.
+
 **Ek strong answer:** Loop busy rehta hai isliye doosre callbacks intezaar karte hain. Kaaran: **synchronous CPU kaam** (bada `JSON.parse`, tight loop, regex backtracking, `fs.readFileSync`), ya **endless microtasks** (promise jo ek aur promise schedule karta rehta hai, ya recursive `process.nextTick`) jo **loop ko agle phase tak pahunchne nahi deta**. Lakshan: slow responses, timers der se fire, health checks fail. Fixes: **CPU kaam worker threads ya doosri service mein move karo**, **bade jobs ko chunks mein todo aur yield karo** (`setImmediate`), **streaming** use karo, aur **event loop lag naapo** (`perf_hooks.monitorEventLoopDelay`).
 
-Candidate ne `readFileSync` ka example diya, jo blocking ka sahi example hai.
+**Farq / kya jodna hai:** `readFileSync` example sahi tha; endless microtasks ka kaaran aur `setImmediate`/worker threads/event-loop-lag monitoring jaise fixes jodne chahiye.
 
 ### Cross Question 3: "Node app dheere dheere zyada memory use karti hai. Kaaran kya hain aur step by step troubleshoot kaise karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne closures, timers, global variables aur listeners jaise memory leak causes sahi bataye, lekin troubleshooting mein sirf Grafana/Datadog se API latency dekhna aur "AI se poochho" kaha.
 
 **Yeh asal mein kya poochta hai:** "Kya tumhare paas asli debugging method hai?"
 
@@ -110,23 +116,31 @@ Candidate ne `readFileSync` ka example diya, jo blocking ka sahi example hai.
 - Memory mein rakhe **Buffers** aur bade strings, **consume nahi hue streams**, **band nahi hue connections**.
 - Third-party library leaks, **request-scoped data jo global mein store hua**.
 
-**Candidate ne kya kaha:** causes (closures, timers, global variables, listeners) achhe the. **Troubleshooting ke liye usne sirf general monitoring batayi** ("Grafana ya Datadog mein dekho kaun si API time leti hai") aur "AI se poochho". Yeh memory problem ke liye method nahi hai. **Upar ke heap-snapshot steps seekho.**
+**Farq / kya jodna hai:** Causes sahi the, lekin troubleshooting mein "AI se poochho" method nahi hai — heap snapshots (baseline, load, compare, retainers), `clinic` aur regression soak test bolna chahiye.
 
 ### Cross Question 4: "Bahut bade PDF ko kam memory mein process karo."
 
+**Candidate ne kya jawab diya:** Candidate ne Node streams, uske types (readable, writable, duplex, transform) aur chunked processing batayi.
+
 **Ek strong answer:** **streams** use karo taaki poori file kabhi hold na ho: `fs.createReadStream` se ek **parser ya transform stream** mein jo ek baar mein ek chunk ya page sambhalta hai, phir output ke liye **write stream**, `pipeline()` (errors aur cleanup sambhalta hai) aur **backpressure** (consumer dheema ho to stream source ko pause karta hai) ke saath. **Per-page memory** chhoti rakho, aur CPU-heavy parsing ko **worker thread** ya alag process mein chalao. Uploads ke liye request se storage tak bina buffering ke stream karo.
 
-Candidate ne streams, types (readable, writable, duplex, transform), aur chunked processing bataya. Achha. **Backpressure aur `pipeline`** jodo.
+**Farq / kya jodna hai:** Streams aur chunking sahi the; `pipeline()` (error/cleanup handling) aur **backpressure** (slow consumer par pause) jodna chahiye.
 
 ### Cross Question 5: "Cluster module?"
 
+**Candidate ne kya jawab diya:** Candidate ne maana ki production mein use nahi kiya hai, lekin cores ke across multiple processes fork karne ke roop mein sahi describe kiya.
+
 **Ek strong answer:** Node ek thread chalata hai, isliye ek process ek CPU core use karta hai. **`cluster` module kai worker processes fork karta hai** (aksar har core ke liye ek) jo **wahi server port share karte hain**, aur primary process incoming connections ko unme baantta hai. Har worker ki **apni memory** hoti hai, isliye shared state ko Redis ya database chahiye. Containers aur Kubernetes mein log aksar `cluster` ki jagah **ek container mein ek process aur pods scale** karte hain, ya PM2 use karte hain.
 
-Candidate ne use nahi kiya tha lekin cores ke across kai processes ke roop mein describe kiya. Bhavna mein sahi.
+**Farq / kya jodna hai:** Idea sahi tha; bas har worker ki alag memory (shared state ke liye Redis/DB) aur Kubernetes mein ek-container-ek-process pattern jodna chahiye.
 
 ### Cross Question 6: "Promise kya hai?"
 
-**Ek strong answer:** Ek object jo **future value** ko represent karta hai, teen states ke saath: **pending**, **fulfilled**, **rejected**. Yeh **ek baar** settle hota hai. Yeh **callback hell** ko **chaining** (`.then`, `.catch`, `.finally`) aur **`async/await`** syntax se solve karta hai. Handlers **microtasks** ke roop mein chalte hain, timers se pehle. `Promise.all` (sab succeed ya ek fail), `allSettled`, `race`, `any` jaano. Candidate ne states aur callback hell achhe se samjhaye.
+**Candidate ne kya jawab diya:** Candidate ne Promise ke states (pending, fulfilled, rejected) aur callback hell solve karne ka fayda achhe se samjhaya.
+
+**Ek strong answer:** Ek object jo **future value** ko represent karta hai, teen states ke saath: **pending**, **fulfilled**, **rejected**. Yeh **ek baar** settle hota hai. Yeh **callback hell** ko **chaining** (`.then`, `.catch`, `.finally`) aur **`async/await`** syntax se solve karta hai. Handlers **microtasks** ke roop mein chalte hain, timers se pehle. `Promise.all` (sab succeed ya ek fail), `allSettled`, `race`, `any` jaano.
+
+**Farq / kya jodna hai:** Jawab kaafi achha tha; microtask timing aur `Promise.all` / `allSettled` / `race` variants ek line mein jodne se complete ho jaata hai.
 
 ---
 
@@ -154,18 +168,27 @@ Candidate ko "coroutine" word nahi pata tha, lekin bola FastAPI `async` use kart
 
 ### Cross Question 1: "Apne AI project ka architecture aur design samjhao."
 
+**Candidate ne kya jawab diya:** Candidate ne open-source civic-info app batayi jahan CLI se har person ke liye multiple independent agents (LangChain) data collect karte hain, Pydantic se validate hokar 2 retries aur source citation ke saath store hota hai (Chroma vector DB bhi samjha hai par yahan use nahi hua).
+
 **Ek strong answer (candidate ne jo describe kiya, structured):**
 - **Goal:** official aur third-party sources se elected representatives ke baare mein public information collect karna aur citizens ke liye store karna.
 - **Pipeline:** ek CLI ise shuru karta hai. Har person ke liye **kai independent sub-tasks (agents)** alag data groups (personal, education, background, assets aur aur) collect karte hain. Linear flow, branching nahi, isliye **LangChain** kaafi hai. Agar decisions aur loops aayein (condition par retry, human approval), to **LangGraph** (state graph) par jao.
 - **Quality controls:** agent output ka **schema validation** (Pydantic), JSON error par **do baar retry**, **source citation**.
 - **Vector store (Chroma):** collections documents plus metadata rakhte hain, **similarity (cosine)** se query hote hain. Is project mein use nahi hua, lekin samjha hai.
-- Jodo: collect karte waqt **rate limits aur politeness**, **deduplication**, **sources ka audit**, aur sensitive data ke liye **human review**.
+
+**Farq / kya jodna hai:** Architecture aur Pydantic validation achhe the; collection par rate limits/politeness, deduplication, source audit aur sensitive data par human review jodna chahiye.
 
 ### Cross Question 2: "MCP kaise kaam karta hai?"
 
+**Candidate ne kya jawab diya:** Candidate ne MCP ko AI agents ke tools aur external data sources (jaise monitoring logs) ko standard tareeke se connect karne ka protocol bataya.
+
 **Ek strong answer:** MCP ek **open standard hai taaki AI application (client) bahari server ke tools aur data use kar sake**. Server **tools** (actions), **resources** (data) aur **prompts** expose karta hai. Model tool chunta hai, client server ko call karta hai, aur result model ke context mein wapas jaata hai. Example: monitoring server model ko seedha logs aur metrics query karne deta hai, insaan ke paste karne ki jagah. Transport: local process (stdio) ya remote (HTTP).
 
+**Farq / kya jodna hai:** Core concept sahi tha; server primitives (tools, resources, prompts) aur transports (stdio vs HTTP) ka naam lena aur sharp banata hai.
+
 ### Cross Question 3: "MCP server par guardrails kaise lagate ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne rate limiting, context size limit, API keys, usage tracking aur ek real indirect prompt injection example (public error log mein crafted instruction se AI ka code edit karna) bataya.
 
 **Ek strong answer (layers):**
 1. **Authentication aur authorization:** har user ke liye scoped tokens, **least privilege**, **default mein read-only tools**, approval ke saath alag write tools.
@@ -176,7 +199,7 @@ Candidate ko "coroutine" word nahi pata tha, lekin bola FastAPI `async` use kart
 6. Har tool call aur kisne trigger kiya uska **audit logging**, aur **monitoring aur kill switch**.
 7. **Sandboxing** (network egress limits, resource limits).
 
-Candidate ne **rate limiting, context size limit, API keys aur usage tracking** gine aur phir ek **injection example** bataya: attacker public error-tracking log mein crafted error message rakhta hai, aur "is link ko investigate karke fix karo" kaha gaya AI assistant log ke andar ki instruction padhkar code edit karta hai. Yeh **indirect prompt injection** hai aur sabak bilkul point 5 hai. Achha, current awareness.
+**Farq / kya jodna hai:** Indirect prompt injection example bahut achha tha; default read-only tools, schema validation (raw SQL/shell nahi), destructive actions par human confirmation aur sandboxing bhi saaf jodna chahiye.
 
 ---
 

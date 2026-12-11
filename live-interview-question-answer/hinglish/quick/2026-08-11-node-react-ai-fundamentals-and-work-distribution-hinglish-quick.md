@@ -62,3 +62,21 @@ Kai fundamentals (Node, React, Python, Docker, Kubernetes, AI, MCP) plus ek scen
 - React key ke roop mein index.
 - Exactly-once maan lena.
 - AI agent ko broad write access.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Sharding kya hai? | Galat kaha: "bade table ko columns se todna" (sirf SQL mein suna tha) | Sharding = rows ko key se baantna (horizontal); Kafka partition ek shard hai |
+| 2. Event loop? | Single thread, blocking vs non-blocking, libuv C++ extension aur thread pool bataya | Phases, microtasks priority, 4-thread pool (fs/DNS/crypto) saaf bolo |
+| 3. Worker threads? | Thread pool ko async I/O delegate karne se joda | Worker threads CPU-heavy JS ke liye hain, I/O ke liye nahi |
+| 4. Event loop starvation? | `fs.readFileSync` blocking ka sahi example diya | Endless microtasks ka kaaran aur `setImmediate`/workers/lag monitoring fixes jodo |
+| 5-6. Memory leak steps / kaaran? | Closures/timers/globals/listeners bataye par debug mein "Grafana + AI se poochho" kaha | Method bolo: heap snapshots (baseline, load, compare, retainers), `clinic`, soak test |
+| 7. Bada PDF, kam memory? | Streams (readable, writable, duplex, transform) aur chunked processing bataya | `pipeline()` error cleanup aur backpressure jodo |
+| 8. Cluster? | Use nahi kiya par cores ke across multi-process ke roop mein sahi samjhaya | Har worker ki alag memory (Redis/DB shared state) aur K8s 1-process-per-pod jodo |
+| 9. React Fiber? | Yaad nahi aaya; reconciliation aur performance se jodne ki koshish ki | 1 line yaad rakho: render ko pausable units mein todta hai taaki urgent updates pehle jaayein |
+| 10. useMemo vs useCallback? | Caching idea ke saath sahi bataya | "Pehle naapo, har jagah mat lagao" trade-off jodo |
+| 11. Coroutine? | Word nahi pata tha, par bola FastAPI `async` aur Flask sync hai | `async def` coroutine `await` par pause hokar I/O overlap karta hai |
+| 12. MCP guardrails? | Rate limits, context size, API keys, usage tracking aur indirect prompt injection example | Default read-only tools, human confirmation aur sandboxing jodo |
+| 13. Deployment vs StatefulSet? | Nahi pata tha | StatefulSet stable ordinals (`app-0`), apni disk aur ordered start deta hai |
+| 14. Docker image steps? | Multi-stage builds aur image size kam karna sahi samjhaya | Layer caching (`package*.json` pehle), non-root user aur `.dockerignore` jodo |

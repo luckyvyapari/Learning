@@ -56,3 +56,15 @@ Requirements, **pehle scale poochho**, numbers, data model, API, diagram, deep d
 - Provider ki apni rate limit bhoolna.
 - "Sent" ko "delivered" samajhna.
 - DB connections ke liye number nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Kafka kyun? | Distributed ledger/high throughput bola aur khud BullMQ use kiya bataya | 500 req/s par SQS/BullMQ kaafi hai; Kafka kab chunein yeh numbers se bolo |
+| 2. Database connections? | Bola 1 template ek baar padhkar 500 users ko jaata hai, connection count nahi diya | `500 x 0.01s = ~5` busy connections estimate, PgBouncer pool aur partitioning jodo |
+| 3. Priority? | Critical channels ke liye standalone workers suggest kiye | Channel + priority alag queues (`email-critical` vs `bulk`), throttling aur OTP expiry jodo |
+| 4. Template kahan render? | App layer rendering aur galat template worker tak jaane ki cost batayi | Hybrid pattern (API mein validate, worker mein render + version pin) aur table jodo |
+| 5. Rate limiting? | Vague jawab diya ("poori process mein") | Teeno layers bolo: per client (inbound `429`), per recipient (fatigue), per provider (outbound) |
+| 6. Failures? | Audio unclear tha; queue workers aur retries par general baat hui | Idempotent delivery, backoff+DLQ, 2 providers + circuit breaker, webhooks aur outbox jodo |
+| 7. Opt-outs aur annoyance? | Data model mein user channel config rakha; baad ka audio unclear tha | Accept + send dono par opt-out check, dedupe, digests aur opt-out rate monitoring jodo |

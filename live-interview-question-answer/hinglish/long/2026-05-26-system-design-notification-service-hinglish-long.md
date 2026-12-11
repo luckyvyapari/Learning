@@ -153,6 +153,8 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 
 ### Cross Question 1: "Kafka kyun? Scale ke liye chuna?" (reconstructed)
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki kyunki service kai jagah use hoti hai isliye Kafka achha option hai (distributed ledger / high throughput bataya), aur yeh bhi kaha ki usne khud BullMQ use kiya tha.
+
 **Yeh asal mein kya poochta hai:** "Kya tum numbers se tools chunte ho?"
 
 **Ek strong answer:**
@@ -165,9 +167,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Peak par 500 per second** par managed queue (SQS) ya BullMQ kaafi hai. Kafka galat nahi, lekin zaroorat se zyada hai. Bolo: "Main SQS se shuru karunga aur replay ya second mein millions chahiye to Kafka par jaunga."
 - Brand se zyada matter karne wale features: **acknowledgement aur redelivery**, **delayed messages** (baad mein retry), **dead letter queue**, **priority**, **per-queue concurrency**.
 
-**Candidate ne kya kaha:** kyunki service kai jagah use hoti hai, Kafka achha option hai; distributed ledger; high throughput; usne khud BullMQ use kiya tha. Interviewer ne kaha architecture scale par nirbhar hai. Jawab **number se shuru karke** sudharo.
+**Farq / kya jodna hai:** Scale number (500 req/s par SQS/BullMQ kaafi) se shuru karke batana chahiye tha ki Kafka tabhi chunte hain jab replay, multiple consumers ya millions/sec volume chahiye.
 
 ### Cross Question 2: "Peak par 500 requests. Kitne database connections? Kya Postgres sambhal lega?" (reconstructed)
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki 500 requests ka matlab 500 DB calls nahi kyunki ek template ek baar padhkar kai users ke liye use hota hai, lekin zaroori DB connections ka count estimate nahi kiya.
 
 **Yeh asal mein kya poochta hai:** "Kya tumne database ko bottleneck ke roop mein socha?"
 
@@ -177,9 +181,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Reads:** template lookups har baar database nahi, **cache** par jaate hain (templates kam badalte hain). Candidate ne yeh kaha: ek template ek baar padha aur kai recipients ke liye use hua.
 - **Writes:** notification insert karo, phir volume badhe to status updates **batches mein** likho.
 - Phir bhi slow ho to: status queries ke liye **read replicas**, notifications table ko date se **partition**, hot "queue" table ko long-term history se **alag** karo.
-- **Candidate ne kya kaha:** "500 requests ka matlab 500 database calls nahi; 1 template ek baar padhta hai, 500 users ek request hai." Aanshik sach, lekin usne **connection count ka andaza nahi lagaya**. Number do.
+**Farq / kya jodna hai:** Template caching ka point sahi tha; bas `rate x query time` (`500 * 0.01s = ~5 busy connections`), connection pooling (PgBouncer/RDS Proxy) aur partitioning jodna baaki tha.
 
 ### Cross Question 3: "System pehle kahan tootta hai? Priority."
+
+**Candidate ne kya jawab diya:** Candidate ne critical channels aur critical services ke liye alag/standalone worker setups suggest kiye.
 
 **Yeh asal mein kya poochta hai:** "Login code aur marketing blast system share karte hain. Code tez kaise nikalta hai?"
 
@@ -191,9 +197,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Quiet hours** aur **expiry:** 10 minute purana one-time code **drop** hona chahiye, bheja nahi.
 - **Critical** messages ko **provider failover** milta hai (CQ6).
 
-**Candidate ne kya kaha:** critical channels ke liye alag worker setups, critical services ke liye standalone workers. Sahi idea. Alag queues aur expiry rule jodo.
+**Farq / kya jodna hai:** Standalone workers sahi idea tha; har channel + priority ke liye alag queues (`email-critical` vs `email-bulk`), bulk throttling aur critical OTP expiry rule jodna chahiye.
 
 ### Cross Question 4: "Template kahan render hota hai, aur kyun?" (reconstructed)
+
+**Candidate ne kya jawab diya:** Candidate ne worker ko push karne se pehle application-layer rendering kaha, aur galat template worker tak pahunchne ki cost discuss ki.
 
 **Yeh asal mein kya poochta hai:** "Queue se pehle render ya worker mein?"
 
@@ -211,9 +219,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Safe template engine** use karo (code execution nahi) aur HTML ya SMS links mein injection se bachne ke liye variables **escape** karo.
 - Compiled templates memory mein cache karo.
 
-**Candidate ne kya kaha:** usne pehle worker ko push karne se pehle application-layer rendering kaha, aur galat template worker tak pahunchne ki cost discuss ki. Dono valid hain; trade-offs ki table aur hybrid dikhao.
+**Farq / kya jodna hai:** Dono options ke trade-offs (queue payload size, early validation, per-channel formatting) aur hybrid pattern (API mein validate, worker mein render + version pin) bolna chahiye.
 
 ### Cross Question 5: "Rate limiting kahan tay hoti hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne vague jawab diya ("poori process mein") aur alag-alag layers nahi batayin.
 
 **Yeh asal mein kya poochta hai:** "Rate limiting ki kai layers hain. Tumhe kaun si chahiye?"
 
@@ -229,9 +239,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Outbound** limiting wahi hai jo log bhool jaate hain. Providers unki rate paar karne par errors dete hain ya block karte hain.
 - Saaf error codes return karo taaki clients back off kar sakein.
 
-**Candidate ne kya kaha:** usne vague jawab diya ("poori process mein"). Upar ki teen layers jawab hain.
+**Farq / kya jodna hai:** Vague jawab ki jagah teeno layers — per client (inbound `429`), per recipient (anti-fatigue), aur per provider (outbound shared Redis limiter) — saaf bolni chahiye.
 
 ### Cross Question 6: "Delivery, retries aur failures."
+
+**Candidate ne kya jawab diya:** Transcript ka yeh hissa audio distortion ki wajah se unclear tha, isliye exact details verify nahi ho sakin (overall design mein retries aur queue workers par baat hui).
 
 **Yeh asal mein kya poochta hai:** "Provider down ho ya message fail ho to?"
 
@@ -244,7 +256,11 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Visibility:** queue depth, sabse purane message ki age, delivery rate, har channel aur har client ka failure rate ke dashboards. **Sabse purane message ki age** par alert.
 - Request **kabhi mat khoo**: acknowledge karne se **pehle** database mein likho (ya **outbox pattern**: notification aur "bhejna hai" event ek transaction mein save, relay use queue mein push karta hai).
 
+**Farq / kya jodna hai:** Idempotent delivery, jittered backoff retries + DLQ, do providers ke saath circuit breaker, webhook signature verification aur outbox pattern saaf bolne chahiye.
+
 ### Cross Question 7: "Opt-outs, duplicates, aur users ko pareshaan na karna."
+
+**Candidate ne kya jawab diya:** Candidate ne user channel config (opt-in/opt-out) data model mein rakha; aakhri product discussion audio distortion ke kaaran unclear tha.
 
 **Yeh asal mein kya poochta hai:** "Product sense. Volume ek risk hai."
 
@@ -256,6 +272,8 @@ Clients --> API gateway (auth, rate limit) --> Notification API
 - **Har user ke frequency caps** (CQ5), critical types ko chhoot.
 - **Naapo:** open rate, click rate, opt-out rate. Badhta opt-out rate matlab bahut zyada messages.
 - Interviewer ne product point par khatam kiya (reconstructed): bade scale par **zyada bhejna hamesha behtar nahi**, kyunki users notifications band kar dete hain. Jo system **limit aur merge** karta hai uski value sirf bhejne wale se zyada hai.
+
+**Farq / kya jodna hai:** Accept aur send dono par opt-out check, idempotency key deduplication, digest batching aur opt-out rate monitoring jodna chahiye.
 
 ---
 

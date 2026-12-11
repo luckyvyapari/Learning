@@ -53,3 +53,15 @@ Questionnaire, **risk band** (rules, AI nahi), LLM free text padhta hai (**sirf 
 - Score mein galat sort direction.
 - Core rules par tests nahi.
 - Padhne ki jagah zor se andaza lagana.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Deterministic kyun? | Questionnaire -> deterministic band -> 1-step LLM guardrail -> versioned report flow sahi bataya | Auditable aur repeatable financial advice ka point aur crisp bolo |
+| 2. ETF? | "Stocks ka group, SIPs/mutual funds jaisa" bola; andar kya hai pakka nahi tha | Passive index-tracking basket, kam fees (~0.1%) vs active mutual fund saaf jaano |
+| 3. Index vs exchange? | Index aur exchange ko confuse kiya (interviewer ne live sikhaya) | Exchange = bazaar, Index = rule-based stocks list; domain ke 10 core words pehle padho |
+| 4. 58 percent kaise bharoge? | ~30 min tak instrument selection aur scoring formula live trace nahi kar paya | Review se pehle app debugger ke saath chalakar stage-by-stage numbers likh lo |
+| 5. Weights theek, picks kharab: debug? | Logs, debugger aur rank map tests dekhne shuru kiye (3 hints ke baad) | Fixed input fixture se stages bisect karna aur 3 items ka hand math compare karna bolo |
+| 6. AI ne banaya. Kiska bachav? | PRD, sub-tasks aur step-by-step planning batayi, par khud is assignment mein trace nahi kiya tha | Choices, design aur algorithms ka bachav karo — lines ka nahi |
+| 7. Teams AI aur haath ka code kaise balance karti hain? | Candidate ne khud poochha; team ne ask->plan->review->user-story test flow bataya | Author accountable rehta hai; har critical flow khud trace karke hi submit karo |

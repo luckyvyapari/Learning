@@ -55,3 +55,18 @@ Ek line mein product, kisne maanga, teams (data models banati hai, platform cons
 - Default mein WebSocket.
 - Non-idempotent consumers.
 - Der se buri khabar.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Kai requests mein stable? | Auto-scaling functions, Docker Swarm, Redis bataya aur kaha "abhi tak crash nahi hua" | Monitoring/alerts, load testing aur 10x growth plan jodo |
+| 2. 100 customers ke saath search database kyun? | Choice inherited thi par data volume aur keyword/aggregation use bataya | Inverted index, fuzzy search, shards aur transactions/joins ki limits jodo |
+| 3. SQL vs NoSQL? | Structured vs unstructured, vertical vs horizontal aur product-thinking angle diya | Transactions/joins row aur "dono saath use hote hain" jodo |
+| 4. Micro front end? | White-label/internal dashboards mein shared components reuse ke liye bataya | Versioning, bundle size trade-offs aur kab shared library kaafi hai bolo |
+| 5. Real-time alerts? | Price flag, user rules, abhi emails aur WebSocket/SSE/Firebase plan bataya | Data lo (batch/cache/stream), tay karo aur deliver ko alag-alag samjhao |
+| 6. SSE vs WebSocket? | WebSocket/SSE/Firebase options ginaye par SSE vs WebSocket choice crisp nahi ki | One-way alerts ke liye SSE (simple), two-way ke liye WebSocket bolo |
+| 7. Code se cloud? | Push -> GitHub Actions tests -> PR preview env -> auto PR to prod -> AWS deploy | Test gates, rollback, env secrets aur IaC ek line mein jodo |
+| 8. Undelivered messages? | Kafka "enterprise grade" kaha aur DLQ + manual inspection bataya | At-least-once, idempotent consumers, backoff retries aur outbox jodo |
+| 9. Delivery ka din, kaam pending? | Jaldi communicate, re-scope aur feature-flag phases bataye | Expectations reset (naya date) aur root-cause process fix jodo |
+| 10. Caching? | Distributed cache ke liye Redis instance bataya | Kya cache hota hai, TTL, invalidation aur Redis down fallback jodo |

@@ -30,9 +30,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Feature gating kya hai?" (call isi se shuru hoti hai)
 
+**Candidate ne kya jawab diya:** Recording call ke beech mein feature gating ke end par shuru hoti hai jahan candidate ne kaha ki product mein feature gating kar sakte hain (shuruati poori explanation recording mein nahi thi).
+
 **Ek strong answer:** code mein check hone wala **flag** tay karta hai **kaun feature dekhega**. Uses: **gradual rollout** (1, 10, 50, 100 percent), **plan-based access** (free vs paid), **kill switch** (turant band), **internal testing**, **A/B tests**. **Dhyan:** purane flags hatao, dono paths test karo, flags ko security decisions ke hot path se door rakho.
 
+**Farq / kya jodna hai:** Feature gating ke saath rollout percentages, kill switch, aur purane flags cleanup karne ki discipline bhi bolni chahiye.
+
 ### Cross Question 2: "Monorepo ka kya fayda hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh apne ek product mein monorepo use karta hai aur yeh tab achha chalta hai jab ek hi language (jaise JavaScript/Next.js) use ho.
 
 **Ek strong answer:**
 
@@ -46,7 +52,7 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 **Costs:** badhta build aur test time (**task caching aur affected-only runs** chahiye), **access control** mota, **bade repository** ke operations slow, aur **ek main language** ke saath sabse achha chalta hai.
 
-Candidate ne kaha yeh "**agar ek hi language** jaise JavaScript use ho" to achha chalta hai; woh apne product mein use karta hai. **Fayde aur cost ki list jodo.** (Build tools ke liye monorepo tooling guide dekho.)
+**Farq / kya jodna hai:** Single-language advantage sahi tha; monorepo ke concrete fayde (single source of truth, atomic commits, easy reuse, consistent tooling) aur costs (build time, caching zaroori) bhi jodna chahiye.
 
 ---
 
@@ -54,9 +60,15 @@ Candidate ne kaha yeh "**agar ek hi language** jaise JavaScript use ho" to achha
 
 ### Cross Question 3: "Kya tumne agent infrastructure (harness, orchestration) khud banaya hai, ya frameworks use karte ho?"
 
-**Candidate ne kya kaha:** woh **frameworks use karta hai** (LangChain aur LangGraph) kyunki use case unme fit hota hai. **Behtar jawab** **trade-off** batata hai: "frameworks ne **speed** di; cost hai **state, retries aur tracing par kam control**. Main **hisse** samajhta hoon: loop, tool schema, memory, limits aur evaluation. Jab product ko **specific control** chahiye hoga tab main **chhota custom harness** banaunga, jaisa aapki team ne kiya."
+**Candidate ne kya jawab diya:** Candidate ne kaha ki abhi woh frameworks (LangChain aur LangGraph) use karta hai kyunki use case unme fit hota hai.
+
+**Ek strong answer:** **trade-off** batata hai: "frameworks ne **speed** di; cost hai **state, retries aur tracing par kam control**. Main **hisse** samajhta hoon: loop, tool schema, memory, limits aur evaluation. Jab product ko **specific control** chahiye hoga tab main **chhota custom harness** banaunga, jaisa aapki team ne kiya."
+
+**Farq / kya jodna hai:** Sirf framework ka naam lene ki jagah speed vs control ka trade-off aur custom harness ke components (loop, state, retries, tracing) bolna chahiye.
 
 ### Cross Question 4: "Aaj tumhare kaam ka kitna hissa agents karte hain? Tumhari pipeline kya hai, aur tum kahan review karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki pre-dev planning/brainstorming (HLD/LLD) se lekar "grill me" aur "to issues" skills se spec, custom agents se build, tests, CI, automated + human review sab pipeline mein hota hai, aur woh 5% se kam code haath se likhta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum agents ko **discipline ke saath** use karte ho, ya bas output maan lete ho?"
 
@@ -71,11 +83,11 @@ Candidate ne kaha yeh "**agar ek hi language** jaise JavaScript use ho" to achha
 | **Review** | **Automated reviewer** har pull request pehle check karta hai | **Human review** doosra |
 | **Ship** | Pipeline har pull request par tests aur checks chalati hai | Approve aur release |
 
-Candidate ne bilkul yahi bataya: chat assistant se planning, do skills se specs ("**grill me**" aur "**to issues**"), ek instruction file aur custom agents, ek CI pipeline, **automated review phir human review**, **pehle se kahin zyada tests** (isliye laparwahi se hui regressions kam), aur yeh ki woh **paanch percent se kam code haath se likhta hai**.
-
-**Ise evidence se behtar banao:** "har release mein bugs X se kam hue", "review time A se B", aur **agents kahan galat the** (neeche dekho). Paanch percent se kam haath ka code **chaunkane wala claim** hai; samjhane ko taiyaar raho **ownership kaise rakhte ho** (tum sab kuch **design, review aur test** karte ho).
+**Farq / kya jodna hai:** Pipeline bahut strong thi; "5% se kam manual code" claim ko support karne ke liye concrete metrics (escaped bugs ya review time) aur ownership (design, review, tests) par aur zor dena chahiye.
 
 ### Cross Question 5: "Agents ko kya nahi karne doge?"
+
+**Candidate ne kya jawab diya:** Candidate ne security-sensitive code, inter-microservice communication, cross-functional design aur database (Postgres MCPs use nahi karte) ko agents se door rakhne ki baat ki.
 
 **Ek strong answer (specific, wajah aur control ke saath):**
 
@@ -86,7 +98,7 @@ Candidate ne bilkul yahi bataya: chat assistant se planning, do skills se specs 
 | **Cross-service design** | Wide context aur trade-offs chahiye | Human design; agent ek service ek baar implement karta hai |
 | **Releases aur infrastructure** | Bada blast radius | Agents propose karte hain; **approvals wali pipeline** apply karti hai |
 
-Candidate ne kaha **security, service-to-service communication, cross-functional kaam aur database** (unhone agents ko tool ke zariye database se nahi jodha). **Theek, aur sahi instinct.** **Principle jodo:** "**Agents kuch bhi draft kar sakte hain. Woh sirf narrow, reviewed permissions ke saath act kar sakte hain.**"
+**Farq / kya jodna hai:** Instinct bilkul sahi tha; bas rule-of-thumb principle ("agents kuch bhi draft kar sakte hain, lekin narrow, reviewed permissions ke saath hi act karein") aur read-only replicas/approval pipeline jodo.
 
 ---
 
@@ -100,10 +112,14 @@ Candidate ne kaha **security, service-to-service communication, cross-functional
 
 ### Cross Question 6: "Tum kya laate ho, startup kyun, aur kaisa role dekhte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne Figma design se backend, DB, DevOps aur testing tak end-to-end ownership batayi, aur aage role ke liye kaha ki AI se coding fast hone par "problem solving ka excitement khatam ho gaya hai" isliye woh zoom out karke product-tech intersection (forward-deployed style) mein jaana chahta hai.
+
 **Ek strong answer:**
 - **Tum kya laate ho:** "**End-to-end ownership**: idea se design, back end, database, deployment aur testing tak. Maine product thinking, interface, engineering aur release chalaya hai."
 - **Startup kyun:** "**Chhoti teams mujhe kai pieces ko ek picture mein jodne deti hain.**"
-- **Role:** candidate **zoom out** karna chahta hai: **product aur technology ka intersection**, kyunki coding badal rahi hai: "**chhoti problems ab agents solve karte hain; bade picture mein insaan value jodte hain**". Usne **forward-deployed style** role ka naam liya (customers ke paas engineer). **Ise positive aur specific rakho**; "problem solving ka excitement khatam ho gaya" se bacho, jo **engineering se bore hone** jaisa lag sakta hai. Iski jagah bolo: "agents routine kaam sambhalte hain, jo **mujhe design, customer problems aur reliability ke liye free karta hai**."
+- **Role:** "agents routine kaam sambhalte hain, jo **mujhe design, customer problems aur reliability ke liye free karta hai**."
+
+**Farq / kya jodna hai:** End-to-end ownership strong thi, lekin "problem solving ka excitement khatam" bolna risky hai (engineering se bore hone jaisa lagta hai); isse design aur customer impact ke liye free hue time ke roop mein positive frame karo.
 
 ### Candidate ne jo sawal poochhe aur kya seekha
 
