@@ -62,3 +62,18 @@ function TreeNode({node, depth=0}) {
 - Direct state mutation.
 - Cleanup ke bina effects.
 - Sab kuch memoize.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Open state kahan rehti hai? | Har folder ke liye `isOpen` state aur recursive component socha | Array ko ek item maan liya jisse pehle kuch render nahi hua; type pehle likho |
+| 2. Index key kyun nahi? | Machine coding mein recursive tree par focus raha | Reorder/delete par identity tootne se bachne ke liye stable IDs use karo |
+| 3. Event loop? | "Kai cheezein ek saath" se shuru kiya, phir stack/queue bataya | Single-threaded model aur non-blocking callbacks saaf bolo |
+| 4. Sync, `setTimeout 0`, promise ka order? | Promises aur timers par baat ki (audio beech mein unclear tha) | Exact order: sync, phir microtask (promise), phir macrotask (timer) |
+| 5. Closure? | Lexical scope se juda bataya | Function + scope variables jo baad mein bhi zinda rehte hain, examples ke saath |
+| 6. Closure leak? | Closure mein bada object release na ho to GC free nahi karta | Bilkul sahi; listeners hatana, timers clear aur React stale closure jodo |
+| 7. Virtual DOM? | Virtual tree, patching aur render/commit phases describe kiye | Diffing rules (element type aur `key`) saaf jodo |
+| 8. Component ko kya re-render karta hai? | Re-rendering ko patching ke roop mein samjhaya | Teen triggers jodo: apni state, parent re-render, badla context |
+| 9. `useEffect` use? | Audio unclear hone se call par exact jawab verify nahi ho saka | Side effects, dependency array aur cleanup; derived values ke liye nahi |
+| 10. Memo tools? | `React.memo`, `useMemo`, `useCallback` ginaye aur tree shaking bola | Tree shaking build-time hai; pehle Profiler aur state neeche le jaana jodo |

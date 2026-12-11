@@ -31,6 +31,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "REST API ke liye kaun si security practices use karte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne rate limiting, authentication (JWT, API keys, OAuth), authorization (RBAC aur ABAC), input validation (SQL injection rokne ke liye), password hashing, aur sensitive data logs mein na daalne ki baat ki.
+
 **Yeh asal mein kya poochta hai:** "Kya tum layers ginwa sakte ho aur bata sakte ho har ek kya rokta hai?"
 
 **Ek strong answer (checklist jo 60 second mein bol sako):**
@@ -42,9 +44,11 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 - **CORS** known origins tak locked. Security headers. **Dependency updates aur scanning.**
 - Sensitive actions ke liye **audit logs**. Database users ke liye least privilege.
 
-Candidate ne rate limiting, JWT, OAuth, RBAC aur attributes, HTTPS, injection ke khilaf input validation, hashing aur secrets log na karna cover kiya. Bahut achhi coverage. **Object-level authorization aur secrets management jodo.**
+**Farq / kya jodna hai:** Coverage bahut achhi thi, bas har endpoint par **object-level authorization** (ek user doosre ka data na padh sake), **secrets manager aur rotation**, HTTPS/HSTS, aur CORS/audit logs jodne chahiye.
 
 ### Cross Question 2: "JWT samjhao: yeh kaise kaam karta hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne JWT ko stateless bataya, access token (5-15 min) aur refresh token ka flow samjhaya, aur teen hisse ginaye (shuru mein "signature" shabd bhool gaya, phir sambhal gaya). Revocation ke liye Redis deny list aur token storage mein XSS risk bhi bataya.
 
 **Ek strong answer:**
 - **Teen hisse:** **header** (algorithm), **payload** (claims: user ID, issuer, audience, expiry), **signature** (secret ya private key se bana). Token **signed hai, encrypted nahi**: koi bhi padh sakta hai, signature tode bina koi badal nahi sakta. Candidate shuru mein "signature" shabd bhool gaya, phir sambhal gaya. **Teeno naam yaad rakho.**
@@ -53,9 +57,11 @@ Candidate ne rate limiting, JWT, OAuth, RBAC aur attributes, HTTPS, injection ke
 - **Kamzori: revocation.** Chori hua token expire hone tak kaam karta hai. Fixes: chhota expiry, **refresh tokens rotate karo**, logout ya chori hue tokens ke liye Redis mein **deny list**, tokens safely store karo (script chori ke khilaf HTTP-only cookies), aur XSS se bacho.
 - Algorithm, issuer, audience aur expiry **verify** karo. `none` algorithm kabhi accept mat karo.
 
-Candidate ne signature ke naam ke alawa yeh sab kaha, aur Redis deny list aur XSS risk sahi bataya.
+**Farq / kya jodna hai:** Jawab kaafi solid tha; bas teeno parts ke naam (header, payload, signature) bina atke bolna aur `none` algorithm reject karne jaisi verification details jodna baaki tha.
 
 ### Cross Question 3: "API performance aur scalability kaise behtar karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki delay aksar database ya third-party calls se aata hai, isliye logs dekhkar DB optimize karna chahiye, aur caching, indexing, aur N+1 query example sahi samjhaya.
 
 **Ek strong answer (pehle naapo, phir is order mein fix karo):**
 1. Tracing aur metrics se **bottleneck dhoondo** (andaza nahi).
@@ -67,11 +73,17 @@ Candidate ne signature ke naam ke alawa yeh sab kaha, aur Redis deny list aur XS
 
 **N+1 example (candidate ki explanation sahi thi):** ek query ek user load karti hai, phir **N aur queries unke har post ko load karti hain**. Ek joined query ya `WHERE user_id IN (...)` se fix karo.
 
+**Farq / kya jodna hai:** DB aur N+1 sahi tha, lekin structured order (pehle trace/measure, phir DB/read replicas, phir Redis/CDN caching, phir async queues aur payload compression) jodna chahiye.
+
 ### Cross Question 4: "Lag kahan hai kaise dhoondhte ho, aur Python mein kaise?"
 
-**Ek strong answer:** **distributed tracing** (OpenTelemetry, Datadog ya Grafana Tempo jaise tool ke saath) har hop ka time dikhata hai: API logic, cache, database, external call. Python mein bhi: har request ka start aur end time log karne wala **middleware**, kaun se functions CPU jalate hain dekhne ke liye **`cProfile` ya `py-spy`**, database mein **slow query logs**, aur queries ke liye `EXPLAIN`. Candidate ne monitoring, tracing aur middleware ka naam liya lekin kaha ki usne Python profiler use nahi kiya tha. **`cProfile` aur `py-spy` naam se jaano.**
+**Candidate ne kya jawab diya:** Candidate ne monitoring, distributed tracing (OpenTelemetry, Datadog) aur timing middleware ka naam liya, lekin maana ki Python-specific profiler use nahi kiya hai.
+
+**Ek strong answer:** **distributed tracing** (OpenTelemetry, Datadog ya Grafana Tempo jaise tool ke saath) har hop ka time dikhata hai: API logic, cache, database, external call. Python mein bhi: har request ka start aur end time log karne wala **middleware**, kaun se functions CPU jalate hain dekhne ke liye **`cProfile` ya `py-spy`**, database mein **slow query logs**, aur queries ke liye `EXPLAIN`. **Farq / kya jodna hai:** Tracing aur middleware sahi tha; Python ke liye `cProfile`, `py-spy`, aur DB slow query logs / `EXPLAIN` ka naam jodna chahiye.
 
 ### Cross Question 5: "LLM use karke content-generation (summarization) service design karo."
+
+**Candidate ne kya jawab diya:** Candidate ne client, API gateway, FastAPI/Flask service, prompt builder class, LLM call, Pydantic validation, storage, aur heavy jobs ke liye Kafka workers describe kiye.
 
 **Ek strong answer (yeh draw karo):**
 
@@ -88,7 +100,7 @@ Client -> API gateway (auth, rate limit) -> API service (FastAPI)
 - **Documents:** lambe PDFs ke liye **chunk, har ek summarize, phir summaries ko summarize** (map-reduce).
 - **Safety aur cost:** document text se prompt injection se bacho, token use log karo, sasta model fallback.
 
-Candidate ne builder, Pydantic ke saath validation, storage, settings aur Kafka ke saath workers describe kiye. **Lambe-document chunking aur streaming aur caching ke points jodo.**
+**Farq / kya jodna hai:** Architecture achha tha, bas lambe documents ke liye chunking (map-reduce), streaming, response caching, aur prompt injection safety jodne chahiye.
 
 ### Chhote sawal
 
@@ -101,6 +113,8 @@ Candidate ne builder, Pydantic ke saath validation, storage, settings aur Kafka 
 
 ### Cross Question 1: "Data-heavy dashboards mein re-renders kaise optimize karte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne `React.memo`, `useMemo`, `useCallback`, aur lists ke liye virtualization/pagination jaise points bataye.
+
 **Ek strong answer:**
 - Pehle React Profiler se **naapo**.
 - Stable props wale child components ke liye `React.memo`. Mehngi calculations (sorting, filtering) ke liye `useMemo`. `useCallback` taaki memoized children ko stable function mile.
@@ -109,20 +123,30 @@ Candidate ne builder, Pydantic ke saath validation, storage, settings aur Kafka 
 - **Next.js:** static hisse **server components**, jahan data kam badalta hai wahan **static generation**.
 - Sab kuch memoize mat karo: memo ki bhi cost hai.
 
+**Farq / kya jodna hai:** React Profiler se pehle measure karna, state ko use ke kareeb rakhna (selectors), aur Next.js server components ka role jodna chahiye.
+
 ### Cross Question 2: "React reconciliation kaise tay karta hai kya render karna hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne virtual DOM diffing batayi aur follow-up par kaha ki same element type par value update hoti hai, jabki toggle ya naya component type/key par unmount aur remount hota hai.
 
 **Ek strong answer:**
 - React **purana aur naya tree** (virtual DOM) rakhta hai aur do rules ke saath **diffing algorithm** chalata hai: **alag element types naya subtree dete hain (unmount aur remount)**; **same type node rakhta hai aur props update karta hai**. **Lists mein `key` items ko pehchanta hai**, isliye reorder karne par nodes dobara banane ki jagah move hote hain.
 - Phir sirf **asli DOM ke badle hue hisse** update hote hain.
 - Interviewer ka follow-up ("update ya unmount aur remount?") bilkul yahi hai: counter `0 -> 1` jaata hai to **same type same position mein, isliye update**. Jo toggle element jodta ya hatata hai, **badla hua `key`**, ya **badla hua component type** unmount aur remount karta hai (aur **apni state kho deta hai**).
 
-Candidate pehle vague jawab ke baad "same element update, naya component remount, key matter karta hai" par sahi idea tak pahuncha. **"Same type aur position state rakhta hai, alag type ya key reset karta hai" bolo to jawab lag jaata hai.**
+**Farq / kya jodna hai:** Pehle jawab thoda vague tha, phir sahi idea par aaya; seedhe bolna chahiye ki same type aur position state rakhta hai, alag type ya badla hua `key` state reset karta hai.
 
 ### Cross Question 3: "Custom micro front end kyun banaya?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki kai merchant websites ke schemas aur UIs alag-alag jagah manage karna hectic tha, isliye reusability, UI consistency aur independent development ke liye micro front end banaya.
+
 **Ek strong answer:** kai customer sites ne **components share kiye jinhe consistent rehna tha** aur **ek jagah update karna tha**. Micro front end ne **reuse, ek schema, independent development aur testing** diya, aur naye aur purane apps same pieces use kar sakte the. **Trade-offs jodo:** zyada build aur version complexity, shared dependencies, aur design system aur contracts ki zaroorat. Tab use karo jab **kai teams** independently ship karti hain, chhote app ke liye nahi.
 
+**Farq / kya jodna hai:** Benefits sahi bataye, lekin trade-offs (build/version complexity, shared dependencies, design system contracts) aur kab use nahi karna chahiye yeh jodna zaroori hai.
+
 ### Cross Question 4: "SSR, SSG, ISR ya CSR: kaise chunte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne dashboards ke liye CSR, SEO ke liye SSR, static content ke liye SSG, aur periodic refresh ke liye ISR bataya (lekin SSR mein hydration server par hone ki baat keh di).
 
 | Mode | Kab use karein | Cost |
 |---|---|---|
@@ -131,9 +155,11 @@ Candidate pehle vague jawab ke baad "same element update, naya component remount
 | **SSG** | Aisa content jo kam badalta hai (blog) | Badalne ke liye rebuild chahiye |
 | **ISR** | Zyadatar static lekin har N second ya on demand refresh | Refresh tak purana |
 
-Candidate ka jawab sahi tha (dashboards ke liye CSR, SEO ke liye SSR, blogs ke liye SSG, periodic refresh ke liye ISR). **Ek detail fix karo:** ISR page ko refresh time ke baad **pehli request ke baad background mein** regenerate karta hai, poore rebuild ke bina.
+**Farq / kya jodna hai:** Mode selection sahi tha; bas yeh clear rakhna chahiye ki hydration browser mein hoti hai aur ISR refresh time ke baad pehli request par background mein regenerate karta hai.
 
 ### Cross Question 5: "Tumne bundle size 40 percent kam kiya. Kaise?"
+
+**Candidate ne kya jawab diya:** Candidate ne Lighthouse se heavy libraries aur slow load check karne, star imports ki jagah named imports (tree shaking), code splitting aur lazy loading use karne ki baat ki.
 
 **Ek strong answer (naapo, phir kaato):**
 1. **Naapo:** Lighthouse aur **bundle analyzer** se dekho kaun si libraries bhaari hain.
@@ -143,13 +169,19 @@ Candidate ka jawab sahi tha (dashboards ke liye CSR, SEO ke liye SSR, blogs ke l
 5. Bhaari libraries ko halki se badlo. Dead code aur duplicates hatao.
 6. **Dobara naapo aur CI mein budget rakho.**
 
-Candidate ne yeh sab diye.
+**Farq / kya jodna hai:** Techniques kaafi solid thin; bas bundle analyzer ka naam aur CI mein bundle budget set karna jodna chahiye.
 
 ### Cross Question 6: "Context ke sabse bade performance pitfalls?"
 
-**Ek strong answer:** jab **context value badalti hai, har consumer re-render hota hai**, unrelated hisse use karne wale bhi. Isliye yeh **kam badalne wale** data (theme, user, locale) ke liye theek hai, **high-frequency updates** (live prices) ke liye nahi. Fixes: **contexts todo**, value memoize karo, baar baar badalne wali state **Zustand, Redux ya subscription store** mein le jao, aur server data **React Query** mein rakho. Candidate ne yeh achhe se kaha, aur jodha ki debugging tools Redux se kamzor hain.
+**Candidate ne kya jawab diya:** Candidate ne kaha ki Context frequent updates ke liye nahi bana hai kyunki value badalne par saare consumers re-render hote hain, aur debugging tools bhi Redux/Zustand jitne achhe nahi hain.
+
+**Ek strong answer:** jab **context value badalti hai, har consumer re-render hota hai**, unrelated hisse use karne wale bhi. Isliye yeh **kam badalne wale** data (theme, user, locale) ke liye theek hai, **high-frequency updates** (live prices) ke liye nahi. Fixes: **contexts todo**, value memoize karo, baar baar badalne wali state **Zustand, Redux ya subscription store** mein le jao, aur server data **React Query** mein rakho.
+
+**Farq / kya jodna hai:** Problem aur Redux/Zustand alternative sahi bataya; contexts todna, value memoize karna, aur server data ke liye React Query use karna bhi saaf jodna chahiye.
 
 ### Cross Question 7: "Real-time sentiment dashboard ka front end design karo."
+
+**Candidate ne kya jawab diya:** Candidate ne Zustand/Redux se top-level state, API caching ke liye React Query, images ke liye CDN, aur folder structure/testing layout bataya.
 
 **Ek strong answer:**
 - **Data:** server state **React Query** mein (cache, refetch, retries), live updates **WebSocket ya server-sent events** se cache mein merge, **client state** (filters, selected stock) Zustand mein.
@@ -157,7 +189,7 @@ Candidate ne yeh sab diye.
 - **Performance:** virtualized tables, memoized chart components, updates throttle karo (har 250 ms batch), skeleton loaders.
 - **Quality:** unit tests (Jest ya Vitest aur Testing Library), end-to-end tests (Playwright), error boundaries, accessibility, monitoring.
 
-Candidate ne state, query, folder aur testing layout diya. **Live-update path aur throttling jodo, kyunki "real time" hi sawal ka point tha.**
+**Farq / kya jodna hai:** State aur caching sahi tha, lekin "real-time" sawal ka main hissa — WebSocket/SSE se live updates cache mein merge karna, throttling (jaise 250 ms batching), aur virtualized tables — jodna chahiye.
 
 ---
 

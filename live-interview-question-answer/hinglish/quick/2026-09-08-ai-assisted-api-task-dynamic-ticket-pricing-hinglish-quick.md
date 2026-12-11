@@ -54,3 +54,18 @@ Authenticate (401), required inputs aur quantity (400), event nahi mila (404), s
 - Held tickets bhool jaana.
 - Duplicate helpers.
 - Green tests ko aankh band karke maan lena.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Tests se shuru ya spec se? | Tests chalakar failing cases (400 section missing) se shuru kiya | Interviewer ne toka: pehle feature requirements/spec padho, tests baad mein |
+| 2. 400 vs 404? | Shuru mein 404 ki jagah 400 return ho raha tha | 5-step order: auth (401), inputs (400), event (404), scoped section (404) |
+| 3. Route order trap? | Hint dekhkar `/events/schedule` ko `/:id` se pehle rakha | Static routes hamesha parameterized routes se pehle register karo |
+| 4. Demand pricing? | Existing `pricingService` helpers aur `sellThrough` reuse kiya | Helpers pehle hi search kar lene chahiye the |
+| 5. Urgency pricing? | Event start date ke hisaab se urgency multiplier add kiya | Boundary tests (1, 7, 14 din) aur spec thresholds verify karo |
+| 6. Bulk discount? | Quantity ke hisaab se bulk discount aur fee breakdown add kiya | Pure function mein alag rakhkar unit tests likhna |
+| 7. Money handling? | Existing `roundMoney` helper reuse kiya | Integer cents aur fixed rounding points par dhyan rakho |
+| 8. Availability? | Soft delete aur event scoping ke saath section lookup aur seats check kiye | Capacity 0 aur expired held tickets jaise edge cases check karo |
+| 9. Yahan AI use? | AI se plan aur clarifying sawal poochhe, phir file-by-file diff review kiya | Time thoda upar gaya; 10 min plan, layers mein build aur tez review |
+| 10. Kya test karein? | Integration tests chalaye aur ant mein sab pass hue | Monotonicity check (sales badhne par price na gire) aur unit tests jodo |

@@ -53,3 +53,15 @@ Ingest, hash se dedupe, har modality ki queue, autoscaled workers (GPU ya CPU), 
 - Founder ke liye koi sawal nahi.
 - Bina practice ka agent round.
 - Monitoring aur SLAs ignore karna.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Apne baare mein batao? | 6 saal full-stack aur AI, 3 engineers lead, sentiment platform, JS/Python | Apne kaam ko seedhe founder ke pilot-to-production stage se link nahi kiya |
+| 2. Companies ke across growth? | Pehli mein akela, doosri mein 5-log team, teesri mein 2nd employee se 100+ clients | Growth story achhi thi; har stage se ek seekh jodna baaki tha |
+| 3. Team structure? | Data team (pipelines/Kafka) aur platform team (dashboards); client calls bhi | Founder ke forward-deployed link ko accept karna tha, pre-AI kehkar taalna nahi |
+| 4. Switch kyun? | Management ke saath pace/culture clash, aur zyada senior logon se seekhna hai | Management clash bolna risky; sirf pull-based wajahen (ownership, learning) bolo |
+| 5. Doosra offer? | Call par discuss hua (details guide mein bahar rakhi gayi hain) | Ek sachchi line bolo, bina naam ya numbers, pressure ke bina |
+| 6-9. Pilot-to-production / GPU / accuracy? | Intro call par technical system design sawal nahi poochhe gaye | Round 1 system design ke liye queue depth, hash cache, SLA aur review loop prep karo |
+| 10. AI-coding round? | Candidate ne sirf format confirm kiya (Cursor/local agent, koi DSA nahi) | Round 2 ke liye spec-first, chhote steps, tests aur diff review rehearse karo |

@@ -54,3 +54,12 @@ Goal aur constraints clarify, issue tree (demand, handling, channels, constraint
 - Unstated assumptions.
 - Bina check AI output paste.
 - Aise claims jinki detail nahi de sakte.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Apne baare mein batao? | Teen startups mein founding team, 5 saal PM, 3 engineers lead, 0 se 100+ clients | Intro lamba tha aur unverified PM claim risk hai; 90s mein role se link karo |
+| 2. Badlav kyun? | Team mein sabse senior hoon, learning pace slow hai, senior logon se seekhna hai | Honest tha par shikayat jaisa laga; pull-based (enterprise squads) frame karo |
+| 3. Company research / sawal? | Call se pehle company research nahi ki thi; end mein koi sawal nahi poochha | Har call se pehle 1-page research aur 90-day / squad par 2-3 sawal poochho |
+| 4. Stage 1-3 (case & technical)? | Call par nahi poochhe gaye; recruiter ne process samjhaya | Issue tree, stated assumptions, pilot aur AI-tool check ke saath prep karo |

@@ -54,3 +54,20 @@ Back end (REST security, JWT, performance, LLM content service) phir front end (
 - Index as key.
 - Ek bada context.
 - Static pages ke liye SSR.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. REST security? | Rate limiting, JWT/OAuth/API keys, RBAC/ABAC, validation, hashing, logs | Object-level authz, secrets manager/rotation, HTTPS/HSTS, CORS |
+| 2. JWT? | Stateless, access/refresh flow, Redis deny list, XSS risk; signature bhoola | Teeno parts bina atke bolna aur `none` algorithm reject karna |
+| 3. API performance? | DB/third-party lag, logs, caching, indexing, N+1 example | Trace/measure order, read replicas, CDN, queues, compression |
+| 4. Lag dhoondho? | OpenTelemetry, Datadog, timing middleware; Python profiler nahi | `cProfile`, `py-spy`, DB slow query logs aur `EXPLAIN` |
+| 5. LLM content service? | Gateway, FastAPI, prompt builder, LLM, Pydantic, store, Kafka | Lambe docs chunking (map-reduce), streaming, caching, safety |
+| 6. Re-render control? | `React.memo`, `useMemo`, `useCallback`, virtualization, pagination | Pehle React Profiler, state use ke kareeb, server components |
+| 7. Reconciliation? | Pehle vague, phir same type update aur naya type/key remount | Seedhe bolo: same type/position state rakhta, alag type/key reset |
+| 8. Micro front end? | Reusability, UI consistency, independent dev ke liye banaya | Trade-offs: build/version complexity, shared deps, kab avoid karein |
+| 9. SSR, SSG, ISR, CSR? | Dashboards CSR, SEO SSR, static SSG, periodic ISR | Hydration browser mein hoti hai; ISR background mein regenerate |
+| 10. Bundle 40% kam? | Lighthouse, named imports, tree shaking, code splitting, lazy load | Bundle analyzer ka naam aur CI mein bundle budget |
+| 11. Context pitfalls? | Frequent updates par sab re-render; Redux/Zustand se weak debug | Contexts todna, value memoize, server state React Query mein |
+| 12. Live dashboard? | Zustand/Redux, React Query cache, CDN, folder/testing layout | WebSocket/SSE live updates, throttling (250 ms), virtualized tables |

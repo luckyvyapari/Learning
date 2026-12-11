@@ -125,9 +125,15 @@ console.log(minWindow("a", "aa"));              // ""
 
 ### Cross Question 1: "Semantic HTML kya hai aur kyun use karein?"
 
-**Ek strong answer:** har jagah `div` aur `span` ki jagah **matlab batane wale tags** use karna (`header`, `nav`, `main`, `section`, `article`, `footer`, `button`, `label`, `h1` se `h6`). **Kyun:** **accessibility** (screen readers aur keyboard navigation structure use karte hain), **SEO** (search engines page ke hisse samajhte hain), **maintainability**, aur **free built-in behavior** (`<button>` focusable hai aur Enter aur Space se kaam karta hai; clickable `div` nahi). Candidate ne accessibility aur SEO diye. **Button versus div example aur heading order (ek `h1`, phir order mein) jodo.**
+**Candidate ne kya jawab diya:** Candidate ne semantic HTML ko meaningful tags (jaise `h1` se `h6`, `p` wagairah) use karne ki best practice bataya, aur iske fayde mein accessibility aur SEO ginaye.
+
+**Ek strong answer:** har jagah `div` aur `span` ki jagah **matlab batane wale tags** use karna (`header`, `nav`, `main`, `section`, `article`, `footer`, `button`, `label`, `h1` se `h6`). **Kyun:** **accessibility** (screen readers aur keyboard navigation structure use karte hain), **SEO** (search engines page ke hisse samajhte hain), **maintainability**, aur **free built-in behavior** (`<button>` focusable hai aur Enter aur Space se kaam karta hai; clickable `div` nahi).
+
+**Farq / kya jodna hai:** Accessibility aur SEO sahi the; `<button>` vs `<div>` ka built-in keyboard/focus behavior aur proper heading order (ek `h1`, phir sequence mein) jodna chahiye.
 
 ### Cross Question 2: "Box model kya hai? Padding, border aur margin layout ko kaise affect karte hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne padding, border aur margin ke layout par asar ko sahi describe kiya.
 
 **Ek strong answer:** har element ek box hai jo andar se bahar **content, phir padding, phir border, phir margin** se bana hai.
 - **Padding:** border ke **andar** ki jagah, content aur border ke beech (background isme dikhta hai).
@@ -135,9 +141,11 @@ console.log(minWindow("a", "aa"));              // ""
 - **Margin:** border ke **bahar** ki jagah, doosre elements ko door dhakelti hai (transparent, aur siblings ke **vertical margins collapse** ho sakte hain).
 - **`box-sizing`:** `content-box` (default) mein `width` **sirf content** hai, isliye padding aur border total width mein **judte** hain. **`border-box`** mein `width` mein **padding aur border shamil** hain, jo layout math aasaan banata hai. Zyadatar projects `* { box-sizing: border-box; }` set karte hain.
 
-Candidate ne padding, border aur margin sahi describe kiye. **Key addition `box-sizing` hai**, jo aam follow-up hai.
+**Farq / kya jodna hai:** Padding, border aur margin sahi the; **`box-sizing: content-box` vs `border-box`** (jo aksar follow-up hota hai) jodna baaki tha.
 
 ### Cross Question 3: "JavaScript mein synchronous vs asynchronous programming?"
+
+**Candidate ne kya jawab diya:** Candidate ne JS ko single-threaded bataya, synchronous blocking samjhaya, aur async ke liye event loop, delegation aur sync file read ka example diya (saath mein "thread pool ko assign" phrase use kiya).
 
 **Ek strong answer:**
 - **Synchronous:** ek statement ke baad doosra, har ek khatam hone tak **block** karta hai (`fs.readFileSync`, lamba loop).
@@ -145,9 +153,11 @@ Candidate ne padding, border aur margin sahi describe kiye. **Key addition `box-
 - **Kaise:** JavaScript **ek thread** par **event loop** ke saath chalta hai. Slow kaam browser ya runtime (ya Node mein libuv) sambhalta hai, phir uska callback **queue** mein intezaar karta hai. Loop queued callbacks tab chalata hai jab **call stack khali** ho, **promise callbacks (microtasks) timer callbacks (macrotasks) se pehle**.
 - **Kyun matter karta hai:** main thread mein blocking call **UI freeze** karta hai ya **Node mein saari requests rok deta hai**.
 
-Candidate ne single thread, event loop, delegation aur sync file example samjhaye. Uska phrase "thread pool ko assign" Node ke file aur DNS kaam ke liye sach hai lekin **browser ke liye nahi**; bolo "call stack ke bahar sambhala gaya, phir queue hua".
+**Farq / kya jodna hai:** Core concept achha tha; "thread pool" Node ke file/DNS work ke liye sahi hai lekin browser ke liye nahi — wahan "call stack ke bahar runtime/browser sambhalta hai, phir queue mein aata hai" aur microtasks vs macrotasks order jodo.
 
 ### Cross Question 4: "Angular vs React vs Vue: farq, aur kab kaun sa chunein?"
+
+**Candidate ne kya jawab diya:** Candidate ne React ko library aur Angular/Vue ko frameworks bataya, virtual DOM, SEO ke liye Next.js, one-way vs two-way binding, lifting state up aur Context/Redux ka zikr kiya.
 
 | | React | Angular | Vue |
 |---|---|---|---|
@@ -159,7 +169,7 @@ Candidate ne single thread, event loop, delegation aur sync file example samjhay
 
 **Chunna (ek strong answer):** **Next.js ke saath React** jab SEO, bada ecosystem aur flexible team chahiye (blogs, marketing, apps). **Angular** **bade enterprise teams** ke liye jo ek consistent structure chahte hain. **Vue** **chhoti se mid teams** ke liye jo narm curve chahti hain. **Private dashboard** ko SEO nahi chahiye, isliye kisi mein bhi plain client rendering theek hai.
 
-Candidate ne kaha Angular aur Vue frameworks hain aur React library hai, virtual DOM, blogs ke liye Next.js ke saath SEO, aur one-way vs two-way binding ka zikr kiya, saath mein **lifting state up** aur Context aur Redux. Sab sahi. **"Pakka nahi" ki jagah jodo ki Vue mein fine-grained reactivity aur Angular mein change detection bhi hai.**
+**Farq / kya jodna hai:** Jawab kaafi solid tha; "pakka nahi" kehne ki jagah Vue ki fine-grained reactivity aur Angular ka change detection confidence se bolna chahiye.
 
 ---
 

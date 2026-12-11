@@ -30,28 +30,40 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apna introduction do, aur batao tumne kya banaya hai."
 
+**Candidate ne kya jawab diya:** Candidate ne 6 saal ka full-stack aur AI experience bataya (fintech, e-commerce, SaaS), kaha ki woh abhi 3 engineers ki team lead karke US investors ke liye sentiment analysis platform bana raha hai, aur tech stack JavaScript aur Python bataya.
+
 **Yeh asal mein kya poochta hai:** "Kya tumhara experience hamari zaroorat ke kareeb hai?"
 
 **Ek strong answer (60 se 90 second):** experience ke saal, **stack ek line mein** (JavaScript aur Python, React aur Next.js, Node aur Express, FastAPI, Flask, thoda Django), **tum kya own karte ho** (design se delivery tak), aur **AI kaam** (live product mein jode agent systems, ek open-source app). **Ise role se jodo:** "Maine chhoti teams mein features ko design se production tak pahunchaya hai, jo pilot-to-production phase ko chahiye."
 
+**Farq / kya jodna hai:** Experience aur stack achhe se bataya, bas apni ownership aur AI work ko seedhe founder ke "pilot to production" stage se link karna baaki tha.
+
 ### Cross Question 2: "Teen companies mein tumne kaise growth ki?"
+
+**Candidate ne kya jawab diya:** Candidate ne progression bataya: pehli company mein akela tech employee tha, doosri mein 5 logon ki team mein bade product par kaam kiya, aur teesri company mein second employee hokar zero se 100+ clients aur 10-log team tak growth dekhi.
 
 **Ek strong answer:** **badhta scope** dikhao, har ek ke liye ek line:
 1. **Pehli company:** **akela engineer**: shunya se product.
 2. **Doosri company:** **paanch logon ki team**, lagbhag **200 merchants** ka product: teamwork aur scale seekha.
 3. **Teesri company:** **doosra employee**, **koi customer nahi se sau se zyada clients tak**, aur ab **chhoti team lead karna**.
 
-Phir point: "Main **outcomes ki ownership** leta hoon, **user experience** se **scalable back end** tak." Candidate ne bilkul yahi kaha. **Har stage se ek seekh jodo.**
+**Farq / kya jodna hai:** Growth story bilkul sahi thi; har stage se ek concrete seekh (ownership, scale, team leading) ek line mein jodna aur bhi strong banata.
 
 ### Cross Question 3: "Tumhari current engineering team kaise structured hai, aur decisions kaise liye jaate hain?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki shuru mein unstructured tha, phir do teams bani: data team (pipelines, Kafka, workers) aur platform team (dashboards, white-label apps, jise candidate lead karta hai), aur client meetings mein shamil hone par founder ne isse forward-deployed engineer jaisa bataya.
+
 **Ek strong answer:** do teams: **data team** (pipelines, ingestion, Kafka, scheduled workers) aur **platform team** (user-facing apps, dashboards, white-label products, FastAPI, Flask aur Node mein microservices). **Sprints**, founders ko seedha reporting, aur requirements samajhne ke liye **client meetings mein shamil hona**, jisse role "**product manager plus tech**" ban jaata hai. Founder ne jawab diya ki yeh **forward-deployed engineer** jaisa hai. **Link maan lo**: "Haan, uske kareeb hai, aur mujhe pasand hai."
+
+**Farq / kya jodna hai:** Structure aur client-facing kaam saaf bataya; jab founder ne forward-deployed engineer se compare kiya to us link ko apnana chahiye tha ("haan, mujhe customer-facing engineering pasand hai") bajaye "pre-AI era" kehkar taal dene ke.
 
 ---
 
 ## Part 2: Motivation sawal
 
 ### Cross Question 4: "Switch kyun, aur ideal company kaisi hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki company ki growth pace aur culture existing management ke saath clash ho raha hai, aur woh 6 saal ke experience par aisi team mein jaana chahta hai jahan usse zyada senior log hon jisse woh tez seekh sake.
 
 **Yeh asal mein kya poochta hai:** "Tumhe kya rokega, aur kya tum chhoti team mein fit hoge?"
 
@@ -61,7 +73,7 @@ Phir point: "Main **outcomes ki ownership** leta hoon, **user experience** se **
 - **Range:** "Mujhe **code ke bahar experiment** karna pasand hai: product, thodi marketing, aur design concern ke roop mein **AI mein safety**."
 - Yeh kehne se **bacho** ki "mere management se meri raftaar takrati hai". Bolo tum **kis taraf ja rahe ho**.
 
-Candidate ne kaha company ki raftaar aur culture match nahi karte the, jo honest hai lekin **zor se bolna risky hai**. Ise upar ke points mein dobara likho.
+**Farq / kya jodna hai:** Management se clash aur culture mismatch bolna risky hai; ise positive pull mein badlo (chhoti team mein end-to-end ownership, senior logon se seekhna, product/AI safety par kaam).
 
 ### "Kya tumhare paas doosra offer hai?" (aur milte-julte)
 

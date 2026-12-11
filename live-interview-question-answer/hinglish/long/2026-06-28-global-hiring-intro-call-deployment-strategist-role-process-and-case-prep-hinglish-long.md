@@ -50,6 +50,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apne baare mein batao."
 
+**Candidate ne kya jawab diya:** Candidate ne khud ko teen startups ki founding team ka hissa bataya, 6 saal ka experience aur 5 saal founding product management mein bataya, aur kaha ki abhi woh 3 engineers ki team lead kar raha hai, zero se 100+ clients tak product pahunchaya, aur agent systems banaye.
+
 **Yeh asal mein kya poochta hai:** "Kya tumhari story **customer-facing, end-to-end ownership** kaam se fit hoti hai?"
 
 **Is role ke liye reshape kiya hua ek strong answer (lagbhag 90 second):**
@@ -59,15 +61,17 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 4. **Business awareness:** "Clients **5-log teams se 100+ seats** tak hain, isliye main **stability, adoption aur revenue expansion** ke baare mein sochta hoon."
 5. **Role se link:** "**Customer ko tezi se value** dena aur phir use **expand** karna mere kaam ka sabse pasandida hissa hai."
 
-Candidate ke jawab ne content cover kiya (teen engineers lead karna, zero se 100+ clients, agents aur retrieval pipelines, chhote aur bade clients). **Ise chhota banakar aur role se link par khatam karke behtar karo.** Saath mein jab tak details se backup na kar sako **"paanch saal product management" kehne se bacho**; **jo asal mein kiya woh batao**.
+**Farq / kya jodna hai:** Content achha tha, lekin intro lamba aur general tha, aur "paanch saal product management" jaise claims bina detail ke risk ban sakte hain; 90 second mein chhota karke customer-facing role se link par khatam karo aur sirf wahi batao jo asal mein kiya hai.
 
 ### Cross Question 2: "100 se zyada clients ke saath, badlav kyun soch rahe ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh 2023 mein jab juda tab team mein 3 log the, ab 100+ clients ke baad learning pace slow lag rahi hai aur product side par woh sabse senior hai (baaki founders decide karte hain), isliye woh zyada senior logon se seekhna chahta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya hamari taraf **pull** hai, ya wahan se **push**?"
 
 **Ek strong answer:** "Maine early member ke roop mein join kiya aur company ko shunya se sau se zyada clients tak badhte dekha. Maine bahut seekha aur ab **enterprise delivery mein mujhse zyada experienced logon se seekhna** chahta hoon, aur **bade customers ki asli problems par kaam** karna chahta hoon. Aapka model, **enterprise customers ke kareeb chhote squads**, wahi hai jahan main sabse tez badhunga."
 
-Candidate ki wajah thi ki woh apni team mein product mein **sabse senior insaan** hai, isliye seekhna dheema hai, aur product decisions founders sambhalte hain. **Yeh honest hai. Ise pull ke roop mein reframe karo** (kya seekhna chahte ho aur kahan), **current company ki shikayat ke roop mein nahi.**
+**Farq / kya jodna hai:** Wajah honest thi, lekin current setup ki shikayat (blocker / slow pace) jaisi lagi; ise pull ke roop mein frame karo ki enterprise delivery mein senior logon se aur is squad model mein kya seekhna chahte ho.
 
 ---
 

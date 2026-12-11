@@ -109,6 +109,8 @@ export default function FileExplorer({ data }: { data: TreeItem[] }) {
 
 ### Cross Question 1: "JavaScript mein event loop kya hai?"
 
+**Candidate ne kya jawab diya:** Candidate ne "event loop ka matlab hai tum ek saath kai cheezein kar sakte ho" se shuru kiya, phir call stack, web APIs/queues aur `Promise` vs `setTimeout` par baat ki (audio kuch jagah unclear tha).
+
 **Yeh asal mein kya poochta hai:** "Kya tum samjha sakte ho ek thread kai kaam kaise karta hai?"
 
 **Ek strong answer:** JavaScript **ek thread** par **call stack** ke saath chalta hai. Slow kaam (timers, network, file reads) **browser ya runtime ko hand** kar diya jaata hai. Khatam hone par uska callback **queue** mein jaata hai. **Event loop** queue se callback tab leta hai jab **call stack khali ho**. **Do queues** hain: **microtask queue** (promise callbacks, `queueMicrotask`) **pehle aur poori** chalti hai; phir **ek macrotask** (timer, I/O, UI event); phir dobara microtasks.
@@ -121,9 +123,11 @@ console.log("D");
 // A, D, C, B
 ```
 
-Candidate ne "event loop ka matlab hai tum ek saath kai cheezein kar sakte ho" se shuru kiya. **Behtar:** "ek baar mein ek cheez, lekin slow kaam block nahi karta, kyunki callbacks queue mein intezaar karte hain." **Microtask versus macrotask** order jodo, jo aam follow-up hai.
+**Farq / kya jodna hai:** "Kai cheezein ek saath" kehna galat impression deta hai; saaf bolo ki JS single-threaded hai (ek baar mein ek kaam, slow kaam non-blocking queue mein jaata hai) aur microtask vs macrotask order (`A, D, C, B`) jodo.
 
 ### Cross Question 2: "Closure kya hai? Kya yeh memory leak kar sakta hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki closure lexical scope se juda hai (function ke define hone ki jagah ka scope yaad rakhta hai), aur agar closure mein bada object store ho aur release na ho to garbage collector use free nahi kar sakta, jisse memory leak hota hai.
 
 **Ek strong answer:**
 - **Closure** ek function **plus us scope ke variables** hai jahan woh bana, jo scope khatam hone ke baad bhi zinda rahte hain.
@@ -141,9 +145,11 @@ next(); next();              // 1, 2
 - **Memory leak:** garbage collector **ek zinda closure jis variable ko abhi bhi reference karta hai** use free nahi kar sakta. Agar closure **bada object** (ya bada DOM node) pakde hai aur closure khud reachable rehta hai (hataya nahi gaya event listener, lamba timer, cache), **object memory mein rehta hai**. Fix: **listeners hatao, timers clear karo, jo zaroori nahi use capture mat karo**.
 - **React ka jaal:** effect ya handler ke andar closure **purani state (stale closure)** capture kar sakta hai. Functional updates ya sahi dependency arrays use karo.
 
-Candidate ne kaha closures **lexical scope** se related hain aur **closure mein store kiye bade objects jo kabhi release nahi hue leak karte hain**. Sahi.
+**Farq / kya jodna hai:** Definition aur memory leak reason sahi tha; listeners/timers cleanup karna aur React mein stale closure se bachne ke liye functional updates/deps use karna jodo.
 
 ### Cross Question 3: "React kaise render aur re-render karta hai? Virtual DOM kya hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne virtual DOM tree, re-rendering ko patching ke roop mein, aur render phase ke baad commit phase ka idea describe kiya.
 
 **Ek strong answer:**
 - React tumhare components se **elements ka tree** (virtual DOM) banata hai. Jab **state ya props badlein**, woh **naya tree** banata hai, **purane se compare** karta hai (reconciliation) aur **sirf farq** asli DOM par lagata hai.
@@ -151,9 +157,11 @@ Candidate ne kaha closures **lexical scope** se related hain aur **closure mein 
 - **Diff ke rules:** **alag element type** subtree replace karta hai; **same type** wahin update hota hai; **`key`** list items ko pehchanti hai.
 - Component **re-render** hota hai jab uski **state badle**, uska **parent re-render ho** (same props ke saath bhi, jab tak memoized na ho), ya jo **context use karta hai woh badle**.
 
-Candidate ne virtual tree, re-rendering ko patching ke roop mein, aur render aur commit idea describe kiya. **Teen re-render triggers jodo.**
+**Farq / kya jodna hai:** Virtual DOM aur render/commit phases achhe the; component re-render ke teen triggers (apni state, parent re-render, badla context) aur diffing rules (type aur `key`) jodo.
 
 ### Cross Question 4: "`useEffect` kab use karte ho?"
+
+**Candidate ne kya jawab diya:** Recording ka yeh hissa audio distortion ki wajah se unclear tha, isliye candidate ka exact jawab transcript se verify nahi ho saka.
 
 **Ek strong answer:** **render ke baad side effects** ke liye: **data fetching**, **subscriptions**, timers, React ke bahar kisi cheez ke saath sync. **State se values compute karne ke liye isse use mat karo** (render ke dauraan compute karo) ya click par respond karne ke liye (handler use karo). **Dependency array** aur **cleanup function** shamil karo.
 
@@ -165,7 +173,11 @@ useEffect(() => {
 }, [url]);
 ```
 
+**Farq / kya jodna hai:** Yaad rakho ki `useEffect` sirf render ke baad side effects (fetch, subscriptions, timers) ke liye hai — derived values ya click handlers ke liye nahi — aur cleanup + dependency array zaroori hain.
+
 ### Cross Question 5: "Unnecessary re-renders kaise rokte ho aur kaam cache kaise karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne `React.memo`, `useMemo` aur `useCallback` teeno tools sahi ginaye, aur saath mein tree shaking ka zikr kiya (jo build-time unused code hatata hai, render optimization nahi).
 
 **Ek strong answer:** **pehle naapo** (React Profiler). Phir:
 
@@ -175,7 +187,7 @@ useEffect(() => {
 | `useMemo` | Computed value | Heavy calculation kuch inputs par depend kare |
 | `useCallback` | Function reference | Memoized children ya effect dependencies ko callbacks dena |
 
-Saath mein: **state ko neeche le jao** jahan use hoti hai, **contexts todo**, **lambi lists virtualize karo**, aur **stable keys** use karo. Candidate ne teeno tools sahi ginaye aur **tree shaking** ka zikr kiya (build-time idea jo unused code hatata hai, render optimization nahi).
+**Farq / kya jodna hai:** Teeno memo tools sahi the, lekin tree shaking ko render optimization mein mix nahi karna chahiye; React Profiler se measure karna aur state ko use ke kareeb rakhna jodo.
 
 ---
 
