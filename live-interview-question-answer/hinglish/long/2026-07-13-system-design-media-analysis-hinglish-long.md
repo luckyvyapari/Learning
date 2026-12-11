@@ -165,6 +165,8 @@ Browser <--poll or SSE-- API server <-- DB / Redis (status)
 
 **Candidate ne kya kaha:** pehle client se server se S3 seedha, phir bola 10,000 se 20,000 users par presigned URLs chahiye honge, aur "ek chhota Redis jahan URLs cron ke zariye push hote rehte hain" describe kiya. Woh hissa **galat** hai: presigned URLs **request par** bante hain, pehle se bane aur idhar-udhar push nahi hote.
 
+**Farq / kya jodna hai:** Presigned URL ko scale optimization ke bajay Day-1 default rakho aur saaf bolo ki URL per-request banta hai, cron se Redis mein pre-generate nahi hota; multipart upload aur stuck `uploading` cleanup job bhi jodo.
+
 ### Cross Question 2: "Queue kyun? Kafka kyun?"
 
 **Yeh asal mein kya poochta hai:** "Kya tum tools zaroorat se chunte ho ya aadat se?"
@@ -184,6 +186,8 @@ Browser <--poll or SSE-- API server <-- DB / Redis (status)
 
 **Candidate ne kya kaha:** Kafka chuna kyunki "high volume", "distributed ledger" aur "isme DLQ hai". Honest lekin mismatched: interviewer ne 500 users diye the. Pehle numbers theek karo, phir chuno.
 
+**Farq / kya jodna hai:** Pehle arithmetic karo (500 users x 2 files x 3 models = ~3,000 jobs/day, ~0.035/s), phir SQS ya managed queue chuno aur trigger batao ki Kafka tabhi loge jab replay ya multiple independent consumers chahiye hon.
+
 ### Cross Question 3: "Alag speeds ke teen models. Teen analyses aur status kaise kaam karte hain?"
 
 **Yeh asal mein kya poochta hai:** "Kya tum fan-out aur fan-in aur aisa status design kar sakte ho jo matlab banaye?"
@@ -201,6 +205,8 @@ Browser <--poll or SSE-- API server <-- DB / Redis (status)
 - Steps ka order zaroori nahi. Agar model B ko model A ka output chahiye, to sirf un do ko chain karo.
 
 **Candidate ne kya kaha:** chain `service 1 -> 2 -> 3` jahan har service agle ko pass karti hai, aur status enum. Kaam karta hai lekin slow aur fragile hai (ek failure baaki ko block karta hai, partial results nahi). Parallel tasks behtar hain.
+
+**Farq / kya jodna hai:** Sequential chain ke bajay fan-out (3 parallel task rows + 3 queues), task-derived file status (`completed`, `partial`, `processing`, `failed`), aur per-failed-task retry explain karo.
 
 ### Cross Question 4: "Failures. File bahut badi hai, service timeout ho gayi, user ne do baar click kiya."
 
@@ -224,6 +230,8 @@ Yeh bhi bolo: **un errors ko retry mat karo jo retry se theek nahi ho sakte** (k
 
 **Candidate ne kya kaha:** timeouts, rate limiting, cold start, double-click ID, retries, DLQ. Achhi list. Thodi unordered thi. Upar jaisi table zyada score karti hai.
 
+**Farq / kya jodna hai:** Har failure ko structured pair mein bolo (failure -> fix), `UNIQUE (media_id, model)` + idempotency key, circuit breaker, aur non-retryable errors (bad format / oversized file) par fast-fail add karo.
+
 ### Cross Question 5: "User status kaise dekhta hai? Webhooks?"
 
 **Yeh asal mein kya poochta hai:** "Browser ko kaise pata chalta hai ki background job khatam hua?"
@@ -243,6 +251,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 
 **Candidate ne kya kaha:** AI service webhooks se server ko call back karti hai, phir user ko update karta hai. Internal callbacks theek hain, lekin "workers seedha database mein likhte hain" server par webhook call karne wale workers se simple hai.
 
+**Farq / kya jodna hai:** Browser tak update pahunchane ka path missing tha — 500 users ke liye short-interval polling (3-5s with backoff) aur baad mein SSE bolo; webhooks sirf external server callbacks ke liye hote hain.
+
 ### Cross Question 6: "Redis kahan fit hota hai? Cache ya nahi?"
 
 **Yeh asal mein kya poochta hai:** "Kya cache asli problem solve kar raha hai?"
@@ -254,6 +264,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 - Redis **queue backend** bhi ho sakta hai (Redis queues ke saath Laravel). Agar team use karti hai to bolo.
 
 **Candidate ne kya kaha:** Redis mein write-through plus AI services status update karein tab invalidation. Yeh complexity jodta hai jo size ko chahiye nahi. Cache tabhi use karo jab numbers maangein.
+
+**Farq / kya jodna hai:** Is scale (~1,000 uploads/day) par cache skip karna aur baad mein zaroorat padne par write-through ke bajay short-TTL cache-aside + update par key delete bolna missing tha.
 
 ### Cross Question 7: "Chhe mahine hot, purana on demand."
 
@@ -268,6 +280,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 - Cost point: 360 GB hot bahut chhota hai. Policy terabytes par matter karti hai, lekin rule abhi jodna sasta hai.
 
 **Candidate ne kya kaha:** Glacier ke saath S3 lifecycle. Sahi aur chhota.
+
+**Farq / kya jodna hai:** DB mein `storage_tier` aur metadata/results hamesha rakhna, aur cold object kholne par `restoring` UI state + Glacier retrieval tier (Instant vs Flexible) ka farq jodo.
 
 ### Cross Question 8: "System ko up kaise rakhte ho? Single points of failure kya hain?"
 
@@ -288,6 +302,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 
 **Candidate ne kya kaha:** autoscaling (EKS), indexing, read replica, kai queue instances, worker health pings. Achhi coverage. Judgment dikhane ke liye bolo "managed services inme se aadhe hata dete hain."
 
+**Farq / kya jodna hai:** Managed Multi-AZ RDS + SQS se operational burden kam karna, workers ko CPU ke bajay queue depth se autoscale karna, aur AI service failure par circuit breaker jodo.
+
 ### Cross Question 9: "Do regions, India aur US. Kya galat ho sakta hai?"
 
 **Yeh asal mein kya poochta hai:** "Kya tum regions ke across latency aur consistency samajhte ho?"
@@ -303,6 +319,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 
 **Candidate ne kya kaha:** replication, eventual consistency, edge servers, CDN, "maine yeh nahi kiya". Sahi ideas. Simple **home-region silo** jawab missing tha, jo zyadatar teams use karti hain.
 
+**Farq / kya jodna hai:** "Maine nahi kiya" ke baad seedha home-region silos (per-user region, no cross-region DB sync) propose karo, AI services ko har region mein data ke paas rakho, aur cross-region sync ke trade-offs (conflict/lag) batao.
+
 ### Cross Question 10: "Agar asli mein banate to kaun se tools aur steps? AI coding agents kaise use karte ho?"
 
 **Yeh asal mein kya poochta hai:** "Kya tum design ko plan mein badal sakte ho, aur kya tum AI tools discipline ke saath use karte ho?"
@@ -316,6 +334,8 @@ Webhooks browser ke liye galat tool hain. Sirf tab use karo jab client ka backen
 6. **Pehle teen AI services ko mock karo** (chhota fake jo sota hai aur kabhi kabhi fail hota hai). Isse asli models ke bina retries aur partial results test hote hain.
 
 **Candidate ne kya kaha:** AI se problem dobara kehna, requirements list karna, database chunna, phir do repos (Next.js, AI services ke liye Python), aur sawal poochhne wale step ke saath phases mein spec-driven flow. Bahut achha jawab. Khatam karne ke liye "har diff review karo aur agent ke saath tests likho" jodo.
+
+**Farq / kya jodna hai:** Phase-wise spec flow bahut strong tha; bas har phase ke saath automated tests, diff review, aur pehle teen mock AI services (sleep + controlled failure) banana explicit jodo.
 
 ---
 

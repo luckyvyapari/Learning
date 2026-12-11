@@ -56,3 +56,17 @@ Do scores (capacity, tolerance) bands bante hain, **final band kam wala**, caps 
 - Naapne se pehle technology.
 - Capacity aur tolerance ka average.
 - Load test ke numbers nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Questions backend se kyun? | Questionnaire versioned data hai aur LLM integration ke liye backend se laaya bataya | Reproducibility (questionnaire + scoring + policy versions) aur crisp bola ja sakta tha |
+| 2. LLM kahan use hota hai? | Bola "LLM sirf edges par" taaki deterministic core same output de; par app mein LLM nahi tha | Pehle hi batao kya implemented hai aur kya planned hai |
+| 3. High capacity, low tolerance? | Test case mein ~35% equity (moderate) aayi; derivatives compliance par naya seekha | Suitability aur regulatory constraint (dono mein kam wala jeetta hai) saaf bolo |
+| 4. Free text: "no tobacco, max 10 percent semis"? | Intent-parsing agent, fixed enum tags, exclusion filter aur keyword fallback bataya | Schema validation, user confirm step aur "LLM sirf restrict kar sakta hai" jodo |
+| 5. Instrument file nahi? | Base list ki zaroorat aur ticker propose karne ke liye agent suggest kiya | Official vendor universe aur human/rule verification jodo (LLM ticker gadh sakta hai) |
+| 6-7. 10,000 users / Fixes? | Third-party API aur cache ko pehla bottleneck bataya, par multi-region K8s jaldi bola | Pehle vendor cache, DB pool, writes queue aur input-hash cache bolo |
+| 8. Midnight par cache expire? | Midnight expiry par sab DB par girne ka cache stampede example sahi diya | Pattern ka naam aur TTL jitter, single-flight lock, stale-while-revalidate jodo |
+| 9. Python, Node ya Rust? | I/O ke liye Node/FastAPI async sahi bataya; maana load testing nahi ki | Cost-benefit measurement aur CPU bottleneck par precompute ka zikr jodo |
+| 10. Limit kaise dhoondho? | Honest raha ki kabhi load testing nahi ki | Fixed container + k6 user flows + P95/error/DB connection metrics recipe seekho |

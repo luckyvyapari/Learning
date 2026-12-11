@@ -61,3 +61,18 @@ Requirements, numbers, data model, API, diagram, deep dives (upload, jobs, statu
 - Bina problem ke cache.
 - Idempotency nahi.
 - Silos kaafi hon tab do regions sync karna.
+
+## Candidate ne kya kaha (call se) aur farq
+
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. File server se guzarti hai? | Pehle client -> server -> S3 bola, phir 10k-20k users par presigned URL aur cron se Redis mein URLs push karna kaha. | Presigned URL Day-1 default rakho; URL per-request banta hai, cron se push nahi hota. |
+| 2. Queue kyun, Kafka kyun? | "High volume", "distributed ledger" aur "DLQ hai" bolkar Kafka chuna. | Pehle numbers (3,000 jobs/day) calculate karke SQS/managed queue chuno; Kafka tab jab replay chahiye. |
+| 3. Teen models, alag speed? | `service 1 -> 2 -> 3` chain aur status enum bataya. | Chain ke bajay 3 parallel tasks (fan-out), derived file status, aur partial retry design karo. |
+| 4. Failures? | Timeouts, rate limit, cold start, double-click ID, retries aur DLQ list kiye. | Structured failure->fix pairs, `UNIQUE (media_id, model)`, circuit breaker aur non-retryable fast-fail jodo. |
+| 5. User status kaise dekhta hai? | AI service webhooks se server ko callback karti hai kaha. | Browser ke liye polling (3-5s) ya SSE batao; workers seedha DB likh sakte hain. |
+| 6. Redis? | Redis mein write-through aur AI update par invalidation kaha. | Is scale par cache skip karo; baad mein short-TTL cache-aside + delete on update use karo. |
+| 7. 6 mahine hot, baaki on demand? | Glacier ke saath S3 lifecycle policy batayi. | DB mein `storage_tier` aur metadata rakhna, aur cold restore par `restoring` state jodo. |
+| 8. Single points of failure? | Autoscaling (EKS), indexing, read replica, multi-queue aur worker health pings bole. | Managed Multi-AZ DB + SQS, queue-depth autoscaling aur AI circuit breaker jodo. |
+| 9. India aur US? | Replication, eventual consistency, CDN aur "maine yeh nahi kiya" kaha. | Home-region silos + per-region AI workers aur cross-region sync ke trade-offs do. |
+| 10. AI tools se banao? | Spec-driven phases, Next.js + Python repos aur "grill me" step bataya. | Har phase mein tests, diff review aur pehle 3 mock AI services banana jodo. |

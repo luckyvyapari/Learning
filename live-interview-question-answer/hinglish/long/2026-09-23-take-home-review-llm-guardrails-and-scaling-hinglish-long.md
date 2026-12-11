@@ -62,6 +62,8 @@ Aur: "Kya tum derivatives aur leverage samajhte ho?" ka jawab **sophistication**
 
 ### Cross Question: "User likhta hai: 'Koi Vanguard funds nahi', 'semiconductors mein max 10 percent', 'tobacco ya betting kuch nahi'. Maujooda app ise ignore karti hai. Iska design kaise karoge?"
 
+**Candidate ne kya jawab diya:** Candidate ne ek intent-parsing agent, stocks ko fixed enum tags dene wala agent, phir deterministic exclusion filter aur aam cases ke liye keyword fallback suggest kiya (kyunki app mein abhi LLM integrate nahi tha).
+
 **Yeh asal mein kya poochta hai:** "Kya tum soft input ke liye LLM use karte hue hard rules ko hard rakh sakte ho?"
 
 **Ek strong answer (do-step design):**
@@ -90,21 +92,25 @@ Aur: "Kya tum derivatives aur leverage samajhte ho?" ka jawab **sophistication**
    - Jo parse na ho woh `unparsed` mein jaata hai aur dikhaya jaata hai, chupke se ignore nahi hota.
 4. **Sasta fallback:** aam cases ke liye free text par keyword aur synonym match (LLM nahi).
 
-**Candidate ne kya kaha:** intent-parsing agent, stocks ko agent se diye hue tags ka fixed **enum**, phir exclusion step, aur keyword fallback. Yeh sahi design hai. **Confirm step**, **schema validation**, aur **"LLM sirf restrict kar sakta hai"** jodo.
+**Farq / kya jodna hai:** Core design sahi tha; bas JSON schema validation, user confirmation step ("hum yeh exclude karenge"), aur "LLM sirf restrict kar sakta hai, dheela nahi" guardrail jodna chahiye.
 
 ### Cross Question: "Agar instrument list file bilkul hi nahi hoti, to system funds kaise dhoondhta?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki base ke roop mein list chahiye hogi aur tickers propose karne ke liye ek agent use kiya ja sakta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum dekhte ho ki data supply design ka asli hissa hai?"
 
 **Ek strong answer:** Price API sirf **known ticker ka data** deta hai. Phir bhi tumhe **maintained instrument universe** chahiye: ek database table jo **official data source ya vendor** se bhari jaye (fund lists jinme type, issuer, fees, size, region, tags), schedule par refresh aur review ho. LLM candidates **suggest** kar sakta hai, lekin insaan ya rules ko unhe **verify** karna hoga, kyunki **LLM ticker gadh sakta hai**. Phir known universe ke liye prices aur metrics fetch hote hain.
 
-**Candidate ne kya kaha:** use base ke roop mein list chahiye thi, aur tickers propose karne ke liye agent suggest kiya. Verification ka zikr jodo.
+**Farq / kya jodna hai:** Agent suggestion sahi idea tha; lekin official vendor universe aur human/rule verification zaroori hai kyunki LLM tickers hallucinate kar sakta hai.
 
 ---
 
 ## Part 3: 10,000 concurrent users tak scale
 
 ### Cross Question: "10,000 concurrent users par sabse pehle kya tootega?"
+
+**Candidate ne kya jawab diya:** Candidate ne third-party data fetch aur caching ko pehla failure point bataya (midnight cache expiry par sab DB par girne ka cache stampede example diya), aur pre-loading, cron refresh, read replicas aur multi-region Kubernetes suggest kiya.
 
 **Ek strong answer (pehle method, phir jawab):**
 
@@ -128,11 +134,11 @@ Aur: "Kya tum derivatives aur leverage samajhte ho?" ka jawab **sophistication**
 | Global users | Static files ke liye CDN, region-local read replicas, har region ka cache |
 | Overload | **Rate limit**, backpressure, graceful errors |
 
-**Candidate ne kya kaha:** third-party data fetch aur **caching** ko pehla failure point. Usne **midnight cache expiry** bataya: 12:00 baje sab ek saath database par girte hain aur connections khatam ho jaate hain. Yeh **cache stampede** hai, bahut achha example. Usne do mahine ka data **pehle se bhar** rakhna, TTL expiry se pehle **cron refresh**, primary aur replica databases, write-heavy burst ke liye write cluster, aur multi-region setup propose kiya. Jodo: **jitter, single-flight, stale-while-revalidate, writes ke liye queue, input-hash cache**.
-
-**Dhyan dene wala sudhaar:** "Multi-region mein Kubernetes" pehla kadam nahi hai. Pehle kadam hain vendor data cache karna, pool, aur testing se limit dhoondhna.
+**Farq / kya jodna hai:** Cache stampede example bahut achha tha, lekin multi-region Kubernetes pehla kadam nahi hai; pehle TTL jitter, single-flight lock, stale-while-revalidate, writes queue aur input-hash cache jodo.
 
 ### Cross Question: "Is scale par Python sahi language hai? Rust? Node?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki I/O ke liye Rust ki jagah Node/FastAPI (async) kaafi hai, aur maana ki usne kabhi load testing nahi ki hai.
 
 **Ek strong answer:**
 - Kaam zyadatar **I/O ka intezaar** hai (database, vendor API). **Async framework** (FastAPI, Node) ise achhe se sambhalta hai. Synchronous worker model ko zyada processes chahiye.
@@ -140,9 +146,11 @@ Aur: "Kya tum derivatives aur leverage samajhte ho?" ka jawab **sophistication**
 - Interviewer ka point: **koi sahi ya galat language nahi, sirf "kya yeh us paise ke liye sahi hai jo hum kharch kar sakte hain."** Slow language zyada servers ki cost deti hai, failure nahi. **Pehle naapo.**
 - Agar CPU-heavy scoring bottleneck ban jaaye to **precompute** karo ya us function ko tez implementation mein le jao.
 
-**Candidate ne kya kaha:** I/O ke liye Rust ki jagah Node, FastAPI async hai aur sambhal lega. Usne bataya ki usne **kabhi load testing nahi ki**. Is honest jawab se agla sabak nikla.
+**Farq / kya jodna hai:** Async I/O reasoning sahi thi; bas yeh bolna chahiye ki koi bhi language pehle measure karke (cost-benefit) chuni jaati hai, aur load testing (k6) karke bottleneck check karte hain.
 
 ### Cross Question: "Kaise pata chalega ki tumhari app kitna sambhal sakti hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne maana ki usne pehle kabhi load testing nahi ki hai, isliye interviewer ne khud container + k6 recipe samjhayi.
 
 **Ek strong answer (interviewer ki recipe, yaad karne layak):**
 1. App ko **fixed limits wale container** mein chalao (jaise 1 vCPU aur 1 GB RAM).
@@ -151,6 +159,8 @@ Aur: "Kya tum derivatives aur leverage samajhte ho?" ka jawab **sophistication**
 4. Woh point dhoondho jahan P95 ya errors kood jaate hain. Maan lo yeh **har container par 500 users** hai. To 10,000 users ko lagbhag 20 containers plus headroom chahiye, **agar database aur doosre shared hisse bhi scale hon**.
 5. **App tier** aur **database tier** alag karo aur har ek test karo. Sabse bada bottleneck fix karo, phir test karo.
 6. Cost yaad rakho: "paisa daal kar tum hamesha problem hata sakte ho."
+
+**Farq / kya jodna hai:** Honest rehna achha tha; ab apni app ko fixed container limits par k6 se test karke P95 latency, errors aur DB connections ke numbers nikalna seekho.
 
 ---
 

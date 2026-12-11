@@ -34,6 +34,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Chaar-paanch minute mein apna background batao."
 
+**Candidate ne kya jawab diya:** Candidate ne khud ko "full-stack AI product manager" bataya jo full-stack engineer ke roop mein shuru hua, phir e-commerce returns aur sentiment platforms par PM kaam, sprint setup, AI agents/MCPs aur saath mein full-stack/mobile coding bhi sambhali.
+
 **Yeh asal mein kya poochta hai:** "Kya tum khud ko product manager ke roop mein present kar rahe ho?"
 
 **Product role ke liye ek strong answer (60 se 90 second):**
@@ -42,11 +44,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 3. **Ek result:** ek decision jo tumne liya aur usne kya badla.
 4. **Yeh role kyun.**
 
-**Candidate ne kya kaha:** usne full-stack engineer ke roop mein shuru kiya, phir chhoti companies mein product manager: online-store platform par returns-management product, aur traders ke liye sentiment platform jahan woh **pehla product manager** tha aur **sprint process set kiya**. Usne **AI agents, chatbots aur MCP servers** bhi banaye, client meetings mein **forward-deployed engineer** ki tarah kaam kiya, aur team chhoti hone se kuch **full-stack aur mobile kaam** bhi sambhala. Achha content, **lekin baar baar "maine code bhi kiya" aisa lag sakta hai ki engineer product kar raha hai**, product leader nahi. Product role ke liye **decisions aur outcomes se shuru karo**.
+**Farq / kya jodna hai:** Content achha tha, lekin baar-baar "maine code bhi kiya" bolne se engineer-doing-product lagta hai; product role ke liye decisions aur business outcomes se shuru karna chahiye.
 
 ### Cross Question 2: "Kya yeh trading platform hai? Kya users ismein trades execute karte hain?"
 
-**Ek strong answer:** exact raho: "Yeh **research aur signals** hai; **trades place nahi karta**. Humne execution **nahi** banane ka faisla kiya kyunki isse **regulation, broker integrations, risk aur support** aata hai." **Kyun nahi** samajhna strong hai. Candidate ne bilkul yahi kaha.
+**Candidate ne kya jawab diya:** Candidate ne saaf kaha ki yeh trading execution platform nahi hai balki investment research/signals platform hai, aur compliance/broker processes ki wajah se direct trading nahi rakhi.
+
+**Ek strong answer:** exact raho: "Yeh **research aur signals** hai; **trades place nahi karta**. Humne execution **nahi** banane ka faisla kiya kyunki isse **regulation, broker integrations, risk aur support** aata hai." **Kyun nahi** samajhna strong hai.
+
+**Farq / kya jodna hai:** Bilkul sahi aur honest jawab; "kyun nahi banaya" (regulation, broker risk) batana strong product judgement dikhata hai.
 
 ---
 
@@ -89,6 +95,8 @@ Charts har time frame ke liye **ticks ko candles (OHLC) mein aggregate** karke b
 
 ### Cross Question 1: "Bade feature ke liye apna process batao."
 
+**Candidate ne kya jawab diya:** Candidate ne founders ke saath planning, prioritization list, scoring method, tracker tickets aur engineers ke end-to-end ownership ke saath architecture mein madad karne ka process bataya.
+
 **Ek strong answer (dobara use hone wala flow):**
 1. **Discover:** interviews, support tickets, usage data se user problems.
 2. **Frame aur prioritize:** chhota problem statement, options **score** karo (RICE ya similar), leadership ke saath sahmati.
@@ -97,18 +105,22 @@ Charts har time frame ke liye **ticks ko candles (OHLC) mein aggregate** karke b
 5. **Engineers ke saath build:** "kaise" unka, "kya aur kyun" tumhara.
 6. **Release aur measure:** beta, feature flags, **goal ke khilaf metrics**, phir iterate.
 
-**Candidate ne kya kaha:** founders ke saath plan, prioritization list, scoring method, tracker mein tickets, engineers end-to-end ownership ke saath apna kaam chunte hain, aur woh technical background ki wajah se architecture mein bhi madad karta hai. Achha.
+**Farq / kya jodna hai:** Process achha tha; bas discovery (user interviews/data), non-goals, aur release ke baad metrics measure karke iterate karne ka step jodna chahiye.
 
 ### Cross Question 2: "Achha PRD kaisa hota hai? Kya chhodte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki PRD batata hai "kya banana hai aur kya chhodna hai" aur phases mein grow hota hai (baad mein maana ki zyada formal PRDs nahi likhe the).
 
 **Ek strong answer:**
 - **Andar:** problem aur kiski hai, **goals aur success metrics**, **scope aur non-goals**, user flows, **acceptance criteria** ke saath requirements, dependencies, risks, rollout plan, open questions.
 - **Bahar:** implementation details (team chunti hai), lambe solution essays, bina owner ke nice-to-haves.
 - **Sabse achhe PRDs batate hain kya nahi banaoge.**
 
-Candidate ne kaha PRD "kya banana hai aur kya chhodna hai" hai, aur woh **phases** mein banta hai (ek basic alerting feature jo derh saal mein badha). Sahi. **Success metric aur non-goals explicitly jodo.** Baad mein usne maana ki usne zyada formal PRDs nahi likhe the. **Honest raho, lekin baat karne ke liye ek example PRD taiyaar rakho.**
+**Farq / kya jodna hai:** Non-goals ka point sahi tha; success metrics, acceptance criteria aur ek concrete PRD example taiyaar rakhna chahiye.
 
 ### Cross Question 3: "Ek mushkil prioritization decision?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki clients ko galat alerts milne aur trust/revenue risk par unhone features ki jagah client-reported bugs aur reliability ko prioritize kiya (~40% feature kaam aur baaki bugs/reliability).
 
 **Ek strong answer (structure: situation, options, criteria, decision, result):**
 - **Situation:** financial data use karne wale clients ne **galat alerts** report kiye, aur **kuch ne contracts khatam kiye**.
@@ -116,9 +128,11 @@ Candidate ne kaha PRD "kya banana hai aur kya chhodna hai" hai, aur woh **phases
 - **Decision:** sprint **lagbhag 40 percent feature kaam** (bade items specs ke roop mein) aur **baaki client-reported bugs aur reliability ke liye reserved**.
 - **Result:** ek number do (kam escalations, har 15 din mein bug rate hafte ki jagah).
 
-Candidate ka jawab isse match karta tha. **Metric aur kis par "nahi" kaha woh jodo.**
+**Farq / kya jodna hai:** Decision aur criteria strong the; bas end mein ek concrete metric (jaise escalations kitne kam hue) aur kis cheez par "nahi" kaha woh jodna chahiye.
 
 ### Cross Question 4: "AI output sahi hai ya nahi kaise assess karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh outputs ko khule internet ki jagah apne stored data se ground karte hain aur har summary/insight par direct source citations dikhate hain.
 
 **Yeh asal mein kya poochta hai:** "Bharosa kam kiye bina AI ship kaise karte ho?"
 
@@ -129,9 +143,11 @@ Candidate ka jawab isse match karta tha. **Metric aur kis par "nahi" kaha woh jo
 4. **Guardrails aur thresholds:** alert uthane se pehle minimum data volume, confidence indicators, critical cases ke liye human review.
 5. **Monitoring:** alert rate, user feedback ("kya yeh kaam ka tha?"), error reports, aur **rollback**.
 
-Candidate ne kaha: **outputs maujooda data se bandhe, aur seedhe citations**. Achha, lekin interviewer ne dabaya ("jab test kar rahe ho to kaise check karte ho ki matlab banta hai?"), aur jawab ko **evaluation set aur pre-release checks** chahiye the. **Unhe taiyaar karo.**
+**Farq / kya jodna hai:** Grounding aur citations sahi core the; interviewer ke "test karte waqt kaise check karte ho?" par pre-release evaluation set, thresholds, monitoring aur rollback jodna chahiye.
 
 ### Cross Question 5: "Apne product kaam mein AI kaise use karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne spec-driven design ("grill me" aur "to issues" skills), PRD drafting aur user research synthesis mein AI use karna bataya.
 
 **Ek strong answer:** fayde ke saath specific uses:
 - **Spec-driven development:** idea ko **"grill me" style questioning skill** se spec mein badlo jo pehle saare sawal poochta hai, phir spec ko **independent tasks** mein todo jo koi bhi utha sake.
@@ -140,7 +156,7 @@ Candidate ne kaha: **outputs maujooda data se bandhe, aur seedhe citations**. Ac
 - User stories, ticket descriptions ke tracker upkeep ke liye **agents**.
 - **Batao kahan use nahi karte:** final decisions, priorities, aur review ke bina customer-facing kuch bhi.
 
-Candidate ne pehle teen diye. **Achha, concrete.**
+**Farq / kya jodna hai:** Concrete aur achha jawab tha; bas yeh ek line jodna ki final priorities aur customer-facing decisions par AI use nahi karte.
 
 ---
 

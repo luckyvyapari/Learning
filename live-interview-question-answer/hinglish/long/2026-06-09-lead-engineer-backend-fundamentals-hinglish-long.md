@@ -46,6 +46,8 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 
 ### Cross Question 1: "Kaun se alerts kis user ko bhejne hain yeh kaise tay karte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne teen baar alag shabdon mein bataya ki default alerts common hain ("hum bas phenk dete hain"), aur dashboard har 15 minute poll karta hai jahan JWT se user-specific rules filter hote hain (push notification nahi).
+
 **Yeh asal mein kya poochta hai:** "Kya yeh alert system hai jo push karta hai, ya page jo dikhata hai? Alerts har user tak kaise pahunchte hain?" Interviewer ne yeh chaar baar alag shabdon mein poochha, kyunki pehle jawab nahi lage.
 
 **Asli design (candidate ka matlab):**
@@ -63,13 +65,15 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - **Kamzori** batao: polling 15 minute tak late hoti hai aur calls waste karti hai. Improvements: **ETag** bhejo (kuch nahi badla to `304 Not Modified`), pushes ke liye **Server-Sent Events** use karo, ya **pre-market email ko queue se** bhejo.
 - Agar interviewer "jab X ho to mujhe batao" chahta hai, to **har data update par evaluate hone wali rules table** describe karo (doosri guide dekho).
 
-**Candidate ne kya kaha:** "Default alerts common hain, hum bas phenk dete hain; user API pull karti hai aur JWT se user-specific bhi sambhalti hai." Sahi lekin alag shabdon mein teen baar dohraya. Pehli koshish mein do-tarah wali summary se shuru karo.
+**Farq / kya jodna hai:** Pehli koshish mein hi do-tarah ki summary ("general shared aur personal filtered") se shuru karna chahiye tha, aur polling ki jagah ETag / SSE / pre-market email queue jodne ki baat bolni chahiye thi.
 
 ---
 
 ## Part 2: Fundamentals
 
 ### Cross Question 2: "Lambda ke nuksan kya hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne lambe tasks aur stateless nature sahi bataye, lekin yeh keh diya ki "cron ke liye alag virtual machine honi chahiye" (jo galat hai).
 
 **Yeh asal mein kya poochta hai:** "Kya tum jaante ho serverless kahan dukhta hai?"
 
@@ -84,9 +88,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - **Lambe chalne wale connections nahi** (WebSockets ko extra services chahiye).
 - **Scheduled kaam:** Lambda schedule par chal sakta hai (EventBridge), isliye "cron ko VM chahiye" **bilkul sahi nahi**. 15 minute se lamba chalne wala ya state chahne wala cron problem hai.
 
-**Candidate ne kya kaha:** lambe tasks, stateless, "cron alag virtual machine honi chahiye". Pehle do sahi hain. Cron wala statement galat hai. Lambda schedule par chal sakta hai. Limit 15 minute aur state hai.
+**Farq / kya jodna hai:** Cron wala statement galat tha — EventBridge Lambda ko schedule par trigger kar sakta hai (limit 15 min aur state na hona hai); saath hi DB connection exhaustion (RDS Proxy) aur steady high load cost jodo.
 
 ### Cross Question 3: "Cold start kya hai? Kaise bachte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne keep-warm ping solution bataya aur use khud "hacky" kaha, lekin yeh bhi bola ki Lambda lagbhag 15 minute baad band ho jaata hai (max run time se confuse hokar).
 
 **Yeh asal mein kya poochta hai:** "Cause aur sahi fix jaano."
 
@@ -101,9 +107,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
   5. Hot path ko **containers** mein le jao.
 - **Pay-as-you-go point (interviewer ka follow-up):** har kuch minute ping ki cost lagbhag kuch nahi, isliye cost ka fayda nahi jaata. Provisioned concurrency idle rehte hue bhi paisa leti hai.
 
-**Candidate ne kya kaha:** ping solution, ise "hacky" bola. Honest, aur pehle jawab ke roop mein sahi. Provisioned concurrency jodo.
+**Farq / kya jodna hai:** Idle time fixed 15 min nahi hota (15 min max run time hai); aur ping sirf ek copy warm rakhta hai, isliye burst ke liye **provisioned concurrency** aur cache-only hot path jodna chahiye.
 
 ### Cross Question 4: "Lambda mein concurrency jaante ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha "Concurrency samajhta hoon lekin Lambda ke terms mein nahi", aur topic aage badh gaya.
 
 **Yeh asal mein kya poochta hai:** "Kya tum jaante ho Lambda scale kaise hota hai?"
 
@@ -116,9 +124,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - Zaroori capacity ka andaza: **requests per second x seconds mein average duration**. Example: 50 requests a second x 0.5 s = **25 concurrent**.
 - Limits hit hone par calls **throttle** hoti hain aur retry.
 
-**Candidate ne kya kaha:** "Concurrency samajhta hoon lekin Lambda ke terms mein nahi." Yeh gap hai. Upar ka formula aur do types achhe jawab ke liye kaafi hain.
+**Farq / kya jodna hai:** Parallel copies ki sankhya = `rate x duration`, **reserved concurrency** (guarantee + cap) aur **provisioned concurrency** (pre-warmed) — yeh teen points bolne chahiye the.
 
 ### Cross Question 5: "MySQL (SQL) aur NoSQL mein kaise chunte ho? Side effects kya hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne structured vs unstructured, SQL mein horizontal scaling aur joins mushkil, aur NoSQL mein independent documents bataye, lekin NoSQL scale kaise hota hai poochhne par ruk gaya ("joining ke baare mein pakka nahi").
 
 **Yeh asal mein kya poochta hai:** "Slogans se nahi, access pattern aur consistency zaroorat se chuno."
 
@@ -138,9 +148,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - **SQL ke side effects:** horizontal write scaling mushkil. Schema changes ko migrations chahiye.
 - **Default advice:** Postgres se shuru karo. Jab specific zaroorat aaye (bahut high write rate, key-based access, flexible documents) tab NoSQL jodo.
 
-**Candidate ne kya kaha:** structured vs unstructured, SQL mein instances ke across horizontal scaling aur joins mushkil, NoSQL mein independent documents aur aasaan scaling. Sahi idea, lekin jab poochha NoSQL scale kaise hota hai to ruk gaya ("joining ke baare mein pakka nahi"). Jawab hai: **yeh data ko key se nodes mein partition karta hai, aur related data ek saath store karke joins se bachta hai.**
+**Farq / kya jodna hai:** "Structured vs unstructured" se aage badhkar queries, ACID transactions aur scale par decide karna bolo, aur NoSQL nodes mein key se partition + denormalization se joins avoid karta hai yeh samjhao.
 
 ### Cross Question 6: "Partitioning vs sharding."
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki partitioning rows todta hai aur sharding "column wise" hota hai, saath mein user ID ya geography se shard karne ki baat ki (dono ko mix kar diya).
 
 **Yeh asal mein kya poochta hai:** "Kya tum asli farq jaante ho?"
 
@@ -153,9 +165,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - **Sharding ki costs:** shard key savdhani se chuno (kharab key ek **hot shard** banati hai), cross-shard queries aur joins mushkil, shards ke across transactions mushkil, re-sharding dardnaak.
 - **Aasaan line:** "Partitioning table todta hai. Sharding database ko servers mein todta hai."
 
-**Candidate ne kya kaha:** partitioning = rows todna, sharding = "column wise", plus "user id ya geography se shard karte ho". Yeh **dono ko mix** karta hai: sharding column-wise **nahi** hai. Yeh servers ke across horizontal hai. Upar ka one-line version bolo.
+**Farq / kya jodna hai:** Sharding column-wise nahi hota — dono horizontal (rows) hain; saaf line bolo: "Partitioning ek table ko server ke andar todta hai, sharding data ko multiple servers par shard key se baantta hai."
 
 ### Cross Question 7: "Failover database design karo."
+
+**Candidate ne kya jawab diya:** Candidate ne primary aur replicas, primary par writes, replicas se reads, eventual consistency aur primary fail hone par replica promote karna bataya.
 
 **Yeh asal mein kya poochta hai:** "Main database mar jaaye to system kaam karta rehta hai kaise?"
 
@@ -171,9 +185,11 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 7. **Test karo:** failover drills chalao. Kabhi test na hua failover andaza hai.
 8. Failover ke baad **naya standby banao** taaki phir se protected raho.
 
-**Candidate ne kya kaha:** primary aur replicas, primary par writes, replicas se reads, eventual consistency, primary fail ho to replica promote. Achha base. Missing: detection aur promotion mechanics, synchronous vs asynchronous, split brain, RPO aur RTO.
+**Farq / kya jodna hai:** Base design achha tha; health-check detection aur promotion mechanics, sync vs async replication, split-brain fencing, aur RPO/RTO numbers jodna chahiye.
 
 ### Cross Question 8: "CAP theorem kya hai? MongoDB kahan aata hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne CAP ko "koi bhi distributed system ek samay mein sirf do rakh sakta hai" bataya, MongoDB ko AP (eventual consistency + BASE) kaha, aur replica-set topology par "pakka nahi" bola.
 
 **Yeh asal mein kya poochta hai:** "Kya tum CAP ko precisely bol sakte ho aur asli database par laagu kar sakte ho?"
 
@@ -188,7 +204,7 @@ Candidate ne pehle jawab mein yeh achhe se kiya, **pehle aur baad ke numbers (30
 - **Ek aur naam jaanne layak:** **PACELC** jodta hai "warna, jab partition nahi, latency vs consistency".
 - **ACID vs BASE:** ACID = Atomicity, Consistency, Isolation, Durability (strict, SQL). BASE = Basically Available, Soft state, Eventually consistent (relaxed, kai NoSQL). Candidate ne dono ka zikr kiya.
 
-**Candidate ne kya kaha:** teen letters, "koi bhi distributed system ek samay mein sirf do rakh sakta hai", phir MongoDB ko **AP** with eventual consistency aur BASE bataya. Jab poochha ki yeh **kaise** partitioned hai (replica set topology), bola pakka nahi. Do galtiyan: "pick two" line, aur MongoDB ki placement (default CP). Follow-up ka jawab: replica set mein ek primary aur secondaries hote hain, writes primary par jaate hain, elections ko majority chahiye.
+**Farq / kya jodna hai:** Do galtiyan thin: (1) CAP "pick two" nahi balki partition ke dauran C vs A choice hai; (2) MongoDB default **CP** hai (primary majority se katne par writes rukte hain).
 
 ---
 

@@ -57,3 +57,18 @@ Fixed stock universe, sources ingest, ML sentiment, Elasticsearch mein numbers, 
 - Jahan exactness chahiye wahan AI.
 - Bahut jaldi microservices.
 - Bina licence ka data feed.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Sabse badi latency? | Aggregation query fix, parallel chunking aur cron + 15-min Redis TTL se ~1.5s bataya | N+1/cache-aside patterns ka naam aur "updated at" freshness trade-off jodo |
+| 2. Cache mein race conditions? | Kaha "flow kaafi linear hai, koi race condition nahi aati" | Cache stampede, torn updates (versioned key swap), per-user keys aur fallback jodo |
+| 3. Alerts mein AI kyun nahi? | Saaf kaha galat signal se galat investment ho sakta hai, isliye deterministic rule book hai | Bilkul sahi; AI sirf alag research assistant mein rakhne ka decision strong tha |
+| 4. Per-user thresholds? | Shared numbers DB mein rakhkar user config ke hisaab se signal compute karna bataya | Cache keys mein user aur config version shamil karne ka point jodo |
+| 5. Data source licence? | Provider badalne ke baad valid key aur commercial licence hone ki baat ki | Vendor ko adapter ke peeche rakhne aur storage terms verify karne ka point jodo |
+| 6. Lambda kyun? | Server cost/maintenance bachane aur independent ~30s jobs ke liye Lambda bataya | 15-min limit, cold starts aur DB connection pooling trade-offs bhi bolo |
+| 7. Lambda par cron? | Galat kaha ki "cron Lambda mein nahi chal sakta" | EventBridge scheduler Lambda trigger kar sakta hai; bas persistent process nahi rehta |
+| 8. Monolith ya microservices? | Monolith-first, latency/DB bottlenecks par extract aur auth microservice bataya | Distributed debugging aur data consistency ke early-split risks bhi jodo |
+| 9. Non-technical wajahen? | Team size aur operational load ka zikr kiya | Business model, compliance isolation, time-to-market aur hiring bhi jodo |
+| 10. Product story? | Alerts-first dashboard aur ~10k docs ke liye multi-agent summariser prototype bataya | Before/after numbers (jaise 20 min se 2 min aur adoption) jodna baaki tha |

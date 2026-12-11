@@ -56,3 +56,17 @@ B2B enterprise, **on-prem aur private cloud installs**, infrastructure as code, 
 - General alerts har user ke liye compute karna.
 - Peak traffic par expire hone wala cache.
 - Bina pause ke lamba monologue.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Size karo | 500 users, 30-300 calls/day bataye par `100 * 4 * 24` ko galti se 960 alerts/day bola | Arithmetic check karo (9,600/day) aur low-traffic spiky nature highlight karo |
+| 2. CAP? | Bola "partition tolerance nahi chahiye kyunki clients US mein hain" | Partition tolerance network split ke liye hai; alerts = AP, billing = CP bolo |
+| 3. Lambda vs ECS vs EC2? | Chhoti team aur no-server-management ke liye Lambda chuna, ECS next step kaha | Steady load cost, DB connection pooling aur on-prem portability points jodo |
+| 4. Cold start? | Health endpoint ping karne wala keep-warm cron aur partial cache bataya | Ping hack hai (burst par fail); provisioned concurrency aur cache-only hot path bolo |
+| 5. 500 users, 5 PM delivery? | Pehle sawal misread kiya, phir sequential Node cron worker bataya (queue planned) | Queue-based fan-out (batches, parallel workers, rate limit, DLQ, idempotency) bolo |
+| 6. Runtime vs pre-computed? | 15-min TTL + write-through cache, general cached aur personal on-demand bataya | Stampede lock (single-flight) aur filter-not-recompute point jodo |
+| 7. Lambda timeouts? | 20-30s timeouts ko pagination, single ES aggregation aur Redis cache se fix bataya | Long-term async (`202` + job ID) aur external price API timeouts jodo |
+| 8. "Price X hit kare to alert do" | Saaf kaha trading nahi sirf notify; vendor rules ya webhook ka planned idea diya | `(ticker, operator, threshold)` index par evaluate-on-price-update + cooldown jodo |
+| 9. Single points of failure? | Redis, Postgres, Lambda scaling aur cron crash ginaye | Pre-market deadline heartbeat alert, Multi-AZ aur RDS Proxy jodo |

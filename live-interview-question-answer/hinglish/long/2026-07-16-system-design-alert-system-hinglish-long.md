@@ -103,6 +103,8 @@ POST /v1/rules                              -> save a rule to be watched (future
 
 ### Cross Question 1: "Kitne users, kitni requests? Size karo."
 
+**Candidate ne kya jawab diya:** Candidate ne 500 users aur 30 se 300 calls/day + har 15 min cron bataya, lekin 100 stocks x 4 runs/hr x 24 hrs ko galti se 960 alerts/day calculate kiya (asli 9,600 hai).
+
 **Yeh asal mein kya poochta hai:** "Kya tumhare numbers tikte hain?"
 
 **Ek strong answer:**
@@ -116,11 +118,11 @@ POST /v1/rules                              -> save a rule to be watched (future
 | Stocks | har run mein 100 = **din mein 9,600 alert rows** (saal mein lagbhag 3.5 million) |
 | Per user personal alerts | sirf custom rules wale pro users ke liye |
 
-**Candidate ne kya kaha:** 500 users, 30 se 300 calls, har 15 minute cron. Phir usne alerts "ghante mein 400, din mein 960" compute kiye. **Yeh galat hai:** 100 stocks x 4 runs x 24 ghante = **9,600**, 960 nahi. Hamesha arithmetic zor se dobara check karo. Chhoti slip hai, lekin interviewers dekhte hain.
-
-**Bolne wala conclusion:** yeh **kam-traffic, spiky** system hai (market open par spike). Ek Postgres aur cache sambhal lete hain. Challenge **correctness aur timing** hai, volume nahi.
+**Farq / kya jodna hai:** Scale estimate sahi direction mein tha, lekin arithmetic slip (960 vs 9,600) avoid karna chahiye aur saaf bolna chahiye ki yeh low-traffic spiky system hai jahan volume se zyada correctness/timing matter karti hai.
 
 ### Cross Question 2: "CAP theorem. Tumne kya chuna?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki "partition tolerance ki zaroorat nahi thi kyunki hamare clients US mein hain."
 
 **Yeh asal mein kya poochta hai:** "Kya tum CAP samajhte ho, ya sirf words?"
 
@@ -132,9 +134,11 @@ POST /v1/rules                              -> save a rule to be watched (future
 - **Billing, plan limits aur user data** ke liye: **consistency** chuno.
 - **Single region aur single primary database** ke saath tum replicas ke beech partitions se asal mein exposed nahi ho, isliye CAP kam matter karta hai. Yeh saaf bolo.
 
-**Candidate ne kya kaha:** "Partition tolerance ki zaroorat nahi thi kyunki hamare clients US mein hain." Yeh aam galti hai. Partition tolerance users kahan hain uske baare mein nahi hai; yeh tumhare apne components ke beech network fail hone ke baare mein hai. Ise upar jaisa theek karo.
+**Farq / kya jodna hai:** Partition tolerance users ki location se nahi balki components ke beech network split se hota hai; alerts ke liye availability (eventual consistency) aur billing/plans ke liye consistency chunna bolna chahiye.
 
 ### Cross Question 3: "Lambda kyun, EC2 ya ECS kyun nahi?"
+
+**Candidate ne kya jawab diya:** Candidate ne chhoti team aur servers manage na karne ki wajah se Lambda chuna bataya, aur kaha ki aage ke liye ECS achha agla kadam lagta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum serverless ko justify kar sakte ho, aur jaante ho kahan dard hota hai?"
 
@@ -154,9 +158,11 @@ POST /v1/rules                              -> save a rule to be watched (future
 - **Containers (ECS/Fargate) par jaane ke kaaran:** steady load, 15-minute limit ke kareeb jobs, database ke liye connection pools ki zaroorat (Lambda kai connections kholta hai, isliye **RDS Proxy** use karo), aur **on-prem chahne wale customers** (is interviewer ki company customer ke cloud mein install karti hai, jahan sirf-AWS Lambda travel nahi karta).
 - Bolo: "Spiky, independent tasks ke liye Lambda. Steady load ya portability matter karne par core API ke liye containers."
 
-**Candidate ne kya kaha:** chhoti team, servers manage nahi karne, ECS achha agla kadam lagta hai. Theek. Portability aur scale par cost ke points jodo.
+**Farq / kya jodna hai:** Chhoti team aur ops bachane ki wajah sahi thi; bas containers (ECS) par jaane ke points — steady load par cost, DB connection pooling aur on-prem portability — jodne chahiye.
 
 ### Cross Question 4: "Cold starts. Kya users ko lag mehsoos nahi hota?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki cold start fix karne ke liye unhone health endpoint ko ping karne wala keep-warm cron lagaya aur kuch paths ko cache se serve kiya.
 
 **Yeh asal mein kya poochta hai:** "Kya tum sahi fixes jaante ho?"
 
@@ -167,7 +173,11 @@ POST /v1/rules                              -> save a rule to be watched (future
 4. **Hot path par Lambda call hi mat karo:** **cache** (Redis) ya database se serve karo aur Lambda sirf use **bharne** ke liye chalao. Candidate ne ise aanshik roop mein kiya.
 5. **Hot API ko container service mein move karo.**
 
+**Farq / kya jodna hai:** Keep-warm ping sirf ek copy warm rakhta hai (burst par fail hota hai); user-facing functions ke liye **provisioned concurrency** aur hot path se Lambda hatakar cache se serve karna bolo.
+
 ### Cross Question 5: "500 users, 5 PM cron alerts ek ek karke bhejta hai. Lag dikhta hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne pehle sawal galat samjha (general alerts vs personal), phir kaha ki cron Node server par sequential worker mein emails bhejta hai aur "urgent ho to event queue use karunga".
 
 **Yeh asal mein kya poochta hai:** "Bina slow loop ke bahut saari notifications reliably kaise bhejoge?" (Yeh interview ka main design sawal hai. Candidate ne pehle sawal galat samjha.)
 
@@ -187,9 +197,11 @@ POST /v1/rules                              -> save a rule to be watched (future
 
 Numbers: 500 users x 1 email = 500 messages. 20 per second par yeh 25 second hai. 200 ms har send wala ek loop 100 second leta aur, bura, **bina restart point ke beech mein crash** hota. Queue ise restartable banati hai.
 
-**Candidate ne kya kaha:** cron Node server par chalta hai, shaam 6 baje ek sequential worker mein emails bhejta hai, "urgent ho to event queue use karunga", aur email service planned hai. Sahi disha. Pehle memory issue se hua crash hi wajah hai ki queue behtar hai: restart hua worker shuru se nahi balki queue se aage chalta hai.
+**Farq / kya jodna hai:** Sequential loop memory crash par restart nahi ho sakta; queue-based fan-out (batches, parallel workers, rate limit, retries + DLQ, `deliveries` idempotency table aur deadline alert) bolna chahiye.
 
 ### Cross Question 6: "Runtime alerts vs pre-computed alerts. Lambda kab chalta hai?"
+
+**Candidate ne kya jawab diya:** Candidate ne 15-minute TTL aur write-through ke saath Redis cache, general alerts pre-computed, personal alerts request par, aur purani dates ke liye 3-4 second Lambda run bataya.
 
 **Yeh asal mein kya poochta hai:** "Kya pehle se compute hota hai, kya request par, aur latencies kya hain?"
 
@@ -207,9 +219,11 @@ Numbers: 500 users x 1 email = 500 messages. 20 per second par yeh 25 second hai
 - **Schedule se aligned TTL:** 15-minute TTL 15-minute job se match karta hai, lekin agar TTL aur job drift karein to users khali cache dekhte hain. Behtar: job compute karne ke baad **naya value cache mein likhe** (job se write-through) aur TTL 15 minute se thoda lamba safety net ho.
 - **Stampede:** jab key expire ho aur 500 users 9:30 par app kholein, sab Lambda call karte hain. **Lock (single flight)** use karo ya expiry se pehle refresh karo.
 
-**Candidate ne kya kaha:** 15-minute TTL aur write-through ke saath cache, general alerts cached, personal request par compute, purani dates ke liye 3 se 4 second. Samajhdaar. Stampede protection aur filter-not-recompute point jodo.
+**Farq / kya jodna hai:** Cache aur pre-computation breakdown sahi tha; bas cache stampede lock (single-flight) aur yeh ki custom rules stored general data par filter hain (poora recompute nahi), jodna chahiye.
 
 ### Cross Question 7: "Lambda timeouts aur slow responses. Kaise fix kiye?"
+
+**Candidate ne kya jawab diya:** Candidate ne 20-30 second Lambda timeouts ko pehle pagination (10 stocks per page), phir Elasticsearch single aggregation query aur Redis cache se fix karna bataya (baad mein merge logic server par move kiya).
 
 **Yeh asal mein kya poochta hai:** "Optimization story numbers ke saath chalo."
 
@@ -226,7 +240,11 @@ Numbers: 500 users x 1 email = 500 messages. 20 per second par yeh 25 second hai
 
 Saath mein: **har external call par timeout lagao** (price API) aur vendor se fetch kiya **price data cache** karo taaki har alert ke liye call na karna pade.
 
+**Farq / kya jodna hai:** Optimization steps aur numbers achhe the; lambe jobs ke liye async (`202 Accepted` + job ID + queue/Step Functions) aur external price API timeouts jodna chahiye.
+
 ### Cross Question 8: "User chahta hai: price level par pahunche to alert do (ya becho). Support karte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne saaf kaha ki woh broker/trading platform nahi hain balki sirf inform karte hain; future ke liye condition ke saath user alert store karne aur price vendor ke rule/webhook use karne ka idea diya.
 
 **Yeh asal mein kya poochta hai:** "Kya tum **watch** system (lookup ka ulta) design kar sakte ho?"
 
@@ -243,9 +261,11 @@ Saath mein: **har external call par timeout lagao** (price API) aur vendor se fe
 - **Scale soch:** har ticker ke rules kam hain. Index check ko sasta banata hai. Agar rules millions tak badhein to **har ticker ki in-memory sorted list** rakho.
 - Dedupe, quiet hours, aur har user ke rules ki sankhya par limits.
 
-**Candidate ne kya kaha:** "Broker app yahi karta hai. Hum sirf inform karte hain. Planned: condition ke saath user alert store karo, ya to price vendor par rule banao ya webhook use karo." Sahi aur honest. Upar ka evaluation detail ise poora jawab banata hai.
+**Farq / kya jodna hai:** Scope ("sirf notify, trade nahi") bilkul sahi tha; bas `(ticker, operator, threshold)` index par evaluate-on-price-update aur cooldown/dedupe mechanism jodo.
 
 ### Cross Question 9: "Single points of failure."
+
+**Candidate ne kya jawab diya:** Candidate ne Redis, Postgres, Lambda scaling aur cron crash ke single points of failure aur unke fallbacks ginaye.
 
 **Yeh asal mein kya poochta hai:** "Har box se guzaro."
 
@@ -260,7 +280,7 @@ Saath mein: **har external call par timeout lagao** (price API) aur vendor se fe
 | Cron job | Crash (memory) | Managed scheduled task ke roop mein chalao, jobs **resumable aur idempotent** banao, deadline tak khatam na ho to alert |
 | Price API | Slow ya down | Timeout, aakhri achha price cache, "data delayed" dikhao |
 
-Candidate ne Redis, Postgres, Lambda scaling aur cron crash ka naam liya. Achha. **Deadline monitoring** jodo (heartbeat jo 8:15 par kisi ko page kare agar pre-market job done nahi).
+**Farq / kya jodna hai:** Core SPOFs sahi pakde; bas pre-market job ke liye deadline monitoring/heartbeat alert (jaise 8:15 AM tak na ho to page kare) aur Multi-AZ/RDS Proxy jodo.
 
 ---
 

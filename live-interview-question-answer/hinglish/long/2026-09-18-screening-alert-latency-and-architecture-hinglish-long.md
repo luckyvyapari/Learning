@@ -47,6 +47,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question: "Sabse badi latency kahan thi, aur kaise theek ki?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki har stock ke liye alag query aur pricing API call se latency aati thi, jisse aggregation pipeline fix karke, parallel pages mein chunk karke, aur cron + 15-minute TTL Redis cache se ~1.5 second tak laya gaya.
+
 **Ek strong answer (teen fixes order mein, numbers ke saath):**
 
 | Step | Problem | Fix | Asar |
@@ -55,32 +57,40 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 | 2 | Ek request mein 100 stocks bhaari hai | List ko **chunk** karo (jaise lagbhag 33 ke 3 pages), **chunks parallel** chalao, har ek ke wapas aate hi front end render kare | Kam tail latency, partial results jaldi |
 | 3 | Abhi bhi request time par compute hota hai | **Schedule par precompute** (har 15 minute), **Redis** mein **15-minute TTL** ke saath store, naya taiyaar hote hi purana replace | Har request lagbhag **1.5 second** |
 
-**Candidate ne kya kaha:** bilkul yahi (aggregation pipeline fix, parallel pages mein chunking, cron plus 15-minute TTL wala Redis). Achha, concrete aur measurable.
-
-**Jodo:** **pattern ke naam** bolo (N+1, batching, pagination, precompute, cache-aside) aur **trade-off**: data 15 minute tak purana ho sakta hai, isliye screen **"updated at"** dikhati hai.
+**Farq / kya jodna hai:** Fixes aur numbers achhe the; bas pattern ke naam (N+1, batching, pagination, precompute, cache-aside) aur freshness trade-off ("updated at" timestamp) bolna chahiye tha.
 
 ### Cross Question: "15-minute TTL wala Redis. Koi race conditions?"
 
+**Candidate ne kya jawab diya:** Candidate ne kaha ki is scale par koi race condition nahi aati kyunki flow "kaafi linear hai", aur per-user configuration ke liye alag worker data pull karta hai.
+
 **Yeh asal mein kya poochta hai:** "Kya tum jaante ho cache mein kya galat ho sakta hai?"
 
-**Candidate ne kaha** nahi, "yeh kaafi linear hai". Yeh kamzor jagah hai. Strong answer asli cases ginata hai:
+**Ek strong answer:** asli cases ginata hai:
 - **Stampede:** key expire hoti hai aur kai requests ek saath use rebuild karti hain. Fix: **expiry se pehle refresh** (cron pehle se madad karta hai), jitter, **lock taaki ek request rebuild kare**, refresh ke dauran **stale serve**.
 - **Torn update:** refresh keys ek ek karke likhta hai, to user ko aadha purana aur aadha naya data dikhta hai. Fix: **naya versioned key likho, phir pointer switch karo** (atomic swap).
 - **Shared key mein per-user data:** personal results ko kabhi shared cache key mein mat daalo, ya key mein **user aur config version shamil karo**.
 - **Source failure:** refresh fail ho to **last good copy** serve karte raho aur alert karo.
 - **Ek saath do refresh jobs:** **lock** use karo ya ek hi scheduler chalao.
 
+**Farq / kya jodna hai:** "Koi race condition nahi" bolna kamzor tha; cache stampede, torn updates (versioned key swap), per-user key isolation aur failed-refresh fallback ginana chahiye.
+
 ### Cross Question: "Kya tum us price source ko commercially use kar sakte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki pichhla agreement khatam hone ke baad unhone provider badal diya tha aur ab unke paas valid API key aur commercial licence hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum licensing aur vendor risk ke baare mein sochte ho?"
 
-Candidate ne pichhla agreement khatam hone ke baad provider badla tha, aur bola ki key aur licence hai. Strong answer: **terms check karo** (kai free public price feeds sirf personal use ke liye hote hain), paid product ke liye **licensed vendor** pasand karo, data ko **ek adapter** ke peeche rakho taaki vendor badla ja sake (jaise unhone kiya), aur **jo store karne ki ijazat hai wahi store karo**.
+Strong answer: **terms check karo** (kai free public price feeds sirf personal use ke liye hote hain), paid product ke liye **licensed vendor** pasand karo, data ko **ek adapter** ke peeche rakho taaki vendor badla ja sake (jaise unhone kiya), aur **jo store karne ki ijazat hai wahi store karo**.
+
+**Farq / kya jodna hai:** Provider swap karne ka example achha tha; adapter layer ke peeche vendor rakhne aur storage/redistribution rights check karne ki baat aur saaf jodni chahiye.
 
 ---
 
 ## Part 2: Lambda ka choice
 
 ### Cross Question: "Lambda kyun? Sab kuch ke liye kyun nahi? Lambda par cron kyun nahi?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki server cost aur maintenance se bachne ke liye aur independent tasks ke liye Lambda use kiya (~30s job), lekin yeh bhi keh diya ki "cron Lambda mein nahi chal sakta".
 
 **Ek strong answer:**
 - **Yahan Lambda kyun:** servers manage nahi karne, **auto scale**, use ke hisaab se payment, AWS SAM jaise framework se aasaan deploy, **independent, event-style jobs** ke liye achha (data fetch, chart banana, alerts compute).
@@ -94,11 +104,15 @@ Candidate ne pichhla agreement khatam hone ke baad provider badla tha, aur bola 
 
 (Alert-system aur backend-fundamentals guides mein Lambda ki lambi chaarcha bhi dekho.)
 
+**Farq / kya jodna hai:** "Cron Lambda mein nahi chal sakta" kehna galat tha — EventBridge scheduler Lambda ko trigger kar sakta hai; bas Lambda mein persistent process nahi rehta aur 15-minute limit hoti hai.
+
 ---
 
 ## Part 3: Monolith, microservices ya SOA?
 
 ### Cross Question: "Shuru se banate hue kaise decide karte ho? Koi non-technical wajahen?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki pehle monolith se shuru karte hain, latency ya DB load dikhne par extract karte hain (auth pehle se microservice aur Lambda functions alag), aur team size bhi matter karta hai.
 
 **Ek strong answer:**
 1. Jab team chhoti ho, requirements tezi se badalti hon aur traffic kam ho tab **modular monolith se shuru** karo. Ek deploy, simple debugging, simple transactions.
@@ -110,7 +124,7 @@ Candidate ne pichhla agreement khatam hone ke baad provider badla tha, aur bola 
    - **Hiring:** aisa stack jo log seekh sakein.
 4. **Bahut jaldi microservices ke khatre ke nishaan:** distributed debugging, network failures, data consistency, product se zyada infrastructure.
 
-**Candidate ne kya kaha:** pehle monolith, dekhi gayi latency ya database issues par extract, team size matter karta hai, authentication pehle se microservice, Lambda functions alag. Solid.
+**Farq / kya jodna hai:** Monolith-first aur team-size logic bilkul solid tha; business model, compliance/isolation aur hiring/skillset jaise non-technical factors bhi ek line mein jodne chahiye.
 
 ---
 

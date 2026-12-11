@@ -50,3 +50,17 @@ Problem, numbers, design, mushkil aur fix (pagination aur ek aggregation se **30
 - Cold start "15 minute baad".
 - Fencing aur test ke bina failover plan.
 - "Pakka nahi" kehkar ruk jaana.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Lambda ke nuksan? | Lambe tasks aur stateless sahi bataye par "cron ko VM chahiye" kaha | EventBridge Lambda trigger kar sakta hai; 15-min limit, DB pool aur steady cost jodo |
+| 2. Cold start? | Keep-warm ping ("hacky") bataya aur kaha Lambda 15 min baad band hota hai | 15 min max run time hai, idle time nahi; provisioned concurrency aur cache-only path bolo |
+| 3. Lambda concurrency? | Bola "concurrency samajhta hoon par Lambda ke terms mein nahi" | Formula (`rate x duration`), reserved concurrency aur provisioned concurrency bolo |
+| 4. SQL ya NoSQL? | Structured vs unstructured, SQL joins/scaling mushkil aur NoSQL independent docs bataya | Queries, ACID transactions aur scale par decide karna bolo |
+| 5. NoSQL joins ke bina scale kaise? | Poochhne par ruk gaya ("joining ke baare mein pakka nahi") | Key se nodes mein partition + related data embed/denormalize karna bolo |
+| 6. Partitioning vs sharding? | Partitioning = rows aur sharding = "column wise" bolkar mix kar diya | Partitioning table todta hai (1 server), sharding servers par rows key se baantta hai |
+| 7. Failover database? | Primary + replicas, eventual consistency aur replica promotion bataya | Health-check detection, sync vs async, split-brain fencing aur RPO/RTO jodo |
+| 8. CAP? | Bola "distributed system ek samay mein sirf do rakh sakta hai" | P optional nahi; partition ke dauran C vs A chunna hota hai |
+| 9. CAP mein MongoDB? | MongoDB ko AP bataya aur replica-set topology par "pakka nahi" kaha | MongoDB default CP hai (primary majority election), tunable read/write concerns |
