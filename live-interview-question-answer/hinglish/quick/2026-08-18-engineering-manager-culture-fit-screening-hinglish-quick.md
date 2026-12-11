@@ -59,3 +59,17 @@ Doosre time zone mein founders, raat ya subah jaldi calls, desh ki engineering o
 - Upar ki taraf conflict ka example nahi.
 - End mein koi sawal nahi.
 - Sab roles ke liye ek resume.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Tumhara personal contribution? | Pehle vague tha, phir sprints, code review, founder planning aur client walkthroughs ginaye | 2 concrete outcomes ke saath 30s jawab aur EM-focused resume (PM jaisa nahi) rakho |
+| 2. Delivery flow batao | Sprint kickoff, engineer ownership, spec/stacked PRs, manual security + CI, GitHub Actions/AWS | Kaafi clear tha; bas release cadence ya review speed ka metric jodo |
+| 3. Kyun chhodna? | Current mein centralized culture/slow speed aur pichhli mein micromanagement/rushed releases | Kai shikayatein lagne se risk bana; ek main pull wajah, kya try kiya aur kya seekha bolo |
+| 4. Agar founder hote? | Mid-sprint badlav rokna, hotfix buffer, automated tests aur product thinking bataya | Urgent items par "replace, don't add" rule enforce karne ka tareeka jodo |
+| 5. Kya manager ki frustrations chahiye? | Haan kaha aur founders-team ke beech buffer banne par ready raha | Code/design reviews se tech edge kaise rakhoge aur time-zone stance clear karo |
+| 6. Micromanagement kaise sambhalna? | Kaha woh doosri taraf rahega aur abstract jawab diya | "Tez chahiye to yeh options aur trade-offs hain" script aur visibility dashboard bolo |
+| 7. Unmotivated team member? | Bola unmotivated logon ko self-sustaining loop tak dhakelna pad sakta hai | Recruiter ne pushback kiya: ownership ke liye hire karo aur kharab fit par jaldi act karo |
+| 8. Open source kyun? | Personal emotion aur community-led ticket -> AI draft -> human review model bataya | Story ko 30s mein rakho aur numbers (DAU, PRs) + security guardrails jodo |
+| 9. Company ka process? | Recruiter ne AI interviewer, take-home, founder, on-site, closing rounds samjhaye | Timeline aur decision makers ke baare mein sawal poochhna achha rehta |

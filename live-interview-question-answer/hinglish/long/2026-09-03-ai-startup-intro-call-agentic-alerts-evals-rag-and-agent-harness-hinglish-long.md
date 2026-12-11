@@ -31,13 +31,17 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apna background aur sabse zaroori kaam batao."
 
+**Candidate ne kya jawab diya:** Candidate ne 8 saal ki coding (college se shuruat), pehli job mein solo engineer (0 se ~5k users), aur abhi 3 engineers ko lead karke sentiment platform ko 0 se 100+ clients (~400-500 DAU) tak pahunchane ki story batayi.
+
 **Yeh asal mein kya poochta hai:** "Kya tum scope, numbers aur result ke saath story suna sakte ho?"
 
 **Ek strong answer (lagbhag 90 second):** ek line mein tum kaun ho, phir **ek story**: *problem, constraint, tumne kya decide kiya, result*.
 
-**Candidate ne kya kaha:** aath saal ki coding, self-taught shuruat, pehli job mein **akela engineer** (zero se lagbhag paanch hazaar users), phir full-stack role, aur ab US stock traders ke liye **sentiment analysis company** mein **lead engineer** jo teen engineers manage karta hai: zero customers se **sau se zyada clients** tak, lagbhag **chaar se paanch sau daily users**. Achhe facts. **Tip:** intro ko us ek project ka naam lekar khatam karo jiske baare mein poochhe jaana chahte ho.
+**Farq / kya jodna hai:** Facts aur scale numbers achhe the; intro ko us ek project par end karna chahiye tha jiske baare mein tum chahte ho interviewer aage poochhe.
 
 ### Cross Question 2: "Aur gehre jao: architecture, technologies, complexity, tumhara focus."
+
+**Candidate ne kya jawab diya:** Candidate ne alerting system ki story batayi (30 se 100 stocks scale, >10s latency se Redis cache, Python serverless functions, search DB tuning aur parallel calls ke saath fix), aur baad mein explanation layer jodi, lekin final latency ya cache hit rate nahi bataya.
 
 **Ek strong answer (alerting story, structured):**
 1. **Problem:** **30 stocks** ke alerts beta mein kaam karte the lekin **10 second se zyada** lagte the, aur product ko **100 stocks** tak scale karna tha. Dus second intezaar karne wala user matlab koi product nahi.
@@ -51,7 +55,7 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 5. **Agla step:** ek **explanation layer**: har alert batata hai **kyun**, **citations** ke saath, aur user chat assistant se **follow-up sawal** pooch sakta hai ("Apple kyun, Amazon kyun nahi?").
 6. **Result:** ek number bolo (latency 10 s se zyada se X s se kam).
 
-Candidate ne story achhi di lekin **final latency ya cache hit rate nahi batayi**. **Hamesha number par band karo.**
+**Farq / kya jodna hai:** Bottlenecks aur fixes achhe bataye; bas story ko ek concrete final number (jaise final latency aur cache hit rate) par band karna baaki tha.
 
 ---
 
@@ -121,9 +125,15 @@ Key design points:
 
 ### Cross Question: "Backend-heavy ya front-end-heavy?"
 
-**Ek strong answer:** "**Choice se full-stack.** Meri taakat **user problem se shipped feature tak jaana** hai: user experience, architecture aur delivery speed. Startup mein **speed survival tay karti hai**, isliye mujhe **end-to-end ownership** pasand hai." Candidate ne is tarah jawab diya. **Ek example jodo jahan dono taraf own karne se time bacha.**
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh kisi ek ko nahi chunega kyunki 6 saal se end-to-end (frontend, backend, architecture) kaam karna pasand karta hai.
+
+**Ek strong answer:** "**Choice se full-stack.** Meri taakat **user problem se shipped feature tak jaana** hai: user experience, architecture aur delivery speed. Startup mein **speed survival tay karti hai**, isliye mujhe **end-to-end ownership** pasand hai."
+
+**Farq / kya jodna hai:** Full-stack mindset sahi tha; ek concrete example jodo jahan dono sides own karne se delivery time bacha.
 
 ### Cross Question: "Badlav kyun chahte ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh pre-AI era mein join hua tha, ab agent-driven development aur AI-native kaam chahta hai, current company mein growth/raftaar slow lagi, aur woh lead level par bhi hands-on code ke kareeb rehna chahta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum hamein bhi unhi wajahon se chhodoge?"
 
@@ -133,7 +143,7 @@ Key design points:
 - **Role shape:** "Main lead level par **hands-on engineer** rehna chahta hoon, code se door nahi jaana."
 - Current employer ka **kabhi blame nahi**.
 
-Candidate ne kaha: woh **AI tools ke daur se pehle** join hua, team level par **agent-driven development** ke saath kaam karna chahta hai, growth dheemi lagi, aur **code ke kareeb** rehna chahta hai. **"Raftaar" wali comment ko neutral rakho** aur naye role se jodo.
+**Farq / kya jodna hai:** AI-native work aur hands-on rehne ki wajah strong thi; bas current company ki raftaar par neutral rehkar sirf pull-based growth points bolo.
 
 ### Role ke baare mein interviewer ka heads-up
 

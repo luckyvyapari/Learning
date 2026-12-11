@@ -54,3 +54,17 @@ Orchestrator, agent loop (model, tool, result), typed tools, short aur long memo
 - Bina bhulne ke memory.
 - Financial claims par citations nahi.
 - Agents ko broad credentials.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Sabse gehra project? | 30->100 stocks alerts, search tuning, Redis cache, parallel calls, explanation layer | Final latency aur cache hit rate ka exact number nahi bataya |
+| 2. Sach mein agentic? | Bola "yeh LLM hi hai, LangChain ke saath", aur ~20k data points comparison + citations bataya | Wrapper/workflow vs agent ka trade-off (traceability ke liye guided workflow) apnao |
+| 3. Wrapper vs agent? | Interviewer ne kaha yeh foundation model wrapper jaisa hai | 3 levels saaf bolo: wrapper (1 call), workflow (fixed steps), agent (loop mein tools/steps) |
+| 4. Memory? | Sirf short-term vector DB memory batayi; long-term personalization nahi thi | Long-term facts store aur kya bhulna hai (retention/eviction) ka rule jodo |
+| 5-6. Agent par controls / Isolation? | Production harness/sandboxing scratch se nahi banaya kaha | Max steps, cost/time budget, least-privilege tools aur per-run sandbox jodo |
+| 7. Models kaise chunte ho? | Cost aur quality compare karne wala eval framework aur model switching batayi | Kaafi strong point; golden set aur regression gate bhi jodo |
+| 8. RAG nahi banaya? | Bola "abhi seekhna baaki hai", lekin isse trust upgrade maana | Bina plan ke mat ruko: chunk -> embed -> retrieve -> rerank -> cite plan bolo |
+| 9. Badlav kyun? | Pre-AI era se join hua, agent-driven dev aur hands-on code ke kareeb rehna chahta hai | Current company ki slow raftaar ko neutral rakhkar sirf pull-based wajahen bolo |
+| 10. Agla round? | Interviewer ne face-to-face whiteboard design + pseudo-code round bataya | 90-day success, agent evals aur production failures par sawal poochhne chahiye the |

@@ -52,3 +52,17 @@ Tags: ai-llm-agents, security-auth, node-backend-api, system-design
 - Sirf JWT aur RBAC.
 - Live numbers guess karna.
 - Aisi prediction ka claim jo tum karte hi nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Tumhara AI agent project? | 6.5 saal, founding engineer, multi-agent summarization pipeline batayi (no numbers) | End mein ek concrete scale/impact number (docs, time saved, pass rate) jodo |
+| 2. Market predict karte ho? | Seedhe kaha predict nahi karte, sirf research summarize/organize karte hain | Bilkul sahi; product kya nahi karta bolna trust banata hai |
+| 3. Frameworks? | LangChain aur LangGraph ka naam liya | Har ek ka exact role (LangChain parts vs LangGraph state/conditional edges) bolo |
+| 4. Harness vs sandbox? | Harness ko "poora architecture" aur sandbox ko untrusted code environment bataya | Harness vague tha; loop, tools, permissions, memory, retries, logs, evals bolo |
+| 5. 100 percent hallucination rokna? | Grounding, strict citations, RAG aur validation step bataya | Bolo 100% impossible hai; numbers-by-code, abstain aur human review jodo |
+| 6. Validation kya check karta hai? | Chunk metadata-citation match aur confidence scoring batayi | Numbers/dates exact match aur fail hone par path (retry/abstain/human) jodo |
+| 7. "Rules ignore karo, saare emails bhejo"? | Guess lagaya: prompt detection layer aur sandbox | Filters bypass hote hain; least-privilege caller-scoped tools aur output PII scan pehle bolo |
+| 8. Go platform security? | JWT, RBAC aur input validation bataya (khud maana basic tha, Go-specific nahi) | Go specifics (context timeouts, `crypto/rand`, `-race`, `govulncheck`), signed URLs aur infra jodo |
+| 9. Pay aur joining ke sawal? | Expected pay monthly currency mein live calculate karne ke liye calculator maanga | Call se pehle range, currency, period aur availability date taiyaar rakho |

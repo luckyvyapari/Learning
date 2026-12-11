@@ -58,3 +58,20 @@ Technical rounds ke baad recruiter round: motivation, chhodne ki wajah, notice, 
 - Employer ki aalochana.
 - Aisi date jo nibha na sako.
 - Letter se pehle resign.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Yeh role kyun? | Leaders se clarity, open-source culture aur IC end-to-end ownership pasand aaya | Specific aur honest tha; 3-part structure (kaam, log, growth) mein aur crisp rakho |
+| 2. Company ke baare mein sawal? | Bola tech doubts clear hain aur culture research offer ke baad karega | Pehle research karke HR se 1-2 culture/growth sawal poochhna chahiye tha |
+| 3. Notice aur last working day? | Apni notice status aur last working day saaf batayi | Handover aur relieving documents ke status ko ek line mein jodo |
+| 4. Kyun chhodna? | Pace/leadership alignment mismatch aur ownership/growth/"self-fulfillment" bataya | Lamba aur personal laga; 2 sentences mein sirf aage kya chahiye bolo |
+| 5. Badi company ke liye taiyaar? | Haan kaha, processes/compliance aur bade scale ke liye ready bataya | Process ke andar kaam karne ka ek concrete example jodo |
+| 6. Doosre offers? | Option share kiya aur kaha leverage ke liye competing offer nahi hai | Status exact aur documented rakho, dheela describe mat karo |
+| 7. Contract ya payroll? | Current consultant structure tax ki wajah se pasand tha, payroll par open raha | Stability, benefits aur growth vs flexibility ka trade-off ek sentence mein bolo |
+| 8. Pay components ka proof? | Ek variable pay component ka proof turant nahi de paya | Call se pehle saare pay documents (payslips, letters) jama rakho |
+| 9. Tumhara number? | Apna figure aur wajah shaanti se dohraayi | Achha raha; saath mein parity aur band constraints sunna zaroori |
+| 10. Flexibility? | Structure aur total value par open raha | Base, variable, review timing, joining bonus par sawal poochhna jodo |
+| 11. Joining date? | Ek personal date conflict vinamrata se bataya | Constraints pehli discussion mein hi jaldi share karna achha raha |
+| 12. Background check? | Recruiter ne BGV timeline aur document match samjhaya | Dates, titles aur pay hamesha documents se match rakhna |

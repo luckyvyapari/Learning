@@ -62,3 +62,17 @@ Har keystroke par request (**debounce**), **race condition** (cleanup mein **Abo
 - Cleanup ke bina effect mein fetch.
 - Server data Redux mein.
 - State contract ke bina micro front ends.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. `==` vs `===`? | Coercion vs strict type+value equality sahi samjhayi | Special cases (`NaN === NaN` false, `+0 === -0` true) jodo |
+| 2. `{a:1} === {a:1}` false kyun? | Objects reference types hain aur alag memory addresses compare hote hain | Bilkul sahi jawab |
+| 3. `JSON.stringify` compare kyun nahi? | Key order (`{x:1,y:2}` vs `{y:2,x:1}`) fail hone ka case sahi pakda | `undefined`/functions drop, `NaN`->`null`, `Date`/`Map` aur cyclic errors bhi jodo |
+| 4. Debounce? | Closure + timer bataya, par pehle early-return (galat) likhkar bolte hue theek kiya | Rule yaad rakho: har call par `clearTimeout`, phir naya `setTimeout` |
+| 5. Race condition fix? | Search box mein AbortController cleanup bataya, par khud kabhi likha nahi tha | `fetch(url, { signal })` aur `controller.abort()` haath se likhna practice karo |
+| 6. Next.js kyun? | Optimization, server functions, Turborepo bataya par "Next SPA ke liye hai" bola | Next React par SSR/SSG aur routing jodta hai; private dashboard par React kaafi |
+| 7. Redux vs Context vs React Query? | Context read-heavy, Redux async/permissions, aur React Query sirf cache bataya | React Query server-state (refetch, dedupe, retries) hai; async data Redux mein nahi |
+| 8. Micro front end? | B2B2C multi-merchant ke liye fast shipping aur host-remote state sharing pain bataya | Version drift, bundle duplication, versioned contract aur error boundaries jodo |
+| 9. Design system? | Heavy UI library se Headless + Tailwind par apna design system banana bataya | Design tokens, accessibility aur chhote bundle ka fayda ek line mein jodo |

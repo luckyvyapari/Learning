@@ -30,11 +30,19 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Apne baare mein batao. Early-stage startups mein kya pasand hai?"
 
-**Ek strong answer (60 second):** experience ke saal, current role aur team size, product ek sentence mein, phir **chhoti teams pasand karne ki ek wajah**, kisi kiye hue kaam se support karke. Candidate: chhe saal, teen logon ki team wala lead engineer, traders ke liye sentiment product. Use **product aur technology dono ko chhoona aur result own karna** pasand hai, aur AI use **kaam samaitne mein tez** banata hai. **End to end kuch own karne ka ek concrete example jodo.**
+**Candidate ne kya jawab diya:** Candidate ne 6 saal ka experience, 3 engineers ki team lead karna, aur sentiment product bataya; early-stage startups mein tech aur product dono ko chhoona, ownership lena, aur AI ki madad se jaldi wrap karna pasand bataya.
+
+**Ek strong answer (60 second):** experience ke saal, current role aur team size, product ek sentence mein, phir **chhoti teams pasand karne ki ek wajah**, kisi kiye hue kaam se support karke.
+
+**Farq / kya jodna hai:** Motivation achhi thi, lekin sirf general liking ke bajaye end-to-end ownership aur result ka ek concrete example jodna chahiye tha.
 
 ### Cross Question 2: "Tumhare product mein kya analyse hota hai, aur *tumne* kya banaya?"
 
-**Ek strong answer:** (1) sources aur ingestion (100+ companies ke social, news aur trend data), (2) models sentiment score karte hain, (3) search database documents store karta hai, (4) **tumhari team ne upar dashboards, white-label products aur APIs banaye**. Interviewer ne dohraya: "to tumne data pipelines aur UI banaye, sentiment system mein documents daalte hue aur aggregate karte hue". **Precise raho ki tum kya own karte ho aur data team kya**, kyunki isse tumhe judge karne ka tareeka badalta hai.
+**Candidate ne kya jawab diya:** Candidate ne social/news/trends ingestion se sentiment models aur search DB tak bataya, aur interviewer ke "to tumne data pipelines aur UI banaye?" poochhne par haan kaha (apna hissa vs data team alag-alag nahi kiya).
+
+**Ek strong answer:** (1) sources aur ingestion (100+ companies ke social, news aur trend data), (2) models sentiment score karte hain, (3) search database documents store karta hai, (4) **tumhari team ne upar dashboards, white-label products aur APIs banaye**.
+
+**Farq / kya jodna hai:** Data team (pipelines) aur apni platform team (dashboards, white-label, APIs) ki boundary saaf bolni chahiye, taaki interviewer tumhe sahi hisse par judge kare.
 
 ---
 
@@ -42,13 +50,19 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Agents kahan use kiye? Use case kya tha?"
 
-Candidate ne ek **open-source civic-data app** bataya: kai hazaar elected representatives ke profiles, ek agent pipeline se bane jo **official election sites, news aur government open data se data khinchta hai** aur har insaan se map karta hai.
+**Candidate ne kya jawab diya:** Candidate ne apni open-source civic-data app batayi jahan agents official election sites, news aur govt open data se elected representatives ke profiles nikal kar map karte hain.
+
+**Ek strong answer:** Use case ke saath pipeline ke inputs, extraction structure, aur user decision mein kaise madad karta hai ek line mein jodo.
+
+**Farq / kya jodna hai:** Use case clear tha; bas agent orchestration aur predefined schema extraction ka structure ek line mein aur crisp bolo.
 
 ### Cross Question 2: "Us data ki **authenticity** kaise sambhalte ho?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki shuru mein agent bina source ke data generate kar deta tha, isliye har field ke saath source citation label karna shuru kiya.
+
 **Yeh asal mein kya poochta hai:** "Kya tum jaante ho ki models cheezein gadh dete hain, aur tumne kya kiya?"
 
-**Ek strong answer:** candidate ne paaya ki agent ne **aisa data generate kiya jo kisi source mein nahi tha**, to team ek aise **structure par gayi jisme har field ke saath uske source ka citation** hota hai. **Poori control list jodo:**
+**Ek strong answer:** **Poori control list jodo:**
 1. **Har claim ke saath source URL aur ek quote**, aur check ki quote page par maujood hai.
 2. **Official sources ko prefer karo** (trust ke hisaab se priority order).
 3. **Schema validation** (Pydantic) taaki fields ka type sahi ho.
@@ -56,15 +70,23 @@ Candidate ne ek **open-source civic-data app** bataya: kai hazaar elected repres
 5. **Correction path** (open-source contributors pull request se data fix kar sakte hain).
 6. Har field kitni fresh hai yeh dikhane ke liye **timestamps**.
 
+**Farq / kya jodna hai:** Citations jodne ka kadam bilkul sahi tha; saath mein quote verification, official source priority, Pydantic schema validation aur PR correction path bhi bolna chahiye.
+
 ### Cross Question 3: "Kya kuch conversational banaya hai jahan AI ko reason karna ho aur raasta ambiguous ho?"
 
-**Ek strong answer (candidate ki story, behtar kiya hua):** ek insurance client ke liye **chatbot proof of concept** jisne user ka intent pakda, details collect ki, plans compare karne ke liye back-end APIs call kiye aur **payment-provider tokens se chat ke andar hi purchase poora kiya** (raw card data tumhare servers ko nahi chhoota). **Kya mazboot karoge jodo:** kisi bhi na-ulatne wale step se pehle **confirmation**, **human ko fallback**, **conversation state saved**, logs mein **PII masking**, **intent aur slot validation**, aur **scripted conversations ke saath tests**.
+**Candidate ne kya jawab diya:** Candidate ne ek insurance client ke liye chatbot POC bataya jisne user intent pakadkar backend APIs se plans compare kiye aur payment-provider tokens se chat ke andar purchase poora kiya.
+
+**Ek strong answer:** **Kya mazboot karoge jodo:** kisi bhi na-ulatne wale step se pehle **confirmation**, **human ko fallback**, **conversation state saved**, logs mein **PII masking**, **intent aur slot validation**, aur **scripted conversations ke saath tests**.
+
+**Farq / kya jodna hai:** Flow achha tha; payment/irreversible actions se pehle explicit user confirmation, human fallback, PII masking aur scripted evals jodne chahiye.
 
 ---
 
 ## Part 3: Reliability aur client escalation
 
 ### Cross Question 1: "Kaise pakka karte ho ki koi badlav tumhari data pipeline ko nahi todega?"
+
+**Candidate ne kya jawab diya:** Candidate ne source weights (low-reputation vs trusted sources, user-adjustable weights) aur per-source workers bataye — jo data quality ka jawab tha, change safety ka nahi.
 
 **Yeh asal mein kya poochta hai:** "Kya tumhare paas process hai, ya sirf achhe irade?"
 
@@ -74,9 +96,11 @@ Candidate ne ek **open-source civic-data app** bataya: kai hazaar elected repres
 - **Release safety:** CI, **feature flags**, staged rollout, aasaan rollback.
 - **Monitoring:** sirf errors nahi, **business metrics** par dashboards aur alerts.
 
-**Candidate ne kya kaha:** quality **har source ke weights** se sambhali jaati hai (kam reputation wala account bharosemand se kam ginta hai; users sources jaise search trends versus forum ko dobara weight kar sakte hain), aur **har source ke workers** pipeline ko feed karte hain. Yeh **data quality** ka jawab hai, **change safety** ka nahi. **Dono ka naam lo.**
+**Farq / kya jodna hai:** Data quality weights sahi the, lekin change safety missing thi — replay tests, schema/anomaly checks, feature flags, staged rollout aur rollback jodne chahiye.
 
 ### Cross Question 2: "Customer escalation ke baare mein batao. Bug kya tha?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki client ne suspicious alerts report kiye kyunki low-volume stocks (1 se 2 docs par "100% upar") par percentage change trigger ho raha tha, aur fix mein minimum volume threshold aur normalization bataya.
 
 **Ek strong answer (structure: symptom, cause, fix, prevention):**
 - **Symptom:** ek client ne suspicious alerts report kiye.
@@ -89,6 +113,12 @@ alert if:  volume_today >= max(MIN_VOLUME, 0.2 * median_volume_30d)
        and zscore(change, history) >= threshold
 ```
 
+**Farq / kya jodna hai:** Symptom, cause aur volume-floor fix achhe the; bas isse prevention (monitoring aur normalization rules) ke saath aur crisp wrap karo.
+
+### Cross Question 3: "*Client* ne kyun pakda, QA ne nahi? Tum kya badlte?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki yeh data issue tha (functional bug nahi), aur 30 se 70 stocks badhane par naye low-volume stocks test nahi hue; aage ke liye abnormal changes wala dummy dataset suggest kiya.
+
 ### Cross Question 3: "*Client* ne kyun pakda, QA ne nahi? Tum kya badlte?"
 
 **Yeh asal mein kya poochta hai:** "Kya tum process failures se seekhte ho?"
@@ -96,7 +126,7 @@ alert if:  volume_today >= max(MIN_VOLUME, 0.2 * median_volume_30d)
 **Ek strong answer:**
 - **Ise own karo.** Candidate ne kaha yeh "data issue tha, functional bug nahi, isliye QA ne nahi pakda", aur system **30 stocks se 70** hua aur kisi ne **naye, low-volume** members ko dobara test nahi kiya. Honest, lekin "QA nahi" kamzor bachav hai.
 - **Prevention:** **synthetic aur edge-case datasets** (bahut chhote volumes, bade spikes, market band), release se pehle **asli history ko naye rules se replay**, **canary** (naya rule chupchaap parallel chalao aur compare karo), **alert-rate monitoring** (alerts mein achanak uchhal matlab bug), **naya stock set onboard karte waqt checklist**, aur **customers se tez feedback path** taaki issues escalate hone se pehle pakde jaayein.
-- Candidate ne **abnormal changes wala dummy dataset** banane ka suggest kiya aur kaha normalization pehle hi kar leni chahiye thi, lekin yeh POC tha jo jaldi bechne ke liye aage dhakela gaya. **Alert-rate monitor aur canary jodo.**
+**Farq / kya jodna hai:** "QA ne nahi pakda kyunki data issue tha" kamzor bachav laga; ownership lekar historical replay, canary rollout, alert-rate spike monitoring aur onboarding checklist jodo.
 
 ---
 

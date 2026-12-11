@@ -31,13 +31,17 @@ Is guide ko kaise padhein: har section mein **Asal mein kya pooch rahe hain** (e
 
 ### Cross Question 1: "Next.js kyun? Server functions?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki woh React se Next.js par optimization aur tightly connected frontend-backend ke liye gaye, kuch jagah server functions aur Turborepo use kiye (saath mein "Next single page applications ke liye use hota hai" kaha).
+
 **Asal mein kya pooch rahe hain:** "Kya tumne wajah ke saath chuna?"
 
 **Strong answer:** Product ek React single-page app se shuru hua tha. Next.js add karta hai **server-side rendering aur static generation** (pehla load tez aur search-engine visibility behtar), **file-based routing**, **API routes aur server functions** (front end aur back end saath), aur **monorepo** ke liye achha tooling (Turborepo packages share karta hai aur builds cache karta hai). Yeh bhi bolo ki **kab use nahi karoge**: login ke peeche ka pure internal dashboard, jisme SEO ki zaroorat nahi, wahan plain React app simple hai.
 
-**Candidate ne kya kaha:** React se Next.js optimization ke liye aur tightly connected front end aur back end ke liye gaya, kuch jagah server functions use kiye, monorepo ke liye Turborepo. "Next single page applications ke liye use hota hai" wala sentence dheela tha. Behtar: "Next, React ke upar server rendering aur routing jodta hai."
+**Farq / kya jodna hai:** Next.js ko "SPA ke liye" kehna galat tha — Next, React ke upar SSR/SSG aur routing jodta hai; aur private dashboards ke liye plain React kab kaafi hai yeh bhi jodna chahiye.
 
 ### Cross Question 2: "Redux kab chahiye? Context kyun nahi?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki Redux tab chahiye jab kai components async update hon aur permission-based UI ho; Context prop drilling bachane aur read-heavy kam badalne wale data ke liye hai, aur React Query sirf API caching ke liye.
 
 **Strong answer:**
 
@@ -50,16 +54,19 @@ Is guide ko kaise padhein: har section mein **Asal mein kya pooch rahe hain** (e
 
 Rule: **pehle local, zaroorat par upar lift karo, API data ke liye server-state tool, Redux sirf asli cross-cutting client state ke liye** (multi-step flows, permissions, kai widgets ek saath react karein).
 
-**Candidate ne kya kaha:** Redux, jahan kai components async update hote hain aur permission-based UI; Context prop drilling bachata hai aur read-heavy, kam badalne wale data ke liye theek; React Query API responses ko **cache** karne ke liye. Achha. Add karo: **React Query sirf cache nahi hai** (stale time, background refetch, deduplication, retries, invalidation ke saath mutations), aur "Redux mein async data" wahi hai jise React Query ab replace karta hai.
+**Farq / kya jodna hai:** Context vs Redux sahi tha; bas yeh clear karna baaki tha ki React Query sirf cache nahi (staleTime, background refetch, dedupe, retries, invalidation) hai aur async server state Redux ki jagah React Query mein honi chahiye.
 
 ### Cross Question 3: "Design system aur micro front ends: kyun, aur challenges kya hain?"
+
+**Candidate ne kya jawab diya:** Candidate ne bataya ki Material UI se Headless + Tailwind par apna design system banaya, aur B2B2C multi-merchant platform par alag teams ke fast shipping ke liye micro front ends banaye (main challenge host-remote state sharing bataya).
 
 **Strong answer:**
 - **Design system:** heavy component library se **headless components plus Tailwind** par aaye, apne design tokens ke saath, control aur chhote bundles ke liye.
 - **Micro front end (B2B2C case):** kai **merchants**, har ek ke apne rules, logo aur colors. Ek global app mein ek merchant ke liye change karna doosre ko tod sakta tha. Solution: **shared common components**, **per-merchant configuration database mein aur runtime par inject** (theme, labels, rules), aur **merchant-specific parts alag se load** (conditional rendering ya remote modules).
 - **Challenges:** **host app aur remote parts ke beech state sharing** (candidate ka main dard), shared libraries ka **version drift**, **bundle duplication**, **consistent look**, **pieces ke across testing**, **error isolation**.
 - **Fixes:** host aur remote ke beech chhota, **versioned contract** (events ya tiny shared store), shared dependencies singletons ki tarah, **design-token package**, aur har remote ke around error boundaries.
-- **Candidate ne jo fayda bataya:** kai teams alag features tezi se ship kar sakin.
+
+**Farq / kya jodna hai:** Fayde aur state-sharing pain point sahi the; version drift, bundle duplication, cross-remote testing aur error boundaries jaise fixes bhi jodne chahiye.
 
 ---
 

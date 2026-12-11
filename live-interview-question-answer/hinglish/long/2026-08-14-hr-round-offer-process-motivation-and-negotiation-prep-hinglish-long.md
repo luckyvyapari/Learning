@@ -34,6 +34,8 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 
 ### Cross Question 1: "Is role mein kya dilchaspi hui? Leaders se milne ka experience kaisa raha?"
 
+**Candidate ne kya jawab diya:** Candidate ne bataya ki leaders se milkar product aur kaam ke tareeke par clarity mili, open-source product banana pasand aaya kyunki woh khud open-source apps banata hai, aur woh IC ke roop mein end-to-end ownership chahta hai.
+
 **Yeh asal mein kya poochta hai:** "Kya tumhe yeh job chahiye, aur aise kaaranon se jo tikein?"
 
 **Ek strong answer (teen hisse):**
@@ -41,11 +43,15 @@ Har section mein hai **Yeh asal mein kya poochta hai** (easy words), **Ek strong
 2. **Log:** jin leaders se mile unme kya pasand aaya (product ki clarity, team kaise kaam karti hai, open-source culture).
 3. **Growth:** aage kya chahiye (ownership, scale, bigger team).
 
-**Candidate ne kya kaha:** use leaders se milna achha laga (product ki clarity aur kaam karne ka tareeka), use pasand aaya ki company apne projects jaisa **open-source** software banati hai, aur woh **individual contributor ke roop mein end-to-end ownership** chahta tha. Achha, specific, honest.
+**Farq / kya jodna hai:** Specific aur honest jawab tha; bas 3-part structure (kaam, log, growth) mein aur concise bolna chahiye.
 
 ### Cross Question 2: "Organization ke baare mein kuch poochna hai?"
 
-**Ek strong answer:** hamesha **ek ya do asli sawal** poochho. Achhe sawal: **team ka mission aur size**, **performance kaise naapi jaati hai**, **growth paths**, **on-call aur release practices**, **decisions kaise liye jaate hain**. Candidate ne kaha ki uske technical doubts clear ho gaye the aur woh **culture** (employee reviews) ki research **offer ke baad** karega. **Behtar:** pehle research karo aur ek culture sawal poochho, kyunki HR iske liye sahi insaan hai.
+**Candidate ne kya jawab diya:** Candidate ne kaha ki tech/product doubts pehle clear ho gaye the, aur culture (employee reviews) ki research woh offer ke baad karega.
+
+**Ek strong answer:** hamesha **ek ya do asli sawal** poochho. Achhe sawal: **team ka mission aur size**, **performance kaise naapi jaati hai**, **growth paths**, **on-call aur release practices**, **decisions kaise liye jaate hain**.
+
+**Farq / kya jodna hai:** "Culture research offer ke baad karunga" bolna galat impression deta hai; call se pehle research karke HR se 1-2 culture/growth sawal poochhne chahiye the.
 
 ---
 
@@ -75,9 +81,15 @@ Recruiter ne samjhaya: **fixed pay, retirement contribution, variable bonus (bas
 
 ### Cross Question 1: "Kya tum notice serve kar rahe ho? Tumhara last working day kya hai?"
 
-**Ek strong answer:** **asli date** shaanti se do, aur **employer ke saath kya already tay hua hai** (handover, documents ki release). Aisi date kabhi mat bolo jo tum nibha nahi sakte. Candidate ne apni date saaf batayi.
+**Candidate ne kya jawab diya:** Candidate ne apni notice status aur last working day ki date saaf batayi.
+
+**Ek strong answer:** **asli date** shaanti se do, aur **employer ke saath kya already tay hua hai** (handover, documents ki release). Aisi date kabhi mat bolo jo tum nibha nahi sakte.
+
+**Farq / kya jodna hai:** Date saaf batana achha tha; handover aur relieving documents ke status ko ek line mein jodo.
 
 ### Cross Question 2: "Current company kyun chhod rahe ho?"
+
+**Candidate ne kya jawab diya:** Candidate ne kaha ki woh AI wave se pehle early employee tha, ab pace aur leadership alignment match nahi karte, aur woh ownership, speed, badi company mein growth aur "self-fulfillment" chahta hai.
 
 **Yeh asal mein kya poochta hai:** "Kya tum hamein bhi usi wajah se chhodoge? Kya tum doosron ko blame karte ho?"
 
@@ -86,13 +98,19 @@ Recruiter ne samjhaya: **fixed pay, retirement contribution, variable bonus (bas
 - Chhodne se pehle **tumne kya try kiya** dikhao.
 - **Kabhi** logon ya company par hamla mat karo.
 
-**Candidate ne kya kaha:** usne AI wave se pehle early employee ke roop mein join kiya; **pace aur leadership alignment** ab uski expectations se match nahi karte the; use **AI ke saath ownership aur speed**, **bahut chhoti company se badi company mein growth** aur dohraye gaye tasks ki jagah **kaam jo use stretch kare** chahiye tha. Content honest hai. **Ise do sentences mein kasdo aur "self-fulfillment" jaisi wording hata do**, jo professional ki jagah personal lagti hai.
+**Farq / kya jodna hai:** Honest tha, lekin lamba aur thoda personal ("self-fulfillment") laga; do sentences mein kasdo aur sirf aage kya chahiye (scale, ownership, learning) par focus rakho.
 
 ### Cross Question 3: "Startup se badi company mein ja rahe ho, kya culture shift ke liye taiyaar ho?"
 
-**Ek strong answer:** "Haan. Mere paas chhoti teams mein chhe saal hain aur main **samajhta hoon badi organizations kaise kaam karti hain**: **processes, compliance, reviews, dheemi approvals, align karne ke liye zyada log**. Mere liye naya hai **bade scale par badi team ke saath banana**, aur yahi main chahta hoon." Candidate ne yeh achha kaha. **Process ke andar kaam karne ka ek example** (review gate, security check) aur usse kya seekha jodo.
+**Candidate ne kya jawab diya:** Candidate ne haan kaha aur bataya ki woh processes, compliance, reviews aur badi team mein alignment ke liye taiyaar hai aur bade scale par kaam karna chahta hai.
+
+**Ek strong answer:** "Haan. Mere paas chhoti teams mein chhe saal hain aur main **samajhta hoon badi organizations kaise kaam karti hain**: **processes, compliance, reviews, dheemi approvals, align karne ke liye zyada log**. Mere liye naya hai **bade scale par badi team ke saath banana**, aur yahi main chahta hoon."
+
+**Farq / kya jodna hai:** Jawab achha tha; process ke andar kaam karne ka ek concrete example (jaise security review ya release gate) aur usse kya seekha jodna chahiye.
 
 ### Cross Question 4: "Suna hai tumhare paas doosra offer hai. Uske baare mein batao."
+
+**Candidate ne kya jawab diya:** Candidate ne apna doosra option aur figure share kiya (aur kaha ki leverage ke liye competing offer nahi hai), lekin ek pay component ka proof/document turant nahi de paya.
 
 **Yeh asal mein kya poochta hai:** "Doosra offer kitna serious hai, aur tum kitne flexible ho?"
 
@@ -101,9 +119,15 @@ Recruiter ne samjhaya: **fixed pay, retirement contribution, variable bonus (bas
 - **Yeh role kyun pasand hai** batao (kaam, team, location), sirf paisa nahi.
 - **Jo document kar sako woh share karo.** Recruiter ne approvers ko figure justify karne ke liye **variable pay ka proof** maanga. **Documents tumhara case mazboot karte hain.** Agar nahi hai to bolo aur apne current employer se maango, yaad se quote mat karo.
 
+**Farq / kya jodna hai:** Honest hona achha tha; call se pehle hi saare pay proofs aur offer/confirmation status exact documents ke saath taiyaar rakhna chahiye tha.
+
 ### Cross Question 5: "Contract ya payroll?"
 
-Candidate ka current arrangement **contract (consultant) structure** tha, aur use tax ki wajah se pasand tha. Recruiter ka point: **bade company ka payroll offer alag hota hai**; **kya chhodoge aur kya paoge** socho (stability, benefits, growth vs flexibility). **Ek strong answer:** facts batao, dikhao ki tum **trade-off samajhte ho**, aur bolo ki agar **total value** kaam kare to payroll role ke liye taiyaar ho. **Tumhe kaise pay milti hai yeh mat chhupao.** Company tumhare documents mein dekhegi.
+**Candidate ne kya jawab diya:** Candidate ne bataya ki uska current arrangement contract (consultant) structure hai jo tax ki wajah se pasand tha, lekin recruiter ke badi company ke payroll model samjhane par total value par open raha.
+
+Recruiter ka point: **bade company ka payroll offer alag hota hai**; **kya chhodoge aur kya paoge** socho (stability, benefits, growth vs flexibility). **Ek strong answer:** facts batao, dikhao ki tum **trade-off samajhte ho**, aur bolo ki agar **total value** kaam kare to payroll role ke liye taiyaar ho. **Tumhe kaise pay milti hai yeh mat chhupao.** Company tumhare documents mein dekhegi.
+
+**Farq / kya jodna hai:** Transparent rehna achha tha; contract vs payroll trade-off (stability, insurance/benefits, growth vs flexibility) ek sentence mein saaf bolna chahiye tha.
 
 ---
 

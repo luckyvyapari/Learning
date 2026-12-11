@@ -51,3 +51,18 @@ Tags: engineering-leadership, ai-llm-agents, behavioral-hr
 - AI review human review ki jagah.
 - Staged rollout nahi.
 - End mein koi sawal nahi.
+
+
+## Candidate ne kya kaha (call se) aur farq
+| Sawal | Candidate ne kya kaha | Farq / kya jodna hai |
+|---|---|---|
+| 1. Kya banaya? | Ingestion se sentiment DB aur UI tak bataya, par data team vs apna hissa alag nahi kiya | Data team (pipelines) vs platform team (dashboards, white-label, APIs) saaf bolo |
+| 2. Agent data ki authenticity? | Bina source data aane par har field mein source citation label karna shuru kiya | Quote verification, official source priority, Pydantic validation aur PR correction path jodo |
+| 3. Conversational AI use case? | Insurance chatbot POC: intent, backend plan comparison aur chat mein payment tokens | Irreversible step se pehle confirmation, human fallback, PII masking aur tests jodo |
+| 4. Pipeline data quality? | Source reputation weights (user-adjustable) aur per-source workers bataye | Data quality ke saath anomaly checks aur freshness alerts bhi jodo |
+| 5. Change safety? | Data quality ka jawab diya, change safety processes nahi bataye | Replay tests, contract tests, feature flags, staged rollout aur rollback jodo |
+| 6. Escalation bug? | Low-volume stocks par percent-change noise aur minimum volume/normalization fix bataya | Symptom -> cause -> fix -> prevention structure mein aur crisp bolo |
+| 7. Client ne kyun pakda? | Bola data issue tha (functional nahi) aur 30->70 stocks par test nahi hua; dummy dataset suggest kiya | Ownership lo aur historical replay, canary, alert-rate spike monitor jodo |
+| 8. AI era mein senior ka role? | "Zoom out", spec-driven ("grill me"), CI/lint guardrails aur finance mein AI par caution bataya | Before/after numbers (review time, escaped bugs) aur mentoring ek line mein jodo |
+| 9. QA role nahi? | Bataya ki har PR preview environment par doosre insaan se test hoti hai | Achha review culture dikha; automated regression suite aur canary bhi jodo |
+| 10. Poochhne ke sawal? | Team ki sabse badi challenge aur role ke baare mein poochha | 90-din success metrics, on-call aur short-vs-long term priorities bhi poochho |
