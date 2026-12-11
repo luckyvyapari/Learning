@@ -1,6 +1,6 @@
 # AI, LLMs, RAG and agents
 
-Tag: `ai-llm-agents`. **145 questions** from **36 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `ai-llm-agents`. **146 questions** from **37 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -14,10 +14,11 @@ Tag: `ai-llm-agents`. **145 questions** from **36 interviews**, newest first. Au
 - [OWASP Top 10 for LLM applications](https://owasp.org/www-project-top-10-for-large-language-model-applications/)
 - Your own notes: [AI/ML guide in this repo](../../ai_ml_technologies_guide.md)
 
-## Full guides tagged `ai-llm-agents` (27)
+## Full guides tagged `ai-llm-agents` (28)
 
 | Date | Guide | Read |
 |---|---|---|
+| 2026-12-11 | Ai Developer / Full Stack Engineer: Fintech, Financial Services interview (2026-12-11) | [long](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md) · [quick](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/quick/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-quick.md) |
 | 2026-12-03 | Full-Stack AI Engineer | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) |
 | 2026-12-02 | Full-Stack Engineer Moving to Product Round | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |
 | 2026-11-13 | Technical Product Management Interview | [long](../2026-11-13-technical-product-manager/long/2026-11-13-technical-product-manager-long.md) · [quick](../2026-11-13-technical-product-manager/quick/2026-11-13-technical-product-manager-quick.md) |
@@ -50,6 +51,7 @@ Tag: `ai-llm-agents`. **145 questions** from **36 interviews**, newest first. Au
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-11 | **Main:** What are your experiences building complex AI systems? |  |  | [long](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md) · [quick](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/quick/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-quick.md) |  |
 | 2026-12-03 | **Main:** 5 to 6 AI agents (finance, hiring, HR...), role-based UI. Multi-zone micro-frontends from day one, or one app first and split… | start with one modular app, but draw domain borders now so splitting later is moving folders, not a rewrite. |  | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) | [LangGraph documentation](https://langchain-ai.github.io/langgraph/) |
 | 2026-12-03 | WebSocket or SSE for LLM streaming? | SSE: one-way, plain HTTP, normal auth headers, built-in reconnect with `Last-Event-ID`. WebSocket only for true two-way. | [`node-backend-api`](node-backend-api.md), [`security-auth`](security-auth.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-4-to-stream-an-llm-answer-to-the-browser-websockets-or-sse) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) |  |
 | 2026-12-03 | Stream breaks at chunk 25 of 100? | Stream id + chunk sequence. Client sends last id. Server must have stored chunks 26 onward. | [`caching-queues-search`](caching-queues-search.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-5-the-stream-breaks-at-chunk-25-of-100-how-do-you-resume-from-chunk-26) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) |  |

@@ -12,7 +12,7 @@ Same guides as the main list, sorted by technology. Pick a topic to see every qu
 | [Databases and SQL](databases-sql.md) | 59 | 27 | 6 |
 | [Caching, queues and search](caching-queues-search.md) | 97 | 32 | 6 |
 | [System design](system-design.md) | 56 | 24 | 5 |
-| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 145 | 36 | 6 |
+| [AI, LLMs, RAG and agents](ai-llm-agents.md) | 146 | 37 | 6 |
 | [Cloud, Docker and CI/CD](devops-cloud.md) | 36 | 20 | 5 |
 | [Engineering practices and testing](engineering-practices.md) | 27 | 13 | 5 |
 | [Security and authentication](security-auth.md) | 29 | 18 | 5 |
@@ -25,6 +25,7 @@ Same guides as the main list, sorted by technology. Pick a topic to see every qu
 
 | Date | Guide | Tags |
 |---|---|---|
+| 2026-12-11 | [Ai Developer / Full Stack Engineer: Fintech, Financial Services interview (2026-12-11)](../2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f/long/2026-12-11-ai-developer-full-stack-engineer-fintech-financial-services-DgzjDgLki0f-long.md) | [`ai-llm-agents`](ai-llm-agents.md) |
 | 2026-12-04 | [Front-End Round: Deep Equal, Search Component Bugs and State Management](../2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md) | [`react-nextjs-frontend`](react-nextjs-frontend.md), [`javascript-typescript`](javascript-typescript.md), [`coding-dsa`](coding-dsa.md) |
 | 2026-12-03 | [Full-Stack AI Engineer](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) | [`ai-llm-agents`](ai-llm-agents.md), [`python`](python.md), [`security-auth`](security-auth.md), [`node-backend-api`](node-backend-api.md) |
 | 2026-12-02 | [System Design Interview: Study Guide](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md) | [`system-design`](system-design.md), [`php-laravel`](php-laravel.md), [`caching-queues-search`](caching-queues-search.md), [`node-backend-api`](node-backend-api.md), [`devops-cloud`](devops-cloud.md) |
