@@ -1,10 +1,42 @@
 # Agent Harness
 
-> **Core equation:** `Agent = Model + Harness`
->
-> The **model** only reads text and writes text. The **harness** is all the software around the model that connects it to tools, files, memory, permissions, sandboxes, verification, and limits.
+## What Is a Harness?
 
-A stronger harness often improves reliability, safety, and cost more than switching to a larger model.
+A **harness** is the software that wraps around an AI model so it can do real work safely.
+
+```text
+Agent = Model + Harness
+```
+
+- **Model** = the thinking part (reads text and writes text).
+- **Harness** = everything else around the model (tools, files, memory, permissions, sandbox, verification, and limits).
+
+A stronger harness often improves reliability, safety, and cost more than a larger model.
+
+## Simple Analogy
+
+Think of a **car**:
+- The **model** is the **engine**. It makes power, but an engine alone cannot drive.
+- The **harness** is the **rest of the car**: the steering wheel, brakes, fuel line, and dashboard. It connects the engine to the road and keeps the driver safe.
+
+## Why a Model Needs a Harness
+
+An AI model can only read text and write text. By itself, a model **cannot**:
+- open or edit files,
+- run commands or tests,
+- remember past sessions, or
+- stop itself from making unsafe changes.
+
+The harness does all of these jobs for the model.
+
+## What a Harness Does (in 6 Steps)
+
+1. **Builds the prompt:** Packs your task, rules, history, and tool list into one message.
+2. **Calls the model:** Sends the prompt and reads the reply from the model.
+3. **Checks permissions:** Decides if an action is allowed, needs your approval, or is blocked.
+4. **Runs tools in a sandbox:** Executes safe actions (such as reading a file inside a locked folder).
+5. **Verifies and compacts:** Runs checks (such as tests) and cuts old messages when the context grows too large.
+6. **Loops with limits:** Sends the tool result back to the model and repeats until the task finishes, or until a step, token, or cost limit stops it.
 
 ---
 
