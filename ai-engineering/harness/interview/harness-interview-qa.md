@@ -12,6 +12,24 @@ Compiled from live technical screens in [`live-interview-question-answer/`](../.
   - **Sandbox** = one safety component *inside* the harness: an isolated execution environment (no secrets, restricted filesystem, restricted network, CPU/time limits) where untrusted commands or generated code run.
   - **Key line:** *They are not alternatives. The harness decides what runs; the sandbox limits what damage it can do.*
 - **Common Candidate Gap:** Describing the sandbox well while keeping the harness definition vague ("entire production architecture"). Name the concrete parts of the harness.
+- **Simple Hinglish Explanation & Examples:**
+  - **Ek Line Mein:** **Harness** model ke chaaron taraf ka poora control system hai (loop, tools, permissions, context, retries, logging); **Sandbox** us harness ke *andar* ek isolated safe kamra hai jahan untrusted code/commands chalte hain.
+  - **Real-Life Example (Smart Intern Analogy):**
+    - **Model (Intern):** Tez dimaag hai, code likh sakta hai, par company ke rules nahi pata aur galti kar sakta hai.
+    - **Harness (Team Lead + Rules):** Intern ko task deta hai, tools (`read_file`, `run_code`) deta hai, permissions check karta hai (*"DB delete allowed nahi hai"*), retries aur logs rakhta hai.
+    - **Sandbox (Locked Testing Room):** Jab intern koi script run karna chahta hai, toh Team Lead use ek band room mein bhejta hai jahan **no internet**, **no real secrets/API keys**, aur **time/CPU limit** hoti hai. Agar intern `rm -rf` bhi chala de, toh asli system safe rehta hai.
+  - **Coding Agent Example:**
+    1. **Harness** user prompt + files model ko bhejta hai.
+    2. **Model** bolta hai: `run_shell("npm test")` chalao.
+    3. **Harness** `max_steps` / permission check karta hai aur command ko **Sandbox** (e.g., Docker container / Firecracker microVM) mein bhejta hai.
+    4. **Sandbox** (no `.env`/`~/.ssh`, blocked network, capped CPU/RAM) mein test run hota hai aur result wapas **Harness** -> **Model** ko jaata hai.
+  - **Quick Comparison:**
+    | Point | Harness (Control Plane) | Sandbox (Isolated Environment) |
+    | :--- | :--- | :--- |
+    | **Role** | Poora agent chalana & control karna | Untrusted code/commands safely run karna |
+    | **Position** | Model ke **chaaron taraf** | Harness ke **andar ek component** |
+    | **Kaam** | Loop, tools, permissions, context, retries, evals, logging | Filesystem restrict, network block, secrets hide, CPU/time limit |
+    | **Examples** | Agent loop + tool manager (Claude Code / Cursor) | Docker container, E2B, Modal, Firecracker microVM |
 
 ---
 
