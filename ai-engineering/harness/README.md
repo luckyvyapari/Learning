@@ -46,8 +46,20 @@ The harness does all of these jobs for the model.
 |---|---|
 | [01-harness-architecture-and-loop.md](./01-harness-architecture-and-loop.md) | Complete breakdown of harness components, the turn-by-turn execution loop, Harness vs Sandbox, context compaction, memory, hooks, sub-agents, and Agent vs Eval vs Test harnesses |
 | [02-coding-agent-and-production-patterns.md](./02-coding-agent-and-production-patterns.md) | Production blueprints: Coding-Agent CLI design, precise patch edits, verification-and-retry loops, hallucination defense layers, and tool-level security against jailbreaks |
-| [code/](./code/) | Runnable Python agent harness example with ASD-STE100 Simplified Technical English comments |
+| [code/](./code/) | Runnable Python and LangGraph/LangChain harness examples (core demos + real-world support refund examples) with ASD-STE100 comments |
 | [interview/](./interview/) | Real interview Q&As, what interviewers actually look for, and lessons distilled from `live-interview-question-answer/` |
+
+## Real-World Example: Customer Support Refund Agent
+
+Imagine an online store support bot. A customer asks: *"Please refund my order."*
+
+The **model** reads the ticket and writes replies. The **harness** protects the company money:
+1. **Lookup tool (`allow`):** Reads the order amount and date from the database.
+2. **Policy rule in code:** Blocks refunds when the order is older than 30 days (not by prompt alone).
+3. **Permission gate (`ask`):** Asks a human to approve refunds over \$50.
+4. **Audit log:** Records every refund action for review.
+
+See both working code versions in [`code/real_world_simple.py`](./code/real_world_simple.py) (simple Python) and [`code/real_world_langchain.py`](./code/real_world_langchain.py) (LangChain + LangGraph).
 
 ---
 
