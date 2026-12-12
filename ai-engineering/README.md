@@ -14,6 +14,7 @@ A central place in `Learning` to explore AI Engineering concepts, architecture p
 | 02 | [Prompt & Context Engineering](./02-prompt-engineering-and-context.md) | System prompts, few-shot, CoT, context budgets, compaction, prompt injection defense |
 | 03 | [RAG & Hybrid Search](./03-rag-and-vector-search.md) | Chunking strategies, embeddings, BM25 + dense hybrid search, reranking, grounding & citations |
 | 04 | [AI Agents & Agent Harness](./04-ai-agents-and-harness.md) | Tool-calling loops, agent harness, sandboxing, MCP, memory, human-in-the-loop, failure modes |
+| 04a | [Agent Harness (Deep Dive & Interview Prep)](./harness/) | Complete harness architecture, core loop, Coding-Agent CLI blueprint, and [`harness/interview/`](./harness/interview/) Q&As from `live-interview-question-answer` |
 | 05 | [Evals, Observability & Guardrails](./05-evals-observability-and-guardrails.md) | Golden datasets, deterministic vs LLM-as-judge evals, tracing, cost/latency metrics, safety guardrails |
 | 06 | [Production AI System Design](./06-production-ai-system-design.md) | Streaming (SSE), async queues, model fallbacks, semantic caching, RAG vs fine-tuning vs prompting |
 
