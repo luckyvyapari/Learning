@@ -14,6 +14,7 @@ A stronger harness often improves reliability, safety, and cost more than switch
 |---|---|
 | [01-harness-architecture-and-loop.md](./01-harness-architecture-and-loop.md) | Complete breakdown of harness components, the turn-by-turn execution loop, Harness vs Sandbox, context compaction, memory, hooks, sub-agents, and Agent vs Eval vs Test harnesses |
 | [02-coding-agent-and-production-patterns.md](./02-coding-agent-and-production-patterns.md) | Production blueprints: Coding-Agent CLI design, precise patch edits, verification-and-retry loops, hallucination defense layers, and tool-level security against jailbreaks |
+| [code/](./code/) | Runnable Python agent harness example with ASD-STE100 Simplified Technical English comments |
 | [interview/](./interview/) | Real interview Q&As, what interviewers actually look for, and lessons distilled from `live-interview-question-answer/` |
 
 ---
