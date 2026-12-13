@@ -278,26 +278,211 @@ Time split for a 45–60 min interview: **10 / 15 / 20 / 15**. Better to cover a
 **Remember:** registry + health/heartbeats = dynamic lookup; pick client-side (fast, more code) or server-side (simple, extra hop); protect the registry itself.
 
 ## 16. Circuit Breakers & Resilience
-- **Cascade failure:** one slow dependency exhausts threads/connection pool in callers, which then fail their callers… whole system down from one external issue.
-- **Circuit breaker** (like a house breaker): when a dependency keeps failing, stop calling it and **fail fast**.
-- **Three states**
-  1. **Closed** — normal; counts successes/failures.
-  2. **Open** — threshold exceeded (e.g. 50% failures in last 10, or 5 consecutive): all calls fail immediately in ms; service gets time to recover.
-  3. **Half-open** — after timeout (30 s–1 min) let one test request through; success → closed, failure → open again.
-- **Numbers:** 1,000 req/s to a DB whose calls now take 10 s instead of 10 ms → without a breaker, 10,000 blocked requests after 10 s and a frozen service; with one, it opens after ~5 failures and the other ~9,995 fail instantly while the service stays responsive.
-- **Netflix Hystrix** popularised it (~100B requests/day). Recommendation service down → show popular/trending (**graceful degradation**).
-- **Fallbacks:** cached data from 5 min ago; queue payments to process later; browse categories instead of search; generic popular content.
-- **Config knobs:** failure threshold, open-state timeout (30 s fast-recovering … 5 min), minimum request volume (e.g. ≥20 req/s) to avoid false trips on low traffic.
-- **Related protections:** **bulkheads** (separate breaker per operation, so profile-fetch failing doesn't kill auth), **rate limiting** (e.g. max 100 req/s even when healthy), **aggressive timeouts** (~1 s, not 30 s).
-- **Resilience layers:** 1) timeouts on every external call · 2) retries with **exponential backoff** · 3) circuit breakers · 4) bulkheads · 5) fallbacks.
-- **Amazon Prime Day:** recommendations down → best sellers; reviews down → hide reviews but keep products + prices.
-- **Incident:** slow inventory DB query cascaded through checkout → cart → front-end, site down in 5 min. With breakers: inventory breaker opened, checkout used 5-minute-old cached inventory, ~95% of orders still completed.
-- Also acts as automatic rollback safety: bad deploy starts failing → breakers open.
-- **Test with chaos** (Netflix Chaos Monkey) — better to find a misconfigured breaker in a drill than in a 2 am outage.
-- **Practical tips:** clear error messages ("temporarily unavailable, retry in 30 s", not a bare 500); monitor how often breakers open; tune per business impact (payments get more retries/longer timeouts than recommendations).
-- **Libraries:** Spring Boot (Hystrix, **Resilience4j**), Node.js (**opossum**), Python (**pybreaker**), Istio (mesh-level).
 
-**Remember:** fail fast, degrade gracefully; timeouts → retries (backoff) → breaker → bulkhead → fallback.
+### What it is (and what it is NOT)
+A circuit breaker is **not a load balancer and not a separate server**. It is a small piece of **code (or a proxy) on the *caller* side** that wraps every call to another service. It watches the results of those calls and, when the other service keeps failing, **stops calling it for a while** and returns an error/fallback immediately.
+
+| | Load balancer (lectures 11–13) | Circuit breaker (this lecture) |
+|---|---|---|
+| Question it answers | *Which* server gets this request? | *Should I even call* this service right now? |
+| Where it lives | Separate box/service in front of a server pool | Inside the calling service (library) or in its sidecar proxy |
+| Reacts to | Load and server health (picks a healthy one) | Repeated failures/slowness of a dependency |
+| Goal | Spread traffic evenly | Stop failures from spreading (cascade) |
+| Typical action | Route to another server | Fail fast, return fallback, give dependency time to recover |
+
+They **work together**: the LB routes among healthy instances; the breaker protects you when the *whole dependency* is sick (e.g. every payment-gateway instance is slow) and there is nowhere healthy to route.
+
+### Where it sits
+
+```
+ User ──► Checkout Service ──► [ Circuit Breaker ] ──► Payment Service (or 3rd-party API)
+          (the caller)          ▲ lives HERE            (the dependency that may be failing)
+                                │ counts successes/failures of this one call
+```
+One breaker per dependency (better: per operation) inside the caller. Calls go through it; it never sits "in front of your whole system".
+
+### The problem it solves: cascade failure
+Without a breaker, a slow dependency drags everyone down:
+1. Payment gateway starts taking 30 s instead of 1 s.
+2. Every checkout request waits 30 s → threads and connection pool fill up.
+3. Checkout service stops responding → services that call *it* (cart, web front-end) also block.
+4. Whole site is down, though only one external service was sick.
+
+With a breaker, after a few failures it **opens**: calls fail in milliseconds, threads are freed, checkout stays alive and can show "payment temporarily unavailable" or use a fallback.
+
+### The three states
+
+```
+          failures ≥ threshold
+  CLOSED ─────────────────────────► OPEN
+ (normal)                         (fail fast, no calls sent)
+     ▲                                │ after reset timeout (e.g. 30 s)
+     │ test call succeeds             ▼
+     └──────────────────────────── HALF-OPEN
+                                  (let 1 test call through)
+                                  test fails → back to OPEN
+```
+- **Closed** — normal; calls pass through; failures are counted.
+- **Open** — trips when e.g. 5 consecutive failures, or 50% failures in the last 10 calls. All calls fail instantly (ms). Dependency gets breathing room.
+- **Half-open** — after the timeout, allow one trial call. Success → closed; failure → open again.
+
+**Numbers:** 1,000 req/s to a DB whose calls now take 10 s instead of 10 ms. No breaker → after 10 s you have 10,000 blocked requests, thread pool exhausted, service frozen. With breaker → opens after ~5 failures, the other ~9,995 fail instantly, service stays responsive.
+
+### Code — a breaker from scratch (Node.js, ~40 lines, tested)
+```js
+class CircuitBreaker {
+  constructor(fn, { failureThreshold = 5, resetTimeoutMs = 30000, timeoutMs = 1000 } = {}) {
+    this.fn = fn;                       // the risky call (e.g. HTTP request to payment service)
+    this.failureThreshold = failureThreshold;
+    this.resetTimeoutMs = resetTimeoutMs;
+    this.timeoutMs = timeoutMs;         // per-call timeout (never wait forever)
+    this.state = "CLOSED";
+    this.failures = 0;
+    this.openedAt = 0;
+  }
+
+  async call(...args) {
+    if (this.state === "OPEN") {
+      if (Date.now() - this.openedAt < this.resetTimeoutMs) {
+        throw new Error("CIRCUIT_OPEN");          // fail fast, no network call
+      }
+      this.state = "HALF_OPEN";                    // timeout over: allow a trial call
+    }
+    try {
+      const result = await Promise.race([
+        this.fn(...args),
+        new Promise((_, rej) => setTimeout(() => rej(new Error("TIMEOUT")), this.timeoutMs)),
+      ]);
+      this.#onSuccess();
+      return result;
+    } catch (err) {
+      this.#onFailure();
+      throw err;
+    }
+  }
+
+  #onSuccess() { this.failures = 0; this.state = "CLOSED"; }
+
+  #onFailure() {
+    this.failures++;
+    if (this.state === "HALF_OPEN" || this.failures >= this.failureThreshold) {
+      this.state = "OPEN";
+      this.openedAt = Date.now();
+    }
+  }
+}
+```
+
+**Using it with a fallback (graceful degradation):**
+```js
+const callPaymentApi = (order) => fetch("http://payment-service/charge", {
+  method: "POST", body: JSON.stringify(order),
+}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+
+const paymentBreaker = new CircuitBreaker(callPaymentApi, {
+  failureThreshold: 5,     // trip after 5 failures in a row
+  resetTimeoutMs: 30000,   // stay open 30 s, then try one test call
+  timeoutMs: 1000,         // treat >1 s as a failure
+});
+
+async function checkout(order) {
+  try {
+    return await paymentBreaker.call(order);
+  } catch (err) {
+    // CIRCUIT_OPEN, TIMEOUT or HTTP error -> fallback instead of hanging
+    await queue.add("retry-payment", order);   // process later when service recovers
+    return { status: "PENDING", message: "Payment delayed, we'll confirm shortly" };
+  }
+}
+```
+Test run of the class (threshold 3, reset 200 ms): calls 1–2 fail while CLOSED, call 3 trips it to OPEN, calls 4–5 fail instantly with `CIRCUIT_OPEN`, and after the wait the trial call succeeds and it returns to CLOSED.
+
+### Code — production libraries (use these, don't hand-roll)
+**Node.js — opossum**
+```js
+const CircuitBreaker = require("opossum");
+const breaker = new CircuitBreaker(callPaymentApi, {
+  timeout: 1000,                  // call counts as failed after 1 s
+  errorThresholdPercentage: 50,   // open when 50% of calls fail
+  resetTimeout: 30000,            // half-open after 30 s
+  volumeThreshold: 10,            // ignore until at least 10 calls (avoids false trips)
+});
+breaker.fallback((order) => ({ status: "PENDING" }));
+const result = await breaker.fire(order);
+```
+**Java / Spring Boot — Resilience4j**
+```java
+@CircuitBreaker(name = "payment", fallbackMethod = "paymentFallback")
+public PaymentResult charge(Order o) { return paymentClient.charge(o); }
+
+public PaymentResult paymentFallback(Order o, Throwable t) { return PaymentResult.pending(); }
+```
+```yaml
+resilience4j.circuitbreaker.instances.payment:
+  slidingWindowSize: 10
+  failureRateThreshold: 50
+  waitDurationInOpenState: 30s
+  permittedNumberOfCallsInHalfOpenState: 1
+```
+**Python — pybreaker**
+```python
+import pybreaker
+breaker = pybreaker.CircuitBreaker(fail_max=5, reset_timeout=30)
+
+@breaker
+def charge(order): return requests.post("http://payment-service/charge", json=order, timeout=1)
+
+try:
+    charge(order)
+except pybreaker.CircuitBreakerError:
+    return {"status": "PENDING"}        # fallback
+```
+**No code changes: service mesh (Istio)** — the sidecar proxy does it via config:
+```yaml
+apiVersion: networking.istio.io/v1
+kind: DestinationRule
+metadata: { name: payment }
+spec:
+  host: payment-service
+  trafficPolicy:
+    outlierDetection:            # = circuit breaking: eject failing instances
+      consecutive5xxErrors: 5
+      interval: 10s
+      baseEjectionTime: 30s
+```
+(Mesh-level breakers eject bad *instances*; app-level libraries like above also protect against the *whole* dependency being down and let you code a fallback.)
+
+### Fallbacks (what to do when open)
+- Cached data from 5 min ago instead of live data.
+- Queue the work (payments) and process later.
+- Show browse categories if search is down; popular/trending if personalisation is down (Netflix Hystrix: recommendations fail → show trending; core playback still works).
+- Hide non-essential parts (Amazon: reviews down → still show product + price).
+
+### Tuning knobs
+- **Failure threshold** — consecutive failures or % in a rolling window.
+- **Open timeout** — 30 s for fast-recovering services, up to ~5 min for slow ones.
+- **Minimum volume** — don't trip on tiny traffic where a few errors are normal (e.g. need ≥20 calls).
+- **Per-call timeout** — aggressive (~1 s for most calls). Fail fast and retry; never wait 30 s for something that normally takes 100 ms.
+
+### The 5 resilience layers (use together, in this order)
+1. **Timeouts** on every external call.
+2. **Retries with exponential backoff** (wait 1 s, 2 s, 4 s… + jitter); only for idempotent calls.
+3. **Circuit breaker** — stops retries from hammering a dead service.
+4. **Bulkheads** — separate breaker/thread pool per operation, so `fetchProfile` failing doesn't block `authenticate`.
+5. **Fallbacks** — graceful degradation.
+
+Also: **rate limiting** (cap e.g. 100 req/s even when healthy) prevents self-inflicted overload.
+
+### Real incident (why it matters)
+Slow inventory-DB query → checkout waited on inventory → cart waited on checkout → front-end waited on cart → site down in 5 min. With breakers: inventory breaker opened, checkout used 5-minute-old cached stock, ~95% of orders still completed. Breakers also act as an automatic safety net on bad deploys (new version fails → breaker opens → traffic stops going to it).
+
+### Practice
+- Return a clear error when open ("temporarily unavailable, retry in 30 s"), not a bare 500.
+- **Monitor** breaker state; frequent opens mean a real upstream problem.
+- Tune per business impact (payments: more careful retries/longer waits than recommendations).
+- Test with chaos (Netflix **Chaos Monkey**) — find a misconfigured breaker in a drill, not in a 2 am outage.
+
+**Remember:** a circuit breaker is a *caller-side guard*, not a load balancer. Load balancer = pick a healthy server; circuit breaker = stop calling a sick dependency. Fail fast, degrade gracefully: timeouts → retries (backoff) → breaker → bulkhead → fallback.
 
 ---
 
