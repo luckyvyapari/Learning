@@ -23,10 +23,12 @@ PDF / Invoice / Query
 
 ---
 
-## Runnable Starter Code (`src/`)
+## Runnable Starter Code (`src/` & `tests/`)
 
-- [`src/app.py`](./src/app.py) — FastAPI service with Pydantic schema validation, cost-aware model routing, structured invoice extraction, and step-level tracing spans.
-- [`src/eval_runner.py`](./src/eval_runner.py) — Golden-dataset evaluation runner checking field accuracy and latency before release.
+- [`pyproject.toml`](./pyproject.toml) — Package metadata, dependencies, and pytest configuration.
+- [`src/app.py`](./src/app.py) — FastAPI service with Pydantic schema validation, GSTIN/arithmetic verification, cost-aware model routing, and trace spans.
+- [`src/eval_runner.py`](./src/eval_runner.py) — Golden-dataset evaluation runner checking extraction accuracy and latency before release.
+- [`tests/test_app.py`](./tests/test_app.py) — `pytest` unit tests for valid extraction, math-mismatch rejection, GSTIN validation, and model routing.
 
 ---
 
