@@ -253,6 +253,7 @@ What our own eval runs found, and how each was fixed in code without a judge:
 | Golden-set eval | phi4 returned 3 of 9 keys on buyer-first invoices | Mark every key **required** (nullable) in the structured-output schema |
 | Trace file (`traces/spans.jsonl`) | llama3.2 put the **date** `17/01/2026` in invoice_number; it is in the page, so grounding passed | Reject a date-shaped invoice number |
 | MLflow trace | The agent *said* "approved" without calling the tool | Approval only through the tool; code guardrail + safety net |
+| Cascade eval (failed-case table) | The 14B model copied the 3B model's misread lakh amount because the escalation feedback quoted it (anchoring) | Feedback names the failed check, never the failed values: cascade 0.967 → 1.000 |
 
 ---
 

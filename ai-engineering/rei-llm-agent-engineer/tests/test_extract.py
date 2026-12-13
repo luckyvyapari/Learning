@@ -1,7 +1,7 @@
 """Cascade routing, cost accounting and tracing, with a scripted LLM."""
 
 from conftest import DOC_TEXT, GOOD, per_model, reply
-from rei_agent.extract import Tier, extract_invoice
+from rei_agent.extract import Tier, extract_invoice, feedback_hints
 from rei_agent.llm import ScriptedClient
 
 SMALL, LARGE = Tier("small", 0.02, 0.04), Tier("large", 0.10, 0.20)
@@ -22,7 +22,7 @@ def test_escalates_with_validation_errors_as_feedback():
     r = extract_invoice(DOC, client, TIERS)
     assert r.decision == "accepted" and r.escalated and r.final_model == "large"
     feedback = client.calls[1]["messages"][-1]["content"]
-    assert "Arithmetic mismatch" in feedback
+    assert "did not equal the total" in feedback
     assert "after escalation" in r.reason
 
 
@@ -67,3 +67,21 @@ def test_trace_records_why(spans):
     assert root.attributes["rei.final_model"] == "large"
     # every span belongs to the same trace
     assert len({s.context.trace_id for s in spans.get_finished_spans()}) == 1
+
+
+def test_feedback_never_leaks_the_wrong_values():
+    """Anchoring bug: quoting the misread number made the large model copy it."""
+    client = per_model(small={**GOOD, "subtotal": 13500064.45, "total": 99.0}, large=GOOD)
+    extract_invoice(DOC, client, TIERS)
+    feedback = client.calls[1]["messages"][-1]["content"]
+    for leaked in ("13500064.45", "99.0", "11800"):
+        assert leaked not in feedback
+
+
+def test_every_validation_error_has_a_specific_hint():
+    errors = ["Arithmetic mismatch: 1 + 2 != 4", "CGST 1 != SGST 2: intra-state tax must split equally",
+              "GSTIN 'X' fails the check digit (expected N)",
+              "invoice_number '17/01/2026' is a date, not an invoice number",
+              "vendor_gstin 'X' does not appear in the document (invented?)"]
+    hints = feedback_hints(errors)
+    assert len(hints) == len(errors) and not any("A validation check failed" in h for h in hints)

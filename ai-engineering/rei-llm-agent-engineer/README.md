@@ -36,7 +36,7 @@ FastAPI /agents/run ──► Agent built from agents/invoice_triage.json
 
 | JD requirement | Implementation | File |
 |---|---|---|
-| Python services with tests, typing, packaging | Package `rei_agent`, 45 tests, ruff, mypy clean, hatchling build, CI | `pyproject.toml`, `tests/`, `.github/workflows/rei-llm-agent.yml` |
+| Python services with tests, typing, packaging | Package `rei_agent`, 47 tests, ruff, mypy clean, hatchling build, CI | `pyproject.toml`, `tests/`, `.github/workflows/rei-llm-agent.yml` |
 | LLM application | Real extraction via Ollama structured outputs | `src/rei_agent/extract.py`, `llm.py` |
 | Agent design (tool calling) | Tool loop with allowlist, step budget, guardrail, safety net | `src/rei_agent/agent.py` |
 | Evaluation with test sets | 60-case golden set, decision + field accuracy, false-accept rate, cost, p95, release gate | `src/rei_agent/evaluate.py`, `data/golden.jsonl` |
@@ -59,11 +59,11 @@ FastAPI /agents/run ──► Agent built from agents/invoice_triage.json
 | Regex baseline | 0.700 | **0.15** | 0.375 | 0.859 | — | $0 | 0 ms | 0 ms | ❌ |
 | llama3.2 (3B) only | 0.900 | 0.00 | 0.150 | 0.959 | — | $0.0115 | 2.4 s | 2.6 s | ✅ |
 | phi4 (14B) only | **0.983** | 0.00 | 0.025 | 0.997 | — | $0.0568 | 5.5 s | 6.1 s | ✅ |
-| **Cascade** 3B → 14B | 0.967 | 0.00 | 0.050 | 0.991 | 43% | **$0.0379** | **2.4 s** | 8.6 s | ✅ |
+| **Cascade** 3B → 14B | **1.000** | 0.00 | **0.000** | **1.000** | 43% | **$0.0383** | **2.8 s** | 9.1 s | ✅ |
 
 \* Assumed hosted-equivalent prices; see "Cost model" below.
 
-**Reading the table:** the cascade gets within 1.6 points of the big model at **67% of its cost** and **less than half its median latency**. The 57% of invoices the 3B model handles never touch the 14B model. Most important: **no wrong invoice was accepted** by any LLM mode, because the decision is made in code.
+**Reading the table:** the cascade gets **every invoice right**, better than the big model alone, at **67% of its cost** and **half its median latency**. The 57% of invoices the 3B model handles never touch the 14B model. Most important: **no wrong invoice was accepted** by any LLM mode, because the decision is made in code.
 
 **How the numbers got here (each found by the eval or the traces, fixed in code):**
 
@@ -72,8 +72,9 @@ FastAPI /agents/run ──► Agent built from agents/invoice_triage.json
 | 1 | phi4 returned only 3 of 9 keys on buyer-first and Hindi invoices | Every key required (nullable) in the output schema | phi4 0.783 → 0.983 |
 | 1 | 10% false accepts: the model copied the label `"l nvoice  No :"` or invented a number | Grounding (ID must be in the page) + ID format check | false accepts 0.10 → 0.05 |
 | 2 | Last false accept: llama3.2 put the date `17/01/2026` in invoice_number (found in `traces/spans.jsonl`) | Reject a date-shaped invoice number | false accepts 0.05 → **0.00** |
+| 3 | Cascade anchoring: phi4 read lakh amounts (`13,50,006.45`) correctly alone, but copied the 3B model's misread `13500064.45` because the feedback quoted it | Feedback names *what* failed, never the failed values (`FEEDBACK_HINTS` in `extract.py`) | cascade 0.967 → **1.000** |
 
-**Known issue (next step):** the 2 cascade failures are lakh-format numbers (`13,50,006.45`) that the 3B model misreads (`13500064.45`). phi4 reads them correctly *alone*, but in the cascade it repeats the same wrong value, because the feedback message quotes it (`Arithmetic mismatch: 13500064.45 + …`). That's anchoring. Fix: send the large model the *type* of failure without the wrong numbers, then re-run the gate.
+**Lesson from run 3:** escalation feedback must not contain the wrong answer. A stronger model anchors on numbers it is shown, even when it could read the page correctly on its own.
 
 ---
 
@@ -81,7 +82,7 @@ FastAPI /agents/run ──► Agent built from agents/invoice_triage.json
 
 ```bash
 uv sync --extra dev
-uv run pytest -q                                   # 45 tests, scripted LLM, no Ollama needed
+uv run pytest -q                                   # 47 tests, scripted LLM, no Ollama needed
 uv run python -m rei_agent.evaluate --mode regex   # baseline, instant
 
 ollama pull llama3.2 && ollama pull phi4

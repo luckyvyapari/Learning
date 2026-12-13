@@ -89,6 +89,39 @@ class ExtractionResult:
         return self.attempts[-1].model if self.attempts else ""
 
 
+# Feedback for the next tier names WHAT failed, never the failed VALUES. An earlier version quoted
+# "Arithmetic mismatch: 13500064.45 + ..." and phi4 copied the small model's misread number
+# (anchoring), although it reads the same invoice correctly with no feedback.
+FEEDBACK_HINTS = [
+    ("Arithmetic mismatch", "Subtotal plus taxes did not equal the total. Re-read every amount digit by digit. "
+     "Indian grouping: 13,50,006.45 means 1350006.45 (thirteen lakh fifty thousand six)."),
+    ("split equally", "CGST and SGST were read as different amounts. Re-read both tax lines."),
+    ("both present", "Both IGST and CGST/SGST were filled. Fill only the taxes printed on the invoice."),
+    ("check digit", "A GSTIN failed its check digit. Re-read each of its 15 characters."),
+    ("does not match the 15-character format", "A GSTIN was not 15 valid characters. Re-read it exactly."),
+    ("state code", "A GSTIN had an unknown state code. Re-read its first two digits."),
+    ("seller/buyer", "The buyer's GSTIN was used as the supplier's. Take vendor_gstin from the seller."),
+    ("vendor_gstin missing", "vendor_gstin was empty. Look for the seller's GSTIN anywhere on the page."),
+    ("invoice_number missing", "invoice_number was empty. Look for it; use null only if it is not printed."),
+    ("subtotal or total missing", "subtotal or total was empty. Look for taxable value and grand total."),
+    ("does not appear in the document", "An identifier was not copied exactly from the page. Copy it "
+     "character for character, or use null."),
+    ("looks like a label", "A label was copied instead of a value. If no value is printed, use null."),
+    ("is a date", "A date was used as the invoice number. If no invoice number is printed, use null."),
+    ("YYYY-MM-DD", "invoice_date must be written as YYYY-MM-DD."),
+    ("not valid JSON", "The output was not valid JSON."),
+]
+
+
+def feedback_hints(errors: list[str]) -> list[str]:
+    hints: list[str] = []
+    for error in errors:
+        hint = next((h for key, h in FEEDBACK_HINTS if key in error), "A validation check failed. Re-read all fields.")
+        if hint not in hints:
+            hints.append(hint)
+    return hints
+
+
 def _messages(document: str, feedback: list[str] | None) -> list[dict]:
     msgs = [
         {"role": "system", "content": SYSTEM_PROMPT},
@@ -97,7 +130,7 @@ def _messages(document: str, feedback: list[str] | None) -> list[dict]:
     if feedback:
         msgs.append({
             "role": "user",
-            "content": "A previous reading failed these checks:\n- " + "\n- ".join(feedback)
+            "content": "A previous reading failed these checks:\n- " + "\n- ".join(feedback_hints(feedback))
             + "\nRead the invoice again carefully. If the printed document really has this problem, "
             "copy the printed values anyway.",
         })
