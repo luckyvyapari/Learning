@@ -1,0 +1,6 @@
+.venv/
+.env
+outputs/
+.deepeval/
+mlruns/
+__pycache__/

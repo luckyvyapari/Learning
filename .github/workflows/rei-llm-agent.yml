@@ -1,0 +1,57 @@
+name: rei-llm-agent
+
+on:
+  push:
+    paths: ["ai-engineering/rei-llm-agent-engineer/**", ".github/workflows/rei-llm-agent.yml"]
+  pull_request:
+    paths: ["ai-engineering/rei-llm-agent-engineer/**"]
+  workflow_dispatch:
+    inputs:
+      llm_eval:
+        description: "Also run the golden-set eval against a small Ollama model (slow)"
+        type: boolean
+        default: false
+
+defaults:
+  run:
+    working-directory: ai-engineering/rei-llm-agent-engineer
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync --extra dev
+      - run: uv run ruff check src tests
+      - run: uv run mypy src
+      - run: uv run pytest -q
+      - name: Golden set is reproducible
+        run: |
+          uv run python -m rei_agent.datagen
+          git diff --exit-code data/golden.jsonl
+
+  llm-eval:
+    if: github.event_name == 'workflow_dispatch' && inputs.llm_eval
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      REI_SMALL_MODEL: llama3.2
+      REI_LARGE_MODEL: llama3.2
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - run: uv sync
+      - name: Start Ollama
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          ollama serve & sleep 5
+          ollama pull llama3.2
+      - name: Release gate (small model, CPU runner)
+        run: uv run python -m rei_agent.evaluate --mode small --min-decision-accuracy 0.6 --max-false-accept 0.0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: eval-report
+          path: ai-engineering/rei-llm-agent-engineer/reports/

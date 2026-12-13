@@ -17,6 +17,14 @@ A central place in `Learning` to explore AI Engineering concepts, architecture p
 | 04a | [Agent Harness (Deep Dive & Interview Prep)](./harness/) | Complete harness architecture, core loop, Coding-Agent CLI blueprint, and [`harness/interview/`](./harness/interview/) Q&As from `live-interview-question-answer` |
 | 05 | [Evals, Observability & Guardrails](./05-evals-observability-and-guardrails.md) | Golden datasets, deterministic vs LLM-as-judge evals, tracing, cost/latency metrics, safety guardrails |
 | 06 | [Production AI System Design](./06-production-ai-system-design.md) | Streaming (SSE), async queues, model fallbacks, semantic caching, RAG vs fine-tuning vs prompting |
+| 07 | [LLM Eval & Tracing Tools](./07-llm-eval-and-tracing-tools.md) | Ragas, DeepEval, MLflow Evaluate, MLflow Tracing, LangSmith: what, when, comparison, working examples |
+
+## Runnable Projects
+
+| Project | What It Is |
+|---|---|
+| [`rei-llm-agent-engineer/`](./rei-llm-agent-engineer/) | GST invoice extraction: model cascade (llama3.2 → phi4), code-level validation (GSTIN check digit, arithmetic, grounding), OpenTelemetry tracing, 60-case golden-set release gate, tool-calling triage agent |
+| [`llm-eval-tracing-tools/`](./llm-eval-tracing-tools/) | The same invoices scored and traced with Ragas, DeepEval, MLflow and LangSmith, all running locally on Ollama |
 
 ---
 
@@ -40,5 +48,5 @@ A central place in `Learning` to explore AI Engineering concepts, architecture p
 1. Start with **01 LLM Fundamentals** and **02 Prompt & Context Engineering** to understand model behavior and token/latency mechanics.
 2. Read **03 RAG & Hybrid Search** for grounding models on private/fresh data.
 3. Move to **04 AI Agents & Agent Harness** for tool use, loops, and execution safety.
-4. Master **05 Evals, Observability & Guardrails** — the difference between a demo and production.
+4. Master **05 Evals, Observability & Guardrails** — the difference between a demo and production. Then run the tools yourself with **07 LLM Eval & Tracing Tools**.
 5. Tie everything together in **06 Production AI System Design** and test yourself with the [AI/LLM/Agents Interview Index](../live-interview-question-answer/by-topic/ai-llm-agents.md).

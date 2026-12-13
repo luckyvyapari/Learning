@@ -1,0 +1,965 @@
+{
+  "summary": {
+    "mode": "regex",
+    "models": [
+      "regex"
+    ],
+    "cases": 60,
+    "decision_accuracy": 0.7,
+    "false_accept_rate": 0.15,
+    "false_reject_rate": 0.375,
+    "field_accuracy": {
+      "vendor_gstin": 0.875,
+      "invoice_number": 0.75,
+      "invoice_date": 1.0,
+      "subtotal": 0.625,
+      "cgst": 1.0,
+      "sgst": 1.0,
+      "igst": 1.0,
+      "total": 0.625
+    },
+    "accuracy_by_kind": {
+      "bad_checksum": 1.0,
+      "bad_math": 1.0,
+      "hindi_labels": 0.0,
+      "igst_buyer_first": 1.0,
+      "lakh_words": 1.0,
+      "missing_number": 0.4,
+      "mixed_rate": 1.0,
+      "ocr_noise": 0.0,
+      "plain": 1.0,
+      "round_off": 0.0,
+      "table_intra": 1.0,
+      "unequal_split": 1.0
+    },
+    "escalation_rate": 0.0,
+    "cost_usd_per_1k_docs": 0.0,
+    "tokens_per_doc": 0,
+    "latency_ms_p50": 0.0,
+    "latency_ms_p95": 0.1
+  },
+  "rows": [
+    {
+      "id": "plain-0",
+      "kind": "plain",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.9,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "plain-1",
+      "kind": "plain",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.2,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "plain-2",
+      "kind": "plain",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "plain-3",
+      "kind": "plain",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "plain-4",
+      "kind": "plain",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "table_intra-0",
+      "kind": "table_intra",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "table_intra-1",
+      "kind": "table_intra",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "table_intra-2",
+      "kind": "table_intra",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "table_intra-3",
+      "kind": "table_intra",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "table_intra-4",
+      "kind": "table_intra",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "igst_buyer_first-0",
+      "kind": "igst_buyer_first",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "igst_buyer_first-1",
+      "kind": "igst_buyer_first",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "igst_buyer_first-2",
+      "kind": "igst_buyer_first",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "igst_buyer_first-3",
+      "kind": "igst_buyer_first",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "igst_buyer_first-4",
+      "kind": "igst_buyer_first",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "lakh_words-0",
+      "kind": "lakh_words",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "lakh_words-1",
+      "kind": "lakh_words",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "lakh_words-2",
+      "kind": "lakh_words",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "lakh_words-3",
+      "kind": "lakh_words",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "lakh_words-4",
+      "kind": "lakh_words",
+      "expected": "accepted",
+      "got": "accepted",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "hindi_labels-0",
+      "kind": "hindi_labels",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "hindi_labels-1",
+      "kind": "hindi_labels",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "hindi_labels-2",
+      "kind": "hindi_labels",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.1,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "hindi_labels-3",
+      "kind": "hindi_labels",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "hindi_labels-4",
+      "kind": "hindi_labels",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "ocr_noise-0",
+      "kind": "ocr_noise",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "ocr_noise-1",
+      "kind": "ocr_noise",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "ocr_noise-2",
+      "kind": "ocr_noise",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "ocr_noise-3",
+      "kind": "ocr_noise",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "ocr_noise-4",
+      "kind": "ocr_noise",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "round_off-0",
+      "kind": "round_off",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "round_off-1",
+      "kind": "round_off",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "round_off-2",
+      "kind": "round_off",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "round_off-3",
+      "kind": "round_off",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "round_off-4",
+      "kind": "round_off",
+      "expected": "accepted",
+      "got": "rejected",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "mixed_rate-0",
+      "kind": "mixed_rate",
+      "expected": "needs_review",
+      "got": "needs_review",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "mixed_rate-1",
+      "kind": "mixed_rate",
+      "expected": "needs_review",
+      "got": "needs_review",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "mixed_rate-2",
+      "kind": "mixed_rate",
+      "expected": "needs_review",
+      "got": "needs_review",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "mixed_rate-3",
+      "kind": "mixed_rate",
+      "expected": "needs_review",
+      "got": "needs_review",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "mixed_rate-4",
+      "kind": "mixed_rate",
+      "expected": "needs_review",
+      "got": "needs_review",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "bad_checksum-0",
+      "kind": "bad_checksum",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "GSTIN '27PKFPD6655N1ZE' fails the check digit (expected B)"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_checksum-1",
+      "kind": "bad_checksum",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "GSTIN '24NVUCM1693N1ZB' fails the check digit (expected 4)",
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_checksum-2",
+      "kind": "bad_checksum",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "GSTIN '09FUBPD9693Q1Z4' fails the check digit (expected L)"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_checksum-3",
+      "kind": "bad_checksum",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "GSTIN '19ILBFC2479T1Z6' fails the check digit (expected T)"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_checksum-4",
+      "kind": "bad_checksum",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "GSTIN '07JHKFV1857Z1ZN' fails the check digit (expected 6)"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_math-0",
+      "kind": "bad_math",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_math-1",
+      "kind": "bad_math",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "Arithmetic mismatch: 645678.4 + 180789.95 != 827368.35"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_math-2",
+      "kind": "bad_math",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "Arithmetic mismatch: 749655.3 + 209903.48 != 960558.78"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_math-3",
+      "kind": "bad_math",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "Arithmetic mismatch: 10692.56 + 1924.66 != 12717.22"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "bad_math-4",
+      "kind": "bad_math",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "unequal_split-0",
+      "kind": "unequal_split",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "CGST 15425.58 != SGST 15725.58: intra-state tax must split equally"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "unequal_split-1",
+      "kind": "unequal_split",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "CGST 10370.43 != SGST 10670.43: intra-state tax must split equally"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "unequal_split-2",
+      "kind": "unequal_split",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "unequal_split-3",
+      "kind": "unequal_split",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "CGST 72201.24 != SGST 72501.24: intra-state tax must split equally"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "unequal_split-4",
+      "kind": "unequal_split",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "missing_number-0",
+      "kind": "missing_number",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    },
+    {
+      "id": "missing_number-1",
+      "kind": "missing_number",
+      "expected": "rejected",
+      "got": "accepted",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "missing_number-2",
+      "kind": "missing_number",
+      "expected": "rejected",
+      "got": "accepted",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "missing_number-3",
+      "kind": "missing_number",
+      "expected": "rejected",
+      "got": "accepted",
+      "ok": false,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [],
+      "reason": ""
+    },
+    {
+      "id": "missing_number-4",
+      "kind": "missing_number",
+      "expected": "rejected",
+      "got": "rejected",
+      "ok": true,
+      "model": "regex",
+      "escalated": false,
+      "cost_usd": 0.0,
+      "latency_ms": 0.0,
+      "tokens": 0,
+      "errors": [
+        "invoice_number missing",
+        "subtotal or total missing"
+      ],
+      "reason": ""
+    }
+  ]
+}
