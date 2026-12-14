@@ -2,6 +2,18 @@
 
 An **Agent** is an LLM running inside a **control loop** that can observe state, decide which tool to call, execute the tool, and iterate until a goal is met.
 
+## AI Agent vs Agentic AI
+
+| Aspect | AI Agent | Agentic AI |
+|---|---|---|
+| **Scope** | A **single autonomous unit** (1 LLM + loop + tools + memory) handling a scoped task | The **overall system/paradigm** where multiple agents, workflows, and tools collaborate toward a broad goal |
+| **Autonomy** | Executes a task within defined tool & step limits | Plans, decomposes goals, delegates across sub-agents, reflects, and adapts over longer horizons |
+| **Architecture** | `Prompt -> LLM -> Tool -> Observe -> Repeat` | Multi-agent orchestration (planner, executor, verifier/evaluator, memory, HITL gates) |
+| **Example** | An invoice-extraction agent that reads a PDF, validates GSTIN, and flags mismatches | An end-to-end finance ops platform where an extraction agent, reconciliation agent, and approval/alert agent coordinate |
+
+- **Interview 1-Liner:** *"An **AI Agent** is a single LLM-in-a-loop with tools solving a specific task; **Agentic AI** is the broader multi-step/multi-agent system design—planning, tool orchestration, memory, reflection, and guardrails—that lets AI achieve complex end-to-end outcomes."*
+- **Simple Hinglish:** **AI Agent** = ek single worker (model + tools + loop) jo ek kaam karta hai; **Agentic AI** = poori autonomous team/system design jahan planning, reflection, aur multiple agents milkar bada goal complete karte hain.
+
 ## Workflow vs Agent
 
 - **Workflow (Deterministic):** Fixed code paths (`step A -> step B -> step C`) with LLM calls at specific nodes. Predictable, cheap, easy to test. **Prefer this when steps are known.**
