@@ -16,6 +16,7 @@ A central place in `Learning` to explore AI Engineering concepts, architecture p
 | 04 | [AI Agents & Agent Harness](./04-ai-agents-and-harness.md) | Tool-calling loops, agent harness, sandboxing, MCP, memory, human-in-the-loop, failure modes |
 | 04a | [Agent Harness (Deep Dive & Interview Prep)](./harness/) | Complete harness architecture, core loop, Coding-Agent CLI blueprint, and [`harness/interview/`](./harness/interview/) Q&As from `live-interview-question-answer` |
 | 04b | [Agentic Workflow Fundamentals (Hinglish)](./agentic-workflow-fundamentals.md) | End-to-end Hinglish guide: Agentic AI, LangChain, LangGraph, MCP, RAG, memory, multi-agent systems, evals & deployment |
+| 04c | [Model Context Protocol (MCP)](./mcp.md) | REST API vs MCP mental model, primitives, and end-to-end Python MCP server + AI client code example |
 | 05 | [Evals, Observability & Guardrails](./05-evals-observability-and-guardrails.md) | Golden datasets, deterministic vs LLM-as-judge evals, tracing, cost/latency metrics, safety guardrails |
 | 06 | [Production AI System Design](./06-production-ai-system-design.md) | Streaming (SSE), async queues, model fallbacks, semantic caching, RAG vs fine-tuning vs prompting |
 | 07 | [LLM Eval & Tracing Tools](./07-llm-eval-and-tracing-tools.md) | Ragas, DeepEval, MLflow Evaluate, MLflow Tracing, LangSmith: what, when, comparison, working examples |
