@@ -39,9 +39,9 @@ This end-to-end example shows:
 ### 1. MCP Server (`mcp_server.py`)
 
 ```python
-from mcp.server.fastmcp import FastMCP
+from mcp.server.mcpserver import MCPServer  # mcp v2.x (v1.x used FastMCP)
 
-mcp = FastMCP("OrdersServer")
+mcp = MCPServer("OrdersServer")
 
 ORDERS = {
     "ORD-101": {"status": "shipped", "eta": "2026-12-17", "total_inr": 2499},
