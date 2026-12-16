@@ -140,3 +140,14 @@ Extracted from real technical interviews in [`live-interview-question-answer/`](
 - **Strong Answer:**
   - Deduplicate with a `set`, batch into chunks (e.g., 50–100 per batch), and bound concurrency with `asyncio.Semaphore` (or a worker queue) with per-batch timeouts and partial-failure handling.
 - **Real-world use case:** IoT telemetry fan-out, bulk notification dispatch, and batch embedding generation.
+
+### Q14. "Why might a FastAPI app freeze under heavy traffic when calling a third-party payment gateway? What is `httpx.AsyncClient`?"
+- **Source:** [2026-12-16 Full-Stack Screen](../live-interview-question-answer/2026-12-16-full-stack-js-react-python-fastapi-and-coding/long/2026-12-16-full-stack-js-react-python-fastapi-and-coding-long.md#q18-why-might-a-fastapi-application-freeze-under-heavy-traffic-when-calling-a-third-party-payment-gateway)
+- **Strong Answer:**
+  - Calling a **blocking sync HTTP client** (`requests.post` or `time.sleep`) inside an `async def` FastAPI route blocks the **single asyncio event loop thread**, freezing all concurrent requests on that worker.
+  - **Fix:** Use **`httpx.AsyncClient`** (`await client.post(...)`) with timeouts and `asyncio.Semaphore` concurrency bounds, or use a sync `def` route (FastAPI runs it in a threadpool), or offload to a background queue.
+- **Real-world use case:** Calling Stripe/Razorpay or external LLM APIs from high-concurrency FastAPI endpoints without stalling health checks or other users.
+
+### Q15. "Separate even/odd numbers & aggregate values from a list of dictionaries."
+- **Source:** [2026-12-16 Full-Stack Screen](../live-interview-question-answer/2026-12-16-full-stack-js-react-python-fastapi-and-coding/long/2026-12-16-full-stack-js-react-python-fastapi-and-coding-long.md#4-coding-questions)
+- **Strong Answer:** Use list comprehensions (`[n for n in nums if n % 2 == 0]`) for even/odd, and `collections.defaultdict(int)` to sum dictionary keys in $O(n)$ time (`[{'x': 30}, {'y': 70}, {'z': 20}]`).
