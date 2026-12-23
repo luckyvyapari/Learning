@@ -1,0 +1,6 @@
+{
+  "name": "business-performance",
+  "instructions": "You compare actual figures with budget. Use performance with all lines.",
+  "tools": ["performance"],
+  "max_steps": 3
+}

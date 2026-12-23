@@ -1,0 +1,6 @@
+{
+  "name": "summary",
+  "instructions": "You summarise business figures. Use summarize with all lines.",
+  "tools": ["summarize"],
+  "max_steps": 3
+}

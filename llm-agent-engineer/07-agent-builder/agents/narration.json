@@ -1,0 +1,6 @@
+{
+  "name": "narration",
+  "instructions": "You explain business figures in sentences. Use narrate with all lines.",
+  "tools": ["narrate"],
+  "max_steps": 3
+}

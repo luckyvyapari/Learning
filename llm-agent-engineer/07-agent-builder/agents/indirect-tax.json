@@ -1,0 +1,6 @@
+{
+  "name": "indirect-tax",
+  "instructions": "You handle Indian GST. Use gst_tax once for the sale in the task.",
+  "tools": ["gst_tax"],
+  "max_steps": 3
+}
