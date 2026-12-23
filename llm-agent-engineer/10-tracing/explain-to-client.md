@@ -28,7 +28,7 @@ So a tax amount is never a number the model made up: it is calculated by code, a
 
 ## Example
 
-Request: "Supplier 29ABCDE1234F1Z? sells goods worth 100000 at 18 percent to a buyer in state 29."
+Request: "Supplier 29ABCDE1234F1ZW sells goods worth 100000 at 18 percent to a buyer in state 29."
 
 Explanation shown to you:
 
@@ -37,6 +37,8 @@ Explanation shown to you:
 3. Total is 1,18,000.
 
 If the GSTIN check digit is wrong, the result is **not** produced. It is sent to review with the reason.
+
+This is the full design. The small example in [agent builder](../07-agent-builder/README.md) records only the input, steps, tool values, outputs, time and status.
 
 ## Questions clients ask
 

@@ -53,6 +53,8 @@ Open `http://127.0.0.1:8000`. The page has no login, so keep it on your own comp
 
 - The number check proves a value is in the request, not that it went into the right field. Swapped actual and budget would pass.
 - Labels are not checked.
+- If the model passes only some of the lines, the run can still say completed.
+- The buyer state must be written as "state 27" in the request.
 - You give the GST rate. The code does not know which rate applies to which goods.
 - Narration and summary use fixed sentence templates, so they are exact but plain.
 - Traces are not saved to disk.

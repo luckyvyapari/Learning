@@ -42,6 +42,12 @@ def test_invented_number_is_blocked() -> None:
     assert "not found" in explain(trace)
 
 
+def test_wrong_buyer_state_is_blocked() -> None:
+    task = TASK.replace("state 29", "state 27")
+    trace = run_agent(SPEC, task, Script(call(buyer_state_code="29")))
+    assert trace.status == "needs_review"
+
+
 def test_tool_outside_allowlist_is_blocked() -> None:
     trace = run_agent(SPEC, TASK, Script({"tool": "summarize", "args": {}}))
     assert "not allowed" in trace.steps[0]["error"]

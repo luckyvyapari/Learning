@@ -57,6 +57,9 @@ def ungrounded(args: Any, task: str) -> list[str]:
         elif key == "supplier_gstin":
             if str(value).upper() not in task.upper():
                 missing.append(f"{key}={value}")
+        elif key == "buyer_state_code":  # the digits also occur inside a GSTIN, so require "state NN"
+            if not re.search(rf"\bstate(?:\s+code)?\s*:?\s*{re.escape(str(value))}\b", task, re.I):
+                missing.append(f"{key}={value}")
         elif key != "label":
             try:
                 if Decimal(str(value).replace(",", "")) not in seen:

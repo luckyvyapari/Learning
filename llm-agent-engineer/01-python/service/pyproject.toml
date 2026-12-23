@@ -1,0 +1,12 @@
+[project]
+name = "pagecheck"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["fastapi>=0.115", "pydantic>=2"]
+
+[project.optional-dependencies]
+dev = ["pytest", "mypy", "httpx"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
