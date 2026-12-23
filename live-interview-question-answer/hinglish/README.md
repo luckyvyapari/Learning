@@ -1,11 +1,12 @@
 # Hinglish Guides
 
-Har interview ka Hinglish (Roman Hindi + English) long aur quick guide. English guides jaise the waise hain. Total: 52.
+Har interview ka Hinglish (Roman Hindi + English) long aur quick guide. English guides jaise the waise hain. Total: 53.
 
 Har cross question mein teen hisse: **Candidate ne kya jawab diya**, **Ek strong answer**, **Farq / kya jodna hai**. Code blocks English mein.
 
 | Date | Interview | Tags | Long | Quick | English |
 |---|---|---|---|---|---|
+| 2026-12-21 | Forward Deployed Engineer Case Study (Hinglish): Hiring Analytics Tool, Data Quality, Multi-Tenant Design aur Chat With Data | system-design, product-management, ai-llm-agents, databases-sql | [long](long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-hinglish-long.md) | [quick](quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-hinglish-quick.md) | [long](../2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md) |
 | 2026-12-11 | AI Full-Stack Technical Screen (Hinglish): Agent Pipelines, Harness vs Sandbox, Hallucination Control, Jailbreaks aur Go Security | ai-llm-agents, security-auth, node-backend-api, system-design | [long](long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-hinglish-long.md) | [quick](quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-hinglish-quick.md) | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md) |
 | 2026-12-04 | Front-End Round (Hinglish): Deep Equal, Search Component Bugs aur State Management | react-nextjs-frontend, javascript-typescript, coding-dsa | [long](long/2026-12-04-front-end-deep-equal-search-bugs-and-state-hinglish-long.md) | [quick](quick/2026-12-04-front-end-deep-equal-search-bugs-and-state-hinglish-quick.md) | [long](../2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md) |
 | 2026-12-03 | Full-Stack AI Engineer (Hinglish) | ai-llm-agents, python, security-auth, node-backend-api | [long](long/2026-12-03-full-stack-ai-engineer-hinglish-long.md) | [quick](quick/2026-12-03-full-stack-ai-engineer-hinglish-quick.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md) |

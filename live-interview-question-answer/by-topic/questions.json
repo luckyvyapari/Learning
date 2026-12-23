@@ -1,5 +1,417 @@
 [
  {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#00",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "main",
+  "question": "Offer-to-join ratio is falling. What do you build in two weeks, and why would a customer buy it?",
+  "short_answer": "",
+  "tags": [
+   "product-management",
+   "system-design"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#01",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "What do you understand from this case, and what is expected?",
+  "short_answer": "Restate problem, evidence, who decides, and the two-week slice",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-1-what-do-you-understand-from-this-case-and-what-is-expected",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#02",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Customers use different systems, some only Excel. How do you handle inputs you cannot control?",
+  "short_answer": "Canonical schema, Excel first, connectors later, never force the customer",
+  "tags": [
+   "system-design"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-2-customers-use-different-systems-some-only-excel-how-do-you-handle-inputs-you-cannot-control",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#03",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Counter-offer is a large share of declines. Would you tell the customer it is the main problem?",
+  "short_answer": "Not yet: 44% of declines have no reason, show unknown",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-3-counter-offer-is-a-large-share-of-declines-would-you-tell-the-customer-it-is-the-main-problem",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#04",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "The customer already knows the ratio, lag and counter-offers. Why buy your tool?",
+  "short_answer": "Early warning, pipeline cover, data quality, benchmarks, action tracking",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-4-the-customer-already-knows-the-ratio-lag-and-counter-offers-why-buy-your-tool",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#05",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Half the records have no usable reason. What should the tool do?",
+  "short_answer": "A quality gate with a threshold; safe facts only, list what is missing",
+  "tags": [
+   "product-management",
+   "databases-sql"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-5-half-the-records-have-no-usable-reason-what-should-the-tool-do",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#06",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "What do you ask the customer for in week one? Is it access to their ATS?",
+  "short_answer": "Export first, demo, then narrow read-only access",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-6-what-do-you-ask-the-customer-for-in-week-one-is-it-access-to-their-ats",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#07",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Why a 30-minute weekly review by the head of talent acquisition?",
+  "short_answer": "Weekly for at-risk actions, monthly for ratios",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-7-why-a-30-minute-weekly-review-by-the-head-of-talent-acquisition",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#08",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Why a 60-day outcome window? What does the leader see on day one?",
+  "short_answer": "Live pipeline now, final cohort ratio later",
+  "tags": [
+   "product-management",
+   "databases-sql"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-8-why-a-60-day-outcome-window-what-does-the-leader-see-on-day-one",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#09",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "What should the leader learn about open positions and offers in flight?",
+  "short_answer": "Pipeline cover (active offers / open roles) plus aging",
+  "tags": [
+   "product-management"
+  ],
+  "primary_tag": "product-management",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-9-what-should-the-leader-learn-about-open-positions-and-offers-in-flight",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#10",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "How would you build the system?",
+  "short_answer": "Raw to canonical to metrics, append-only status events, tenant security",
+  "tags": [
+   "system-design",
+   "databases-sql"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-10-how-would-you-build-the-system",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#11",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Later features need data you did not collect. What do you do at the start?",
+  "short_answer": "Store raw and events from day one; re-run later",
+  "tags": [
+   "system-design",
+   "databases-sql"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-11-later-features-need-data-you-did-not-collect-what-do-you-do-at-the-start",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#12",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "A leader types a question in plain English. How does the system pick the right data?",
+  "short_answer": "KPI registry with tested SQL, intent and time parsing; no free SQL",
+  "tags": [
+   "ai-llm-agents",
+   "databases-sql",
+   "system-design"
+  ],
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-12-a-leader-types-a-question-in-plain-english-how-does-the-system-pick-the-right-data",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#13",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Where does AI add value beyond the numbers?",
+  "short_answer": "SQL for numbers, RAG for market context, skills for why",
+  "tags": [
+   "ai-llm-agents"
+  ],
+  "primary_tag": "ai-llm-agents",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [
+   {
+    "title": "LangChain documentation",
+    "url": "https://python.langchain.com/docs/introduction/"
+   }
+  ],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-13-where-does-ai-add-value-beyond-the-numbers",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#14",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "You show four decline reasons. A new tenant needs two more. How do you add them without code changes each time?",
+  "short_answer": "Reasons as per-tenant data, tested in staging, then published",
+  "tags": [
+   "system-design"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-14-you-show-four-decline-reasons-a-new-tenant-needs-two-more-how-do-you-add-them-without-code-changes-each-time",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
+  "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#15",
+  "date": "2026-12-21",
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "guide_title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "kind": "cross",
+  "question": "Do you have any questions for us?",
+  "short_answer": "First 90 days, path to production, success measure, AI use",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "refs": [],
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-15-do-you-have-any-questions-for-us",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
   "id": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security#00",
   "date": "2026-12-11",
   "guide": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security",

@@ -1,5 +1,19 @@
 [
  {
+  "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
+  "date": "2026-12-21",
+  "title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
+  "tags": [
+   "system-design",
+   "product-management",
+   "ai-llm-agents",
+   "databases-sql"
+  ],
+  "questions": 16,
+  "long": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md",
+  "quick": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md"
+ },
+ {
   "guide": "2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security",
   "date": "2026-12-11",
   "title": "AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination Control, Jailbreaks and Go Security",
