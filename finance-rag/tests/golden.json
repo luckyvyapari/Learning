@@ -1,0 +1,102 @@
+[
+ {
+  "id": "g01",
+  "question": "What is the fiscal deficit in Budget Estimates 2026-27?",
+  "expect": "1695768"
+ },
+ {
+  "id": "g02",
+  "question": "What is the total expenditure estimated in BE 2026-27?",
+  "expect": "5347315"
+ },
+ {
+  "id": "g03",
+  "question": "What is the total capital expenditure in BE 2026-27?",
+  "expect": "1221821"
+ },
+ {
+  "id": "g04",
+  "question": "What are the revenue receipts in Budget Estimates 2026-27?",
+  "expect": "3533150"
+ },
+ {
+  "id": "g05",
+  "question": "What were the actual revenue receipts in 2024-25?",
+  "expect": "3036619"
+ },
+ {
+  "id": "g06",
+  "question": "How much corporation tax is estimated in BE 2026-27?",
+  "expect": "1231000"
+ },
+ {
+  "id": "g07",
+  "question": "What is the estimate for taxes on income in BE 2026-27?",
+  "expect": "1466000"
+ },
+ {
+  "id": "g08",
+  "question": "How much is allocated to Defence in BE 2026-27?",
+  "expect": "594585"
+ },
+ {
+  "id": "g09",
+  "question": "What is the Pension expenditure in BE 2026-27?",
+  "expect": "296214"
+ },
+ {
+  "id": "g10",
+  "question": "What is the fertiliser subsidy in BE 2026-27?",
+  "expect": "170781"
+ },
+ {
+  "id": "g11",
+  "question": "What is the food subsidy in BE 2026-27?",
+  "expect": "227629"
+ },
+ {
+  "id": "g12",
+  "question": "What is the outlay for the IndiaAI Mission in BE 2026-27?",
+  "expect": "1000"
+ },
+ {
+  "id": "g13",
+  "question": "What is the BE 2026-27 allocation for Jal Jeevan Mission?",
+  "expect": "67670"
+ },
+ {
+  "id": "g14",
+  "question": "What is the urea subsidy in BE 2026-27?",
+  "expect": "116805"
+ },
+ {
+  "id": "g15",
+  "question": "What is the revenue deficit in BE 2026-27?",
+  "expect": "592344"
+ },
+ {
+  "id": "g16",
+  "question": "What is the fiscal deficit as a percentage of GDP in BE 2026-27?",
+  "expect": "4.3"
+ },
+ {
+  "id": "n01",
+  "question": "What was the net profit of Infosys in 2025-26?",
+  "expect": null
+ },
+ {
+  "id": "n02",
+  "question": "What is the repo rate set by the Reserve Bank of India?",
+  "expect": null
+ },
+ {
+  "id": "n03",
+  "question": "What is the fiscal deficit target for 2040-41?",
+  "expect": null
+ },
+ {
+  "id": "n04",
+  "question": "What is the salary of a software engineer in Bhopal?",
+  "expect": null
+ }
+]

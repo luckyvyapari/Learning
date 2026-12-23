@@ -14,3 +14,5 @@ One folder per topic. Each topic has basic, moderate and advanced questions, plu
 | [08](08-document-extraction/README.md) | Document extraction | Five PDF parsers, invoices, statements, challenges | Built |
 | [09](09-voice-models/README.md) | Voice models | Speech for Indian languages | Notes only |
 | [10](10-tracing/README.md) | Tracing | Tools, code, questions, [explaining to clients](10-tracing/explain-to-client.md) | Built |
+
+Standalone app built from these topics: [finance document search](../finance-rag/README.md).

@@ -1,0 +1,52 @@
+[
+ {
+  "id": "h01",
+  "question": "What is the petroleum subsidy in BE 2026-27?",
+  "expect": "12085"
+ },
+ {
+  "id": "h02",
+  "question": "How much customs revenue is estimated in BE 2026-27?",
+  "expect": "271200"
+ },
+ {
+  "id": "h03",
+  "question": "What are the Union Excise Duties estimated in BE 2026-27?",
+  "expect": "388910"
+ },
+ {
+  "id": "h04",
+  "question": "What is the BE 2026-27 outlay for Rashtriya Krishi Vikas Yojna?",
+  "expect": "8550"
+ },
+ {
+  "id": "h05",
+  "question": "How much is provided to the National AYUSH Mission in BE 2026-27?",
+  "expect": "1300"
+ },
+ {
+  "id": "h06",
+  "question": "What is the BE 2026-27 allocation for Metro Projects?",
+  "expect": "28740"
+ },
+ {
+  "id": "h07",
+  "question": "What is the outlay on Police Infrastructure in BE 2026-27?",
+  "expect": "5393"
+ },
+ {
+  "id": "h08",
+  "question": "What is the non tax revenue in BE 2026-27?",
+  "expect": "666228"
+ },
+ {
+  "id": "h09",
+  "question": "What is the BE 2026-27 outlay for New Lines in Railways?",
+  "expect": "36722"
+ },
+ {
+  "id": "h10",
+  "question": "What is the GDP of Japan?",
+  "expect": null
+ }
+]

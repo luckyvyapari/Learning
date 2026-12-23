@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finance document search</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><h1>Finance document search</h1><a href="/testing">Testing page</a></header>
+<main>
+  <nav>
+    <h3>Documents</h3>
+    <div id="tree">Loading</div>
+    <div class="card">
+      <form id="upload"><input type="file" name="file" accept="application/pdf" required> <button>Add PDF</button></form>
+      <div id="uploadNote"></div>
+    </div>
+  </nav>
+  <section>
+    <form id="ask">
+      <input type="text" id="question" placeholder="What is the fiscal deficit in Budget Estimates 2026-27?" required minlength="3">
+      <p><button id="askButton">Ask</button></p>
+    </form>
+    <div id="result"></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+async function api(url, options) {
+  const response = await fetch(url, options);
+  const body = await response.json();
+  if (!response.ok) throw new Error(body.detail || response.statusText);
+  return body;
+}
+async function loadTree() {
+  const docs = await api('/api/documents');
+  $('tree').replaceChildren(...docs.map((d) => {
+    const box = el('details');
+    box.append(el('summary', `${d.doc} (${d.pages.length} pages)`));
+    if (d.source) { const link = el('a', `Source: ${d.source.publisher}`); link.href = d.source.url; link.target = '_blank'; box.append(link); }
+    const list = el('ul');
+    list.append(...d.pages.map((p) => el('li', `p${p.page}: ${p.title}`)));
+    box.append(list);
+    return box;
+  }));
+  if (!docs.length) $('tree').textContent = 'No documents. Run fetch_samples.py or add a PDF.';
+}
+$('ask').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('askButton').disabled = true;
+  $('result').replaceChildren(el('p', 'Searching. A local model can take some seconds.'));
+  try {
+    const r = await api('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ question: $('question').value }) });
+    const card = el('div', null, 'card');
+    card.append(el('h3', r.answer), el('small', `${r.status}, ${r.seconds}s`));
+    if (r.citation) {
+      const source = el('details');
+      source.open = true;
+      source.append(el('summary', `Source: ${r.citation.doc}, page ${r.citation.page}`), el('pre', r.citation.text));
+      card.append(source);
+    }
+    const trace = el('details');
+    trace.append(el('summary', 'How this answer was made'), el('pre', r.steps.join('\n\n')));
+    card.append(trace);
+    $('result').replaceChildren(card);
+  } catch (error) { $('result').replaceChildren(el('p', error.message, 'fail')); }
+  $('askButton').disabled = false;
+});
+$('upload').addEventListener('submit', async (event) => {
+  event.preventDefault();
+  $('uploadNote').textContent = 'Reading the PDF';
+  try {
+    const r = await api('/api/upload', { method: 'POST', body: new FormData(event.target) });
+    $('uploadNote').textContent = r.warning || `Added ${r.doc}: ${r.chunks} chunks`;
+    await loadTree();
+  } catch (error) { $('uploadNote').textContent = error.message; }
+});
+loadTree().catch((error) => { $('tree').textContent = error.message; });
+</script>
+</body>
+</html>

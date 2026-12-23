@@ -1,0 +1,52 @@
+[
+ {
+  "id": "f01",
+  "question": "What is the BE 2026-27 outlay for SBM-Grameen?",
+  "expect": "7192"
+ },
+ {
+  "id": "f02",
+  "question": "How much is allocated to Gauge Conversion in Railways in BE 2026-27?",
+  "expect": "4600"
+ },
+ {
+  "id": "f03",
+  "question": "What is the Nutrient Based Subsidy in BE 2026-27?",
+  "expect": "54000"
+ },
+ {
+  "id": "f04",
+  "question": "What is the outlay for Chemical Parks in BE 2026-27?",
+  "expect": "600"
+ },
+ {
+  "id": "f05",
+  "question": "How much is provided for Carbon Capture Utilization and Storage in BE 2026-27?",
+  "expect": "500"
+ },
+ {
+  "id": "f06",
+  "question": "What is the BE 2026-27 allocation for the National Social Assistance Programme?",
+  "expect": "9671"
+ },
+ {
+  "id": "f07",
+  "question": "What was the actual capital expenditure in 2024-25?",
+  "expect": "1051953"
+ },
+ {
+  "id": "f08",
+  "question": "What is the Recovery of Loans in BE 2026-27?",
+  "expect": "38397"
+ },
+ {
+  "id": "f09",
+  "question": "What was the actual Defence expenditure in 2024-25?",
+  "expect": "450733"
+ },
+ {
+  "id": "f10",
+  "question": "What is the market capitalisation of TCS?",
+  "expect": null
+ }
+]

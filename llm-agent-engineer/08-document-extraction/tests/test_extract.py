@@ -4,6 +4,7 @@ import shutil
 
 import pytest
 
+from extractor import llm_fields
 from extractor.invoice import parse_invoice, problems
 from extractor.read import read_pdf
 from extractor.statement import balance_errors, read_rows
@@ -54,3 +55,11 @@ def test_statement_over_two_pages(samples: Path) -> None:
     assert balance_errors(rows) == []
     rows[2]["Credit"] = "1,81,000.00"
     assert balance_errors(rows) == [2]
+
+
+def test_model_value_not_in_document_is_dropped(monkeypatch) -> None:
+    monkeypatch.setattr(llm_fields, "ask", lambda text, model: {"invoice_number": "A-1", "total_payable": "999"})
+    fields = llm_fields.extract("Invoice A-1 total 1,000.00")
+    assert fields["invoice_number"] == "A-1"
+    assert fields["total_payable"] is None
+    assert fields["dropped"]

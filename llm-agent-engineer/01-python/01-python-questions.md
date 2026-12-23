@@ -1,20 +1,6 @@
 # Python questions
 
-## Basic
-
-| Question | Answer |
-|---|---|
-| list, tuple, set, dict? | Ordered and changeable; ordered and fixed; unique items; key to value |
-| Mutable or immutable? | list, dict, set can change. str, int, tuple cannot |
-| `==` or `is`? | Same value; same object. Use `is` for `None` |
-| `*args`, `**kwargs`? | Extra positional arguments as a tuple, extra named ones as a dict |
-| List comprehension? | Builds a list from a loop in one line |
-| `try`, `except`, `else`, `finally`? | Try; handle; run if no error; always run |
-
-```python
-numbers = [1, 2, 3, 4]
-print([n * n for n in numbers if n % 2 == 0])  # [4, 16]
-```
+Basics: see the notes linked in [README](README.md).
 
 ## Moderate
 

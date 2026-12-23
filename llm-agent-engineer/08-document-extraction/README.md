@@ -53,3 +53,37 @@ How to read this:
 - Tested on synthetic files only.
 - Field rules fit this layout. Other layouts need a layout model or an LLM with the same code checks.
 - The statement reader needs ruled tables with these column names.
+
+## Real documents: what happened
+
+29 real invoices (17 flat scans, 12 phone photos), labelled by hand. Every labelled GSTIN passes its
+check digit, and 6 labels match the e-invoice QR code exactly.
+
+| Value present in OCR text | Tesseract | PaddleOCR |
+|---|---|---|
+| 17 flat scans, all values | 58/85 | 83/85 |
+| 12 phone photos, all values | 26/54 | 51/54 |
+| Time per page on a laptop CPU | 1-2 s | 11-18 s |
+
+| Picking the fields from PaddleOCR text | Fixed labels | llama3.2 | phi4 |
+|---|---|---|---|
+| Both GSTINs | 27/29 | 27/29 | 27/29 |
+| Invoice number | 4/28 | 17/28 | 22/28 |
+| Date | 7/28 | 28/28 | 28/28 |
+| Total | 16/25 | 13/25 | 19/25 |
+| All fields of a document right | 0/29 | 12/29 | 18/29 |
+
+`extractor/llm_fields.py` lets the model only copy text, drops values that are not in the document, and
+finds GSTINs by pattern and check digit. A value that is in the document but is the wrong one is **not**
+caught, so these results still need a person to check them. 29 documents is a small sample.
+
+## Sources of real documents used for testing
+
+Downloaded to a local folder outside this repository. No image or extracted text is committed.
+
+| Set | Count | Licence shown | Link |
+|---|---|---|---|
+| Indian Grocery Tax Invoice Image Dataset | 169 photos | CC BY 4.0 | https://www.kaggle.com/datasets/surajitsadhukhan/indian-grocery-tax-invoice-image-dataset |
+| ashg59/invoices-images | 18 scans | Apache 2.0 | https://huggingface.co/datasets/ashg59/invoices-images |
+
+OCR programs compared: Tesseract (Apache 2.0) and PaddleOCR (Apache 2.0).
