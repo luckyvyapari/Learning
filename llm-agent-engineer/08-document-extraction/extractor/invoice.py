@@ -25,6 +25,7 @@ class Invoice(BaseModel):
     sgst: Decimal | None = None
     igst: Decimal | None = None
     total: Decimal | None = None
+    unread_gstins: int = 0
 
 
 def amount(label: str, text: str) -> Decimal | None:
@@ -39,13 +40,17 @@ def first(pattern: str, text: str) -> str | None:
 
 
 def parse_invoice(text: str) -> Invoice:
+    text = re.sub(r"(?<=\d),[ \t]+(?=\d)", ",", text)  # OCR puts spaces inside 18,88,583.00
+    gstins = re.findall(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b", text)
+    labels = len(re.findall(r"GSTIN\s*:", text, re.I))
     return Invoice(
-        gstins=re.findall(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]\b", text),
-        number=first(r"invoice\s*(?:no|number)\s*[.:]*\s*([A-Z0-9][A-Z0-9/\-]+)", text),
-        date=first(r"date\s*[.:]*\s*(\d{2}[/-]\d{2}[/-]\d{4})", text),
-        taxable=amount("taxable value|sub ?total", text),
+        gstins=gstins,
+        unread_gstins=max(labels - len(gstins), 0),
+        number=first(r"(?:invoice|bill)\s*(?:no|number)\s*[.:]*\s*([A-Z0-9][A-Z0-9/\-]+)", text),
+        date=first(r"date(?:d)?\s*[.:]*\s*(\d{2}[/-]\d{2}[/-]\d{4})", text),
+        taxable=amount("taxable value|assessable value|sub ?total", text),
         cgst=amount("cgst", text), sgst=amount("sgst", text), igst=amount("igst", text),
-        total=amount("grand total|total", text),
+        total=amount("grand total|total|amount payable", text),
     )
 
 
@@ -56,6 +61,8 @@ def problems(invoice: Invoice) -> list[str]:
     for gstin in invoice.gstins:
         if check_digit(gstin[:14]) != gstin[14]:
             found.append(f"GSTIN {gstin} fails the check digit")
+    if invoice.unread_gstins:
+        found.append(f"{invoice.unread_gstins} GSTIN could not be read")
     if not invoice.number:
         found.append("no invoice number")
     if invoice.taxable is None or invoice.total is None:

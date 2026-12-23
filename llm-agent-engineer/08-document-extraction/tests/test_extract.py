@@ -37,6 +37,17 @@ def test_wrong_total_is_reported(samples: Path) -> None:
     assert "taxable value plus tax does not equal total" in problems(parse_invoice(text))
 
 
+def test_unreadable_gstin_is_not_silently_dropped(samples: Path) -> None:
+    text = read_pdf(samples / "invoice.pdf")[0][1]
+    broken = text.replace("F1Z", "F12Z", 1)
+    assert "1 GSTIN could not be read" in problems(parse_invoice(broken))
+
+
+def test_space_inside_amount(samples: Path) -> None:
+    text = read_pdf(samples / "invoice.pdf")[0][1].replace("1,18,000.00", "1,18, 000.00")
+    assert parse_invoice(text).total == Decimal("118000.00")
+
+
 def test_statement_over_two_pages(samples: Path) -> None:
     rows = read_rows(samples / "statement.pdf")
     assert len(rows) == 4

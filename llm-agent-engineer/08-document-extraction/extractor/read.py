@@ -7,10 +7,10 @@ from pathlib import Path
 import pymupdf
 
 
-def ocr_page(page: pymupdf.Page, languages: str = "eng") -> str:
+def ocr_page(page: pymupdf.Page, languages: str = "eng", dpi: int = 300) -> str:
     with tempfile.TemporaryDirectory() as folder:
         image = Path(folder) / "page.png"
-        page.get_pixmap(dpi=300).save(image)
+        page.get_pixmap(dpi=dpi).save(image)
         done = subprocess.run(["tesseract", str(image), "stdout", "-l", languages, "--psm", "6"],
                               capture_output=True, text=True, check=True, timeout=120)
         return done.stdout
