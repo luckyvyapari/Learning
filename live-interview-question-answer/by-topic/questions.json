@@ -1,5 +1,645 @@
 [
  {
+  "id": "2026-12-24-backend-engineer-five-round-loop#00",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "main",
+  "question": "Architect a video platform covering ingestion, storage and retrieval.",
+  "short_answer": "pre-signed multipart upload straight to object storage, a queue with parallel transcoding workers, metadata in SQL, playback as HLS/DASH segments through a CDN.",
+  "tags": [
+   "system-design",
+   "caching-queues-search"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "Amazon SQS developer guide",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#01",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Balanced parentheses?",
+  "short_answer": "Algorithm: stack of expected closing brackets. O(n) time and space. One bracket type: a counter, O(1) space",
+  "tags": [
+   "coding-dsa"
+  ],
+  "primary_tag": "coding-dsa",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "coding-dsa": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-1-check-whether-a-parentheses-sequence-is-balanced",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#02",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Kafka consumer: can and cannot?",
+  "short_answer": "Can pull, replay, commit by hand. In a classic group, one partition has one consumer, so consumers beyond the partition count are idle. Order only inside a partition. At-least-once, so idempotent handler",
+  "tags": [
+   "caching-queues-search",
+   "node-backend-api"
+  ],
+  "primary_tag": "caching-queues-search",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "caching-queues-search": 3.1,
+   "node-backend-api": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "MDN idempotent (glossary)",
+    "url": "https://developer.mozilla.org/en-US/docs/Glossary/Idempotent"
+   },
+   {
+    "title": "Apache Kafka documentation",
+    "url": "https://kafka.apache.org/documentation/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-2-kafka-under-the-hood-what-can-a-consumer-do-and-what-can-it-not-do",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#03",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "SQL join types and performance?",
+  "short_answer": "INNER, LEFT, FULL, CROSS decide the rows. Optimizer picks nested loop (small + index), hash (large, equality) or merge (sorted). Index join columns, read `EXPLAIN`",
+  "tags": [
+   "databases-sql"
+  ],
+  "primary_tag": "databases-sql",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "databases-sql": 4.25
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "PostgreSQL indexes",
+    "url": "https://www.postgresql.org/docs/current/indexes.html"
+   },
+   {
+    "title": "Use The Index, Luke",
+    "url": "https://use-the-index-luke.com/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-3-compare-sql-join-types-and-their-performance",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#04",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Redis internals?",
+  "short_answer": "In memory, one command thread, event loop, so commands are atomic and one slow command blocks all. RDB snapshots, AOF log. Cluster has 16,384 slots. Async replication",
+  "tags": [
+   "caching-queues-search"
+  ],
+  "primary_tag": "caching-queues-search",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "Redis documentation",
+    "url": "https://redis.io/docs/latest/"
+   },
+   {
+    "title": "Apache Kafka documentation",
+    "url": "https://kafka.apache.org/documentation/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-4-redis-internal-architecture",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#05",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Build and improve a rate limiter?",
+  "short_answer": "Sliding log is exact but uses memory. Token bucket: two numbers, O(1). Lock per user, evict idle users, Redis + Lua across servers, `429`",
+  "tags": [
+   "node-backend-api",
+   "caching-queues-search",
+   "coding-dsa"
+  ],
+  "primary_tag": "node-backend-api",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "node-backend-api": 3.1,
+   "caching-queues-search": 1.85,
+   "coding-dsa": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "MDN HTTP status codes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+   },
+   {
+    "title": "Redis documentation",
+    "url": "https://redis.io/docs/latest/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-5-build-a-rate-limiter-then-make-it-more-efficient",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#06",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Memory leak: when to take a heap dump?",
+  "short_answer": "When the heap floor after GC keeps rising: baseline, later dump, compare what grew. A dump pauses the app, so take it out of traffic first",
+  "tags": [
+   "node-backend-api",
+   "devops-cloud"
+  ],
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-6-how-do-you-find-a-memory-leak-and-when-do-you-take-a-heap-dump",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#07",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Slow service with minimal traffic?",
+  "short_answer": "Not load. Cold start, closed idle connections, expired cache, slow query, slow downstream, CPU throttling. Open one trace",
+  "tags": [
+   "system-design",
+   "node-backend-api"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "MDN server-sent events",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-7-a-service-gets-very-little-traffic-but-is-slow-why",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#08",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Heavy load?",
+  "short_answer": "Protect, then scale: throttle, shed load, cache, queue, scale out stateless instances, then fix the database",
+  "tags": [
+   "system-design",
+   "caching-queues-search"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "Redis documentation",
+    "url": "https://redis.io/docs/latest/"
+   },
+   {
+    "title": "Amazon SQS developer guide",
+    "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+   },
+   {
+    "title": "AWS Well-Architected Framework",
+    "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-8-how-do-you-handle-heavy-load",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#09",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "SQL query tuning?",
+  "short_answer": "Sort by total time, `EXPLAIN ANALYZE`, composite index (equality first, then range), no function on the column, keyset pagination, remove N+1",
+  "tags": [
+   "databases-sql"
+  ],
+  "primary_tag": "databases-sql",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "databases-sql": 3.75
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "PostgreSQL indexes",
+    "url": "https://www.postgresql.org/docs/current/indexes.html"
+   },
+   {
+    "title": "Use The Index, Luke",
+    "url": "https://use-the-index-luke.com/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-9-how-do-you-tune-a-slow-sql-query",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#10",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Circuit breaker?",
+  "short_answer": "Closed, open (fail fast), half-open (test calls). Always with timeout, bulkhead and limited retries",
+  "tags": [
+   "system-design",
+   "node-backend-api"
+  ],
+  "primary_tag": "system-design",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-10-how-does-a-circuit-breaker-contain-a-cascading-failure",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#11",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Resume walk-through?",
+  "short_answer": "Two minutes: now, two projects with numbers, why this role",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "behavioral-hr": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-11-walk-me-through-your-resume-and-experience",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#12",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Concurrency and multithreading?",
+  "short_answer": "Atomicity, visibility, ordering. Bounded thread pools, same lock order against deadlock. Async or threads for I/O, more cores for CPU work. Across servers use the database, not a lock",
+  "tags": [
+   "node-backend-api",
+   "coding-dsa"
+  ],
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-12-concurrency-and-multithreading",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#13",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Why this database design?",
+  "short_answer": "Need, options, choice, cost. Start from the main query",
+  "tags": [
+   "databases-sql"
+  ],
+  "primary_tag": "databases-sql",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "databases-sql": 1.25
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "PostgreSQL indexes",
+    "url": "https://www.postgresql.org/docs/current/indexes.html"
+   },
+   {
+    "title": "Use The Index, Luke",
+    "url": "https://use-the-index-luke.com/"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-13-why-did-you-design-the-database-this-way",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#14",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Strategy pattern for dynamic pricing?",
+  "short_answer": "One class per rule behind an interface. Pick it from a map by type. Decimal, not float, for money. Ordered list when rules combine",
+  "tags": [
+   "engineering-practices",
+   "coding-dsa"
+  ],
+  "primary_tag": "engineering-practices",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "NeetCode roadmap",
+    "url": "https://neetcode.io/roadmap"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-14-use-the-strategy-pattern-for-dynamic-pricing",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#15",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "HTTP status codes?",
+  "short_answer": "2xx success, 4xx client, 5xx server. `401` not logged in, `403` not allowed, `409` conflict, `429` slow down, `503` retry later",
+  "tags": [
+   "node-backend-api"
+  ],
+  "primary_tag": "node-backend-api",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [
+   {
+    "title": "MDN HTTP status codes",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Status"
+   }
+  ],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-15-which-http-status-codes-do-you-use",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#16",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Why change jobs?",
+  "short_answer": "Career motivation: what you go towards (harder scale, ownership). One calm line on the past, no complaints",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "behavioral-hr": 5.6
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-16-why-do-you-want-to-change-jobs",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#17",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Earlier project highlights?",
+  "short_answer": "Career story: problem, my part, hard decision, number, lesson",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "behavioral-hr": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-17-what-are-the-highlights-of-your-earlier-projects",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#18",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Unclear requirements?",
+  "short_answer": "Ask for the goal, write assumptions, smallest version early, choose what is easy to undo",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "override",
+  "needs_review": false,
+  "tag_scores": {},
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-18-how-do-you-handle-unclear-requirements",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
+  "id": "2026-12-24-backend-engineer-five-round-loop#19",
+  "date": "2026-12-24",
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "guide_title": "Backend Engineer: Full Five-Round Loop",
+  "kind": "cross",
+  "question": "Team disagreement?",
+  "short_answer": "Behavioral, STAR: listened, agreed how to decide, supported the decision, relationship after",
+  "tags": [
+   "behavioral-hr"
+  ],
+  "primary_tag": "behavioral-hr",
+  "tag_source": "keyword",
+  "needs_review": false,
+  "tag_scores": {
+   "behavioral-hr": 1.85
+  },
+  "guide_tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "refs": [],
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-19-tell-me-about-a-disagreement-in-your-team",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
   "id": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#00",
   "date": "2026-12-21",
   "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",

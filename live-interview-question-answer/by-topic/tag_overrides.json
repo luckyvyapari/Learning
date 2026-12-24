@@ -730,5 +730,42 @@
  ],
  "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat#15": [
   "behavioral-hr"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#00": [
+  "system-design",
+  "caching-queues-search"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#04": [
+  "caching-queues-search"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#06": [
+  "node-backend-api",
+  "devops-cloud"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#07": [
+  "system-design",
+  "node-backend-api"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#08": [
+  "system-design",
+  "caching-queues-search"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#10": [
+  "system-design",
+  "node-backend-api"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#12": [
+  "node-backend-api",
+  "coding-dsa"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#14": [
+  "engineering-practices",
+  "coding-dsa"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#15": [
+  "node-backend-api"
+ ],
+ "2026-12-24-backend-engineer-five-round-loop#18": [
+  "behavioral-hr"
  ]
 }

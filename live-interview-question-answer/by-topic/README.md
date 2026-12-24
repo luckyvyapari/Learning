@@ -8,23 +8,24 @@ Same guides as the main list, sorted by technology. Pick a topic to see every qu
 | [PHP and Laravel](php-laravel.md) | 0 | 0 | 4 |
 | [JavaScript and TypeScript](javascript-typescript.md) | 34 | 12 | 4 |
 | [React, Next.js and front end](react-nextjs-frontend.md) | 39 | 10 | 6 |
-| [Backend and API design](node-backend-api.md) | 57 | 21 | 5 |
-| [Databases and SQL](databases-sql.md) | 64 | 28 | 6 |
-| [Caching, queues and search](caching-queues-search.md) | 97 | 32 | 6 |
-| [System design](system-design.md) | 62 | 25 | 5 |
+| [Backend and API design](node-backend-api.md) | 64 | 22 | 5 |
+| [Databases and SQL](databases-sql.md) | 67 | 29 | 6 |
+| [Caching, queues and search](caching-queues-search.md) | 102 | 33 | 6 |
+| [System design](system-design.md) | 66 | 26 | 5 |
 | [AI, LLMs, RAG and agents](ai-llm-agents.md) | 155 | 38 | 6 |
-| [Cloud, Docker and CI/CD](devops-cloud.md) | 36 | 20 | 5 |
-| [Engineering practices and testing](engineering-practices.md) | 27 | 13 | 5 |
+| [Cloud, Docker and CI/CD](devops-cloud.md) | 37 | 21 | 5 |
+| [Engineering practices and testing](engineering-practices.md) | 28 | 14 | 5 |
 | [Security and authentication](security-auth.md) | 32 | 19 | 5 |
-| [Coding rounds and algorithms](coding-dsa.md) | 20 | 8 | 3 |
+| [Coding rounds and algorithms](coding-dsa.md) | 24 | 9 | 3 |
 | [Product and business](product-management.md) | 97 | 27 | 4 |
-| [Behavioral, HR and career story](behavioral-hr.md) | 96 | 29 | 3 |
+| [Behavioral, HR and career story](behavioral-hr.md) | 101 | 30 | 3 |
 | [Engineering leadership and incidents](engineering-leadership.md) | 14 | 8 | 3 |
 
 ## Guides and their tags
 
 | Date | Guide | Tags |
 |---|---|---|
+| 2026-12-24 | [Backend Engineer: Full Five-Round Loop](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md) | [`node-backend-api`](node-backend-api.md), [`system-design`](system-design.md), [`caching-queues-search`](caching-queues-search.md), [`coding-dsa`](coding-dsa.md), [`behavioral-hr`](behavioral-hr.md) |
 | 2026-12-21 | [Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant…](../2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md) | [`system-design`](system-design.md), [`product-management`](product-management.md), [`ai-llm-agents`](ai-llm-agents.md), [`databases-sql`](databases-sql.md) |
 | 2026-12-11 | [AI Full-Stack Technical Screen: Agent Pipelines, Harness vs Sandbox, Hallucination…](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md) | [`ai-llm-agents`](ai-llm-agents.md), [`security-auth`](security-auth.md), [`node-backend-api`](node-backend-api.md), [`system-design`](system-design.md) |
 | 2026-12-04 | [Front-End Round: Deep Equal, Search Component Bugs and State Management](../2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md) | [`react-nextjs-frontend`](react-nextjs-frontend.md), [`javascript-typescript`](javascript-typescript.md), [`coding-dsa`](coding-dsa.md) |

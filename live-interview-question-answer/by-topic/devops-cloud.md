@@ -1,6 +1,6 @@
 # Cloud, Docker and CI/CD
 
-Tag: `devops-cloud`. **36 questions** from **20 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `devops-cloud`. **37 questions** from **21 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -26,6 +26,7 @@ Tag: `devops-cloud`. **36 questions** from **20 interviews**, newest first. Auto
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-24 | Memory leak: when to take a heap dump? | When the heap floor after GC keeps rising: baseline, later dump, compare what grew. A dump pauses the app, so take it out of traffic first | [`node-backend-api`](node-backend-api.md) | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-6-how-do-you-find-a-memory-leak-and-when-do-you-take-a-heap-dump) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
 | 2026-12-03 | Reconnect hits a different BFF container, or old one crashed? | LLM worker writes chunks to Redis Stream or Kafka. Any BFF reads from the offset. LLM never tied to the connection. Sticky sessions fail on a crash. Expire the stream… | [`caching-queues-search`](caching-queues-search.md), [`ai-llm-agents`](ai-llm-agents.md) | [long](../2026-12-03-full-stack-ai-engineer/long/2026-12-03-full-stack-ai-engineer-long.md#cross-question-6-you-have-10-bff-containers-the-reconnect-lands-on-a-different-one-or-the-first-one-crashed-how-do-you-still-get-chunk-26) · [quick](../2026-12-03-full-stack-ai-engineer/quick/2026-12-03-full-stack-ai-engineer-quick.md) | [Docker documentation](https://docs.docker.com/) |
 | 2026-12-02 | What are the workers? Where do they run? |  | [`system-design`](system-design.md) | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md#cross-question-12-what-are-the-workers-where-do-they-run) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) |  |
 | 2026-12-02 | Are the workers and serverless functions the actual microservices? |  | [`node-backend-api`](node-backend-api.md) | [long](../2026-12-02-system-design-engineer/long/2026-12-02-system-design-engineer-long.md#cross-question-13-are-the-workers-and-serverless-functions-the-actual-microservices) · [quick](../2026-12-02-system-design-engineer/quick/2026-12-02-system-design-engineer-quick.md) | [AWS documentation](https://docs.aws.amazon.com/) |

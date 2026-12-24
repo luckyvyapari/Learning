@@ -1,6 +1,6 @@
 # Coding rounds and algorithms
 
-Tag: `coding-dsa`. **20 questions** from **8 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `coding-dsa`. **24 questions** from **9 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -10,10 +10,11 @@ Tag: `coding-dsa`. **20 questions** from **8 interviews**, newest first. Auto-bu
 - [LeetCode: Minimum Window Substring](https://leetcode.com/problems/minimum-window-substring/)
 - [NeetCode roadmap](https://neetcode.io/roadmap)
 
-## Full guides tagged `coding-dsa` (6)
+## Full guides tagged `coding-dsa` (7)
 
 | Date | Guide | Read |
 |---|---|---|
+| 2026-12-24 | Backend Engineer: Full Five-Round Loop | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |
 | 2026-12-04 | Front-End Round: Deep Equal, Search Component Bugs and State Management | [long](../2026-12-04-front-end-deep-equal-search-bugs-and-state/long/2026-12-04-front-end-deep-equal-search-bugs-and-state-long.md) · [quick](../2026-12-04-front-end-deep-equal-search-bugs-and-state/quick/2026-12-04-front-end-deep-equal-search-bugs-and-state-quick.md) |
 | 2026-07-31 | Coding Round: Minimum Window Substring, Then Front-End Basics | [long](../2026-07-31-coding-minimum-window-substring-and-front-end-basics/long/2026-07-31-coding-minimum-window-substring-and-front-end-basics-long.md) · [quick](../2026-07-31-coding-minimum-window-substring-and-front-end-basics/quick/2026-07-31-coding-minimum-window-substring-and-front-end-basics-quick.md) |
 | 2026-07-15 | Front-End Round: Machine Coding a File Tree, Then JavaScript and React Concepts | [long](../2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts/long/2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-long.md) · [quick](../2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts/quick/2026-07-15-front-end-machine-coding-file-tree-and-javascript-react-concepts-quick.md) |
@@ -25,6 +26,10 @@ Tag: `coding-dsa`. **20 questions** from **8 interviews**, newest first. Auto-bu
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-24 | Balanced parentheses? | Algorithm: stack of expected closing brackets. O(n) time and space. One bracket type: a counter, O(1) space |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-1-check-whether-a-parentheses-sequence-is-balanced) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Build and improve a rate limiter? | Sliding log is exact but uses memory. Token bucket: two numbers, O(1). Lock per user, evict idle users, Redis + Lua across servers, `429` | [`node-backend-api`](node-backend-api.md), [`caching-queues-search`](caching-queues-search.md) | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-5-build-a-rate-limiter-then-make-it-more-efficient) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Concurrency and multithreading? | Atomicity, visibility, ordering. Bounded thread pools, same lock order against deadlock. Async or threads for I/O, more cores for CPU work. Across servers use the… | [`node-backend-api`](node-backend-api.md) | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-12-concurrency-and-multithreading) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Strategy pattern for dynamic pricing? | One class per rule behind an interface. Pick it from a map by type. Decimal, not float, for money. Ordered list when rules combine | [`engineering-practices`](engineering-practices.md) | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-14-use-the-strategy-pattern-for-dynamic-pricing) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) | [NeetCode roadmap](https://neetcode.io/roadmap) |
 | 2026-10-17 | How do you chunk the data and do vector search? What algorithm? |  | [`ai-llm-agents`](ai-llm-agents.md) | [long](../2026-10-17-ai-engineer/long/2026-10-17-ai-engineer-long.md#cross-question-3-how-do-you-chunk-the-data-and-do-vector-search-what-algorithm) · [quick](../2026-10-17-ai-engineer/quick/2026-10-17-ai-engineer-quick.md) |  |
 | 2026-09-25 | How do you fill 58 percent? | Sleeve targets, filter by sleeve and constraints, score by weighted ranks, sort, pick top N, min/max size, drop small, redistribute, check sum | [`python`](python.md) | [long](../2026-09-25-take-home-walkthrough-portfolio-allocation/long/2026-09-25-take-home-walkthrough-portfolio-allocation-long.md#part-3-trace-the-code-live-where-the-candidate-struggled) · [quick](../2026-09-25-take-home-walkthrough-portfolio-allocation/quick/2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md) |  |
 | 2026-09-25 | Weights fine, picks poor: debug? | Fix one test input. Bisect stages. Log candidates and scores. Check sort direction and nulls. Hand-calculate three. Write a failing test. Fix at the right layer | [`engineering-practices`](engineering-practices.md) | [long](../2026-09-25-take-home-walkthrough-portfolio-allocation/long/2026-09-25-take-home-walkthrough-portfolio-allocation-long.md#cross-question-the-weights-look-right-but-the-chosen-instruments-are-poor-for-a-conservative-investor-how-do-you-debug) · [quick](../2026-09-25-take-home-walkthrough-portfolio-allocation/quick/2026-09-25-take-home-walkthrough-portfolio-allocation-quick.md) |  |

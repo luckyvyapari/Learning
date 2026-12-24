@@ -1,6 +1,6 @@
 # Behavioral, HR and career story
 
-Tag: `behavioral-hr`. **96 questions** from **29 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
+Tag: `behavioral-hr`. **101 questions** from **30 interviews**, newest first. Auto-built by [build_topics.py](build_topics.py). Do not edit by hand: change [topics.json](topics.json) or a guide's `Tags:` line, then rebuild.
 
 [All topics](README.md) · [How tagging works](TAGGING.md)
 
@@ -10,10 +10,11 @@ Tag: `behavioral-hr`. **96 questions** from **29 interviews**, newest first. Aut
 - [Tell me about yourself: how to answer](https://www.themuse.com/advice/how-to-answer-tell-me-about-yourself)
 - [Handling a salary negotiation](https://hbr.org/2014/04/15-rules-for-negotiating-a-job-offer)
 
-## Full guides tagged `behavioral-hr` (12)
+## Full guides tagged `behavioral-hr` (13)
 
 | Date | Guide | Read |
 |---|---|---|
+| 2026-12-24 | Backend Engineer: Full Five-Round Loop | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |
 | 2026-12-02 | Full-Stack Engineer Moving to Product Round | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |
 | 2026-11-24 | Startup Head of Technology (CTO) Round | [long](../2026-11-24-startup-cto/long/2026-11-24-startup-cto-long.md) · [quick](../2026-11-24-startup-cto/quick/2026-11-24-startup-cto-quick.md) |
 | 2026-11-02 | Product Management HR Screening Call | [long](../2026-11-02-product-manager-hr-screening/long/2026-11-02-product-manager-hr-screening-long.md) · [quick](../2026-11-02-product-manager-hr-screening/quick/2026-11-02-product-manager-hr-screening-quick.md) |
@@ -31,6 +32,11 @@ Tag: `behavioral-hr`. **96 questions** from **29 interviews**, newest first. Aut
 
 | Date | Question | Short answer | Also tagged | Read | Reference |
 |---|---|---|---|---|---|
+| 2026-12-24 | Resume walk-through? | Two minutes: now, two projects with numbers, why this role |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-11-walk-me-through-your-resume-and-experience) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Why change jobs? | Career motivation: what you go towards (harder scale, ownership). One calm line on the past, no complaints |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-16-why-do-you-want-to-change-jobs) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Earlier project highlights? | Career story: problem, my part, hard decision, number, lesson |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-17-what-are-the-highlights-of-your-earlier-projects) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Unclear requirements? | Ask for the goal, write assumptions, smallest version early, choose what is easy to undo |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-18-how-do-you-handle-unclear-requirements) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
+| 2026-12-24 | Team disagreement? | Behavioral, STAR: listened, agreed how to decide, supported the decision, relationship after |  | [long](../2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md#cross-question-19-tell-me-about-a-disagreement-in-your-team) · [quick](../2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md) |  |
 | 2026-12-21 | Do you have any questions for us? | First 90 days, path to production, success measure, AI use |  | [long](../2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/long/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-long.md#cross-question-15-do-you-have-any-questions-for-us) · [quick](../2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat/quick/2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat-quick.md) |  |
 | 2026-12-11 | Pay and joining questions? | Prepare range, currency, period and date beforehand. Same figure for everyone |  | [long](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/long/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-long.md#part-4-questions-about-pay-and-timing) · [quick](../2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security/quick/2026-12-11-ai-full-stack-screen-agent-harness-hallucination-jailbreak-and-go-security-quick.md) |  |
 | 2026-12-02 | What part of the system did you work on? What is your stack? |  |  | [long](../2026-12-02-engineer-to-product-manager/long/2026-12-02-engineer-to-product-manager-long.md#cross-question-1-what-part-of-the-system-did-you-work-on-what-is-your-stack) · [quick](../2026-12-02-engineer-to-product-manager/quick/2026-12-02-engineer-to-product-manager-quick.md) |  |

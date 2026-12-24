@@ -1,5 +1,20 @@
 [
  {
+  "guide": "2026-12-24-backend-engineer-five-round-loop",
+  "date": "2026-12-24",
+  "title": "Backend Engineer: Full Five-Round Loop",
+  "tags": [
+   "node-backend-api",
+   "system-design",
+   "caching-queues-search",
+   "coding-dsa",
+   "behavioral-hr"
+  ],
+  "questions": 20,
+  "long": "2026-12-24-backend-engineer-five-round-loop/long/2026-12-24-backend-engineer-five-round-loop-long.md",
+  "quick": "2026-12-24-backend-engineer-five-round-loop/quick/2026-12-24-backend-engineer-five-round-loop-quick.md"
+ },
+ {
   "guide": "2026-12-21-forward-deployed-engineer-case-study-hiring-analytics-tool-and-kpi-chat",
   "date": "2026-12-21",
   "title": "Forward Deployed Engineer Case Study: Hiring Analytics Tool, Data Quality, Multi-Tenant Design and Chat With Data",
