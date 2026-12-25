@@ -1,0 +1,401 @@
+# One block per post. Header: === folder/file | Title | posted by | answers link (or -)
+# "## Round" starts a round. Each line: question as posted | unique part of a bank question
+
+=== companies/deloitte | Agentic AI Engineer | Chandra Sekhar | https://www.aidemy.co.in/blogs/deloitte-agentic-ai-engineer-interview-experience
+## Round 1: Technical
+Explain your end-to-end GenAI project architecture | project's overall architecture
+RAG vs Agentic AI | RAG vs Agentic AI
+LangChain vs LangGraph: when to use each | LangGraph: when to use each
+What is MCP and how does it work internally | What is MCP, and how
+Processing PDFs with images, tables and charts | process PDFs
+Improving retrieval quality in a RAG pipeline | improve retrieval accuracy
+RBAC in an enterprise RAG application | implement RBAC
+Securing FastAPI endpoints | secure FastAPI endpoints
+## Round 2: Advanced technical and coding
+How multiple agents communicate and share memory | agents communicate and share memory
+Why multiple agents instead of a single agent | Why multiple agents
+Handling large-scale RAG applications | large-scale RAG
+Evaluating RAG responses and reducing hallucinations | evaluate a RAG application
+RAG vs fine-tuning | RAG vs fine-tuning
+Transformer architecture and self-attention | How do Transformers work
+Deploying GenAI apps with Docker and Kubernetes | Docker and Kubernetes
+Optimizing token consumption in a production agentic system | optimize token cost
+
+=== companies/deloitte | AI/ML Engineer | Meena Mudliar, Chandil Kumar Arava | -
+## Round 1: Engineering manager
+Why two agents instead of a single agent | Why multiple agents
+Why LangGraph over LangChain | LangGraph: when to use each
+Explain RAG in simple terms | What is RAG, and how
+Process images, charts and graphs in documents | process PDFs
+Hands-on Pandas and data analysis task | Pandas groupby
+## Round 2: Director
+MSE vs RMSE, with a hands-on question | MSE vs RMSE
+Chunking techniques and when to use each | Which chunking strategy
+Transformers: encoder-decoder and self-attention | How do Transformers work
+How to choose an embedding model and a vector database | choose an embedding model
+Choosing a vector database | select a vector database
+Evaluate RAG and reduce hallucinations | evaluate a RAG application
+RAG vs fine-tuning | RAG vs fine-tuning
+Bias vs variance | Bias vs variance
+Precision, recall, F1 and ROC-AUC | Precision, recall, F1
+Missing values, outliers and imbalanced data | Missing values and outliers
+Pandas groupby, merge, filtering, aggregation | Pandas groupby
+Deployment, and scaling from thousands to millions of users | thousands to millions
+Biggest technical challenge and how you solved it | challenging AI project
+
+=== companies/accenture | GenAI Engineer (3-5 years) | Chandra Sekhar, Akash Melkunde | -
+## Round 1: Python, ML and GenAI
+Traditional ML vs deep learning | Traditional ML vs deep
+Types of ML algorithms | machine learning models, neural networks
+How Transformers work and why attention matters | How do Transformers work
+Fine-tuning vs RAG | RAG vs fine-tuning
+Complete lifecycle of a RAG pipeline | What is RAG, and how
+Document chunking and embedding generation | Which chunking strategy
+A GenAI project implemented end-to-end | project's overall architecture
+## Round 2: Advanced GenAI and system design
+Design an enterprise-grade RAG application | multi-tenant enterprise RAG
+Vector vs keyword vs hybrid search | Dense vs sparse
+Evaluating RAG performance | evaluate a RAG application
+Causes of hallucinations and how to reduce them | causes hallucinations
+Conversational memory in an LLM application | store conversation history
+Build an AI agent with LangGraph | build an agent with LangGraph
+API failures, retries, latency and token limits | API failures, retries
+Protect against prompt injection | defend against prompt injection
+## Round 3: Managerial and HR
+A challenging AI project | challenging AI project
+How you debug complex technical problems | debug complex technical
+Why Accenture | Why do you want to join
+Short-term and long-term career goals | long-term goals
+Current CTC and salary expectations | Current and expected compensation
+Notice period and earliest joining date | Current and expected compensation
+
+=== companies/accenture | AI/ML Engineer (3+ years) | vaibhav sable | -
+## Round 1: GenAI and Python
+Walk through your GenAI project and architecture | project's overall architecture
+RAG, and when over fine-tuning | RAG vs fine-tuning
+Embeddings and semantic search | What are embeddings, and how does semantic
+AI agent vs Agentic AI | AI Agent vs Agentic
+Decorators and generators in Python | Decorators?
+Reduce hallucinations in RAG | causes hallucinations
+## Round 2: Advanced RAG and agentic AI
+Dense vs sparse vs hybrid search | Dense vs sparse
+Evaluate an LLM-powered application | evaluate an LLM system
+Guardrails and how to implement them | What are guardrails
+Langfuse and LLM observability | What is Langfuse
+MCP and connecting agents to tools | What is MCP, and how
+Defend enterprise RAG against prompt injection | defend against prompt injection
+Multi-agent system for an enterprise use case | design multi-agent architecture
+Bring down P95 latency in RAG | P95 latency
+
+=== companies/accenture | AI/ML Engineer | Akhila G | https://www.aidemy.co.in/blogs/accenture-ai-ml-engineer-interview-experience
+## Round 1: Technical
+Supervised, unsupervised and reinforcement learning | Supervised, unsupervised
+How SVM works and the kernel trick | SVM and the kernel
+KNN and whether it has a training phase | KNN: is there
+Stemming vs lemmatization | Stemming vs
+Transformer architecture and self-attention | How do Transformers work
+Why an LLM if a vector database has the documents | need an LLM if the vector
+Prompting techniques and improving responses | prompt engineering techniques
+Evaluating a RAG application and metrics | evaluate a RAG application
+## Round 2: Technical and project
+Most recent project and your contribution | resume project
+Design an enterprise GenAI app with LangChain and a vector database | multi-tenant enterprise RAG
+Containerize with Docker, deploy on Kubernetes, scale pods | Docker and Kubernetes
+Python: preprocess data and train a model | Preprocess a dataset
+
+=== companies/kpmg | Gen AI Engineer (0-2 years) | vaibhav sable | -
+## Round 1: GenAI, ML and Python
+What is RAG and how does it improve responses | What is RAG, and how
+Explain your current GenAI project | project's overall architecture
+Process PDFs with text and images | process PDFs
+Prompt engineering techniques you use | prompt engineering techniques
+Imbalanced datasets | Imbalanced data
+Precision, recall and F1 | Precision, recall, F1
+AI agents vs traditional LLM applications | What is an AI agent
+Python: even and odd numbers | Even and odd
+Python: check for a prime | Even and odd
+## Round 2: RAG, data engineering and production
+Chunking strategies and how to choose | Which chunking strategy
+Extract information from unstructured PDFs | unstructured PDFs
+Improve retrieval accuracy | improve retrieval accuracy
+Slowly Changing Dimension | Slowly Changing Dimension
+Find and remove duplicate records (SQL) | remove duplicate rows
+Components of a production-ready GenAI app | production-ready GenAI app
+LangChain and LangGraph, and when to use them | LangGraph: when to use each
+
+=== companies/ey | Senior GenAI Engineer (3-6 years) | vaibhav sable | -
+## Round 1: Technical
+REST API methods | REST methods
+FastAPI vs Flask | FastAPI vs Flask
+How Python decorators work | Decorators?
+Managing API keys and secrets | API keys and secrets
+Authentication and authorization for a GenAI API | secure FastAPI endpoints
+Design a resume-matching and ranking system | resume-matching
+## Round 2: Technical and behavioural
+LangChain vs LangGraph | LangGraph: when to use each
+Updating documents in a vector database | vector store fresh
+RAG pipeline architecture and evaluation | evaluate a RAG application
+Agentic AI implementation and framework selection | LangGraph vs Semantic Kernel
+Python: remove duplicates from a list | Even and odd
+
+=== companies/capgemini | Agentic AI Developer | Vaishnavi Bhagat, Priyanka Todkar | -
+## Round 1: Technical
+Standard RAG vs Advanced RAG | Standard RAG vs Advanced
+Hybrid search and Azure AI Search | Azure AI Search
+LangChain vs LangGraph vs Semantic Kernel | LangGraph vs Semantic Kernel
+Memory management in AI agents | manage memory in AI agents
+Reducing hallucinations | causes hallucinations
+Reducing LLM response time | agent's response latency
+Azure AI Foundry and its features | Azure AI Foundry
+## Round 2: Agentic AI and system design
+Designing multi-agent systems | design multi-agent architecture
+Agent orchestration with LangGraph | build an agent with LangGraph
+MCP and enterprise integrations | What is MCP, and how
+Building a Root Cause Analysis agent | Root Cause Analysis
+Human-in-the-loop approval workflows | human-in-the-loop approval
+Connecting agents to real-time enterprise data | real-time enterprise data
+Security and monitoring of agents in production | secure and monitor agents
+
+=== companies/capital-one | AI Engineer (3+ years) | Ketan Sagare, Rutuja Bankar | -
+## Round 1: Python, ML and GenAI
+Current AI/ML project and architecture | project's overall architecture
+Classification vs regression vs clustering | Classification vs regression
+Transformer architecture and self-attention | How do Transformers work
+What is RAG and how it improves responses | What is RAG, and how
+Embeddings and cosine similarity | embeddings and cosine similarity
+DSA question on arrays | DSA basics
+Imbalanced datasets in fraud detection | Imbalanced data
+Precision, recall and F1 | Precision, recall, F1
+## Round 2: GenAI, RAG and system design
+RAG application for financial documents | RAG for financial documents
+Hybrid search and reranking | implement hybrid search and reranking
+Reduce hallucinations in a financial chatbot | causes hallucinations
+Evaluate RAG with RAGAS | evaluate a RAG application
+Agent that uses financial APIs | financial APIs
+Authentication and authorization in AI apps | secure FastAPI endpoints
+Monitor LLM performance in production | monitor LLM performance
+Optimize inference cost and latency | optimize token cost
+
+=== companies/hsbc | Data/AI Engineer (3+ years) | Shashank Babji | -
+## Round 1: Python, SQL and data engineering
+ETL vs ELT | ETL vs ELT
+SQL: duplicate transactions within 5 minutes | duplicate transactions
+Optimize a slow PySpark job | slow PySpark
+Partitioning vs bucketing in Spark | Partitioning vs bucketing
+Change Data Capture in a banking pipeline | Change Data Capture
+Data quality validation in production | validate data quality
+Missing values and duplicates in large data | Missing values and outliers
+## Round 2: GenAI, cloud and system design
+Scalable RAG for internal banking documents | large-scale RAG
+Secure sensitive financial data | sensitive financial data
+Integrate LLMs with enterprise data | enterprise data sources
+Optimize inference latency | agent's response latency
+Evaluate responses and reduce hallucinations | causes hallucinations
+Deploy AI solutions on AWS or Azure | AWS or Azure
+Monitor latency, performance and cost | monitor LLM performance
+AI solution to automate banking workflows | automate banking workflows
+
+=== companies/tiger-analytics | AI Engineer (3-5 years) | Akash Melkunde | -
+## Round 1: Python, DSA and ML
+Process millions of records with little memory | millions of records in Python
+Decorators, generators, multiprocessing, multithreading | Multiprocessing vs multithreading
+Class imbalance in production | Imbalanced data
+Metrics when false positives and negatives matter | false positives and false negatives
+Identify and fix overfitting | fix overfitting
+## Round 2: GenAI, RAG and LLMs
+End-to-end RAG architecture and optimizing each part | improve retrieval accuracy
+Complex PDFs with tables, images and scans | process PDFs
+Deploy RAG with FastAPI, Docker, Kubernetes | Docker and Kubernetes
+CI/CD, versioning, monitoring and rollback | versioning and rollback
+Evaluate RAG: faithfulness, relevancy, precision, recall | evaluate a RAG application
+Multi-agent orchestration with LangGraph | design multi-agent architecture
+Monitor hallucinations and retrieval failures | monitor LLM performance
+Temperature, top-k and top-p | temperature, top-k
+Inference latency and cost for thousands of users | many concurrent users
+
+=== companies/tech-mahindra | AI/GenAI Lead Developer | Akhila (image post; answers in caption, not read) | -
+## Round 1: Technical and project
+End-to-end GenAI application architecture | project's overall architecture
+Gemini vs OpenAI | OpenAI or Gemini
+Google Vertex AI and its capabilities | What is Vertex AI
+RAG using Vertex AI | What is Vertex AI
+LangChain vs LangGraph vs CrewAI | LangGraph vs CrewAI
+MCP-based tool integrations | What is MCP, and how
+## Round 2: System design
+Enterprise multi-agent architecture | design multi-agent architecture
+Millions of documents in a RAG pipeline | large-scale RAG
+Agent memory and state management | manage memory in AI agents
+Secure enterprise agents with RBAC | secure and monitor agents
+Monitor LLM performance, latency and tokens | monitor LLM performance
+CI/CD and MLOps for GenAI | versioning and rollback
+Agent failures and fallback | provider goes down
+## Round 3: Managerial
+Leading a team on several GenAI solutions | lead a team
+Deciding whether a problem needs agentic AI | not build an agent
+Technical disagreements in a team | technical disagreements
+GenAI POC to production | POC vs production
+Explaining architecture to business stakeholders | trade-offs to stakeholders
+
+=== companies/mistral-ai | Software Engineer (April 2026) | vishal sharma | https://lnkd.in/gB2_fQvu
+## Round 1: Python coding
+Remaining GPU capacity per cluster per day | remaining GPU capacity
+Maximum GPU allocation with switching | when it can switch clusters
+Maximum allocation with at most K switches | at most K switches
+## Round 2: System design
+PDF-to-Markdown API for 1,000 pages | returns a 1,000-page PDF
+Async redesign for concurrent requests | many concurrent requests
+
+=== companies/cohere | Forward Deployed Engineer | vishal sharma (process summary) | https://lnkd.in/gjdX6BeN
+## Stages
+Deployed in on-prem or restricted environments | restricted environments
+Debug an architecture where requests are failing | requests are failing
+Present a real project and defend it | a real project and defend
+Turn customer feedback into product improvements | customer feedback
+Why FDE at Cohere | Why do you want to join
+
+=== companies/company-not-named | AI Engineer (18 questions) | Mohammed Owaish | -
+## Project and RAG
+Project's overall architecture | project's overall architecture
+RAG data sources and ingestion | RAG application's data sources
+Reduce agent response latency | agent's response latency
+## Troubleshooting
+Limitations and improvements | project's limitations
+Debug your AI agent | debug and fix issues
+Context window bloat | context window bloat
+Graph nodes and workflow execution | graph nodes work
+## RAG
+Update one chunk among 1 million | specific chunk
+Accurate and trustworthy responses | trustworthy
+Chunking strategy and why | Which chunking strategy
+Why hybrid search | Why do you use hybrid
+## LLM and agents
+OpenAI and Google GenAI SDKs | GenAI SDKs
+Multi-agent design and communication | design multi-agent architecture
+## Vector database and deployment
+Why PGVector and how to choose a database | select a vector database
+Deploy agents to production | deploy AI agents
+## Scale and memory
+Resume project, contribution and challenges | resume project
+Scale the agent for more traffic | scale your AI agent
+Conversation history and memory | store conversation history
+
+=== lists/forward-deployed-engineer | 20 FDE questions | Madhu K. | -
+## Questions
+Explain transformers to a CTO, then an ML engineer | transformers to a CTO
+Why divide attention scores by root d_k | square root of d_k
+BatchNorm vs LayerNorm | LayerNorm rather
+KV cache and its limit | KV cache
+4-bit quantization trade-offs | 4-bit quantization
+Prompting, RAG or fine-tuning for a customer | for a customer
+GPU memory to fine-tune a 7B model | 7B model
+Evaluate an LLM system before launch | evaluate an LLM system
+Support assistant from articles and tickets | support assistant
+RAG over 2 million documents with access control | large-scale RAG
+Agent that handles refunds | handles refunds
+Serving a 70B model for 2,000 users | 70B model
+Model is hallucinating constantly | hallucinates constantly
+Customer insists on fine-tuning | insists on fine-tuning
+Data cannot leave their VPC | cannot leave its servers
+Executive wants AI with no use case | no use case
+Training loss becomes NaN | becomes NaN
+95% in testing, 70% in production | 95% accurate
+Email told the agent to forward invoices | forward all invoices
+ML system that did not work as expected | challenging AI project
+
+=== lists/forward-deployed-engineer | 12 FDE practice challenges (not verified interview questions) | Tobias Weissmann | -
+## Challenges
+Secure multi-tenant enterprise RAG | multi-tenant enterprise RAG
+Reliable tool calling with retries and idempotency | tool calls idempotent
+Agent repeatedly invokes the wrong tool | wrong tool
+Reduce inference cost without losing quality | optimize token cost
+Agentic workflow with human approval | human-in-the-loop approval
+Evaluation pipeline for responses | evaluation pipeline
+Prevent prompt injection | defend against prompt injection
+Intermittent streaming failures | streaming responses
+Scalable document-processing pipeline | document-processing pipeline
+Latency spikes in production | Latency spikes
+Ambiguous requirements into a solution | ambiguous requirements
+Present trade-offs to stakeholders | trade-offs to stakeholders
+
+=== lists/advanced-rag | 15 advanced RAG questions | Chandra Sekhar | -
+## Questions
+Corrective RAG | Corrective RAG
+RAG Fusion | RAG Fusion
+Modular RAG | Modular RAG
+ColBERT and late interaction | ColBERT
+How FLARE decides to retrieve | FLARE
+Cache-Augmented Generation | Cache-Augmented
+Adaptive retrieval | adaptive retrieval
+Federated RAG | federated RAG
+Iterative query refinement | iterative query refinement
+PlanRAG | PlanRAG
+InstructRAG | InstructRAG
+Knowledge graph instead of RAG | knowledge graph
+When RAG is unnecessary | RAG unnecessary
+Tight vs loose coupling | loosely coupled
+Vision-RAG | Vision-RAG
+
+=== lists/rag-failure-scenarios | 5 RAG failure scenarios | Naresh Edagotti | -
+## Questions
+RAG suddenly gives wrong answers | suddenly gives wrong answers
+Relevant documents but poor answers | answers are still poor
+Did better embeddings improve the system | embedding model really improved
+Answer needs 5 documents | multi-document questions
+10,000 to 1 million documents | large-scale RAG
+
+=== lists/ai-engineering-50 | 50 AI engineering questions | Sanchit Raj | -
+## Generative AI and LLM fundamentals
+How LLMs work; Transformer architecture | How do Transformers work
+GPT vs BERT vs encoder-decoder | GPT, BERT
+Tokens, embeddings, context windows, attention | What are tokens
+Prompt engineering vs fine-tuning vs RAG | for a customer
+Temperature, top-k, top-p | temperature, top-k
+Hallucinations and how to reduce them | causes hallucinations
+Select an LLM for a business use case | select an LLM
+Quantization and performance | 4-bit quantization
+Reduce token use without losing quality | optimize token cost
+Open-source model or commercial API | Open-source model
+## RAG
+Complete RAG architecture | What is RAG, and how
+Traditional vs advanced RAG | Standard RAG vs Advanced
+Chunk size and overlap | chunk size and overlap
+Semantic chunking | semantic chunking
+Dense vs sparse retrieval | Dense vs sparse
+Hybrid search with BM25 and vectors | implement hybrid search and reranking
+Reciprocal Rank Fusion | Reciprocal Rank
+Irrelevant chunks: debug and improve | improve retrieval accuracy
+Recall@K, Precision@K and faithfulness | evaluate a RAG application
+Multi-document, stale and conflicting information | multi-document questions
+## Vector databases and embeddings
+What embeddings are | What are embeddings, and how does semantic
+Cosine, dot product, Euclidean | Euclidean
+Approximate nearest neighbor | approximate nearest neighbor
+HNSW and IVF | approximate nearest neighbor
+Qdrant, Pinecone, Weaviate, Chroma | Compare Qdrant
+Choosing an embedding model | choose an embedding model
+Metadata filtering and payload indexing | payload indexing
+Embedding model upgrades | upgrade an embedding model
+Scaling vector search to millions | large-scale RAG
+Traditional database over vector database | traditional database instead
+## Agentic AI, LangGraph and MCP
+Agentic AI vs traditional LLM application | What is an AI agent
+Core components of an agent | core components
+LangChain vs LangGraph | LangGraph: when to use each
+ReAct pattern | ReAct pattern
+How tool calling works | What is tool calling
+Single-agent vs multi-agent | Single-agent vs multi-agent
+Short-term, long-term memory and state | manage memory in AI agents
+MCP and external tools | What is MCP, and how
+Infinite loops and unauthorized actions | stuck calling tools
+Planner, Researcher, Executor in LangGraph | Planner, Researcher
+## System design and production
+Enterprise knowledge assistant with RAG | multi-tenant enterprise RAG
+Multi-agent system calling external APIs | design multi-agent architecture
+High latency and rising API cost | optimize token cost
+Caching, streaming, retries, rate limits | caching, streaming
+Monitor and trace LLM calls and agents | monitor LLM performance
+Prompt injection and data leakage | defend against prompt injection
+Human approval for sensitive actions | human-in-the-loop approval
+Concurrency for thousands of users | many concurrent users
+Evaluation pipeline | evaluation pipeline
+End-to-end production AI application | end-to-end production AI
