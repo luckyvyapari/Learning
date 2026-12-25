@@ -20,4 +20,6 @@ const a = document.createElement('a');
 a.href = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' }));
 a.download = `li-posts-${Date.now()}.json`;
 document.body.appendChild(a); a.click(); a.remove();
-JSON.stringify({ posts: out.length, pages: out.reduce((n, p) => n + p.pages.length, 0) });
+// If ranOutOfTime is true, run the script again: finished carousels are skipped quickly.
+JSON.stringify({ posts: out.length, pages: out.reduce((n, p) => n + p.pages.length, 0),
+                 ranOutOfTime: Date.now() >= until });

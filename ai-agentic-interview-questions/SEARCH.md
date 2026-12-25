@@ -61,6 +61,10 @@ python3 tools/extract.py ~/Downloads/li-posts-*.json
    one there. A small local model misses and mislabels things, so check before adding.
 
 The same script reads PDFs (`pdftotext`, OCR for scanned pages) and images (`tesseract`).
+Tested on a real export of 9 document posts: about 4 minutes, 65 questions flagged new and 128
+already known. Some flagged ones are still rewordings of bank questions, and statements without a
+question mark are dropped, so lists written as topics are missed.
+
 `work/` is not committed.
 
 ## What to skip
