@@ -89,4 +89,5 @@ Ideas not tried yet: hashtags (`#interviewexperience #genai`), city or country n
 ## Limits
 
 LinkedIn's terms forbid automated scraping and can restrict an account. Run a few searches by
-hand or with a browser agent at human pace. No crawler, no scheduled job, no likes or messages.
+hand or with a browser agent at human pace. No crawler, no likes or messages. A daily run is possible but still automation: at most 3
+searches, and stop on any sign-in, captcha or warning page.
