@@ -1,0 +1,8 @@
+id	keywords	date	sort	last_run	yield	note
+exp-ai-engineer	"interview experience" "AI Engineer"	past-week	date_posted	2026-12-25	high	company rounds, newest first
+exp-genai-agentic	"interview experience" ("GenAI" OR "Agentic AI")	past-week	date_posted	2026-12-25	high	boolean OR; some job ads mixed in
+rounds	"Round 1" "Round 2" LangGraph RAG NOT course	past-month	-	2026-12-25	high	finds structured reports; many reposts
+companies	"interview experience" AI (TCS OR Infosys OR Cognizant OR EPAM)	past-month	-	2026-12-25	high	change the company names each run
+i-was-asked	"I was asked" interview RAG agent	past-month	-	2026-12-25	low	mostly opinion posts, a few good lists
+answers	"interview questions" "answers" agentic AI	past-week	-	2026-12-25	medium	lists and PDF promos
+fde	"Forward Deployed Engineer" interview	past-week	-	never	untried	unfiltered version was medium

@@ -102,3 +102,29 @@ Auth, API, orchestration, retrieval, model gateway with fallback, guardrails, ca
 **7. LangChain and LangGraph, and when to use them**
 
 LangChain: model, tool and retriever integrations, and a standard agent. LangGraph: explicit state graph with branches, loops, checkpoints and human approval. Current LangChain agents run on LangGraph.
+
+## AI Engineer (3+ years; topics only, full list in carousel)
+
+Posted on LinkedIn by Vaishnavi Bhagat.
+
+### Round 2: Technical
+
+**1. asyncio**
+
+One thread runs an event loop; coroutines give up control at await while waiting on I/O. Use it for many concurrent API or database calls, not CPU work.
+
+**2. LangChain LCEL**
+
+LangChain Expression Language: compose steps with the pipe operator; the result supports invoke, batch, stream and async.
+
+**3. LangGraph interrupts and checkpointing**
+
+A checkpointer saves state after each step under a thread ID. interrupt() pauses a node and returns control; resuming with a Command continues from the saved state. InMemorySaver is for development; use a database saver in production.
+
+**4. Recovering crashed workflows with replay and resume**
+
+Resume from the last checkpoint with the same thread ID, or replay from an earlier checkpoint. Make side effects idempotent because a node can run again.
+
+**5. Serving LLM/RAG through REST under load**
+
+Async I/O, stateless replicas, queues for long work, connection pools, provider quota management and backpressure.

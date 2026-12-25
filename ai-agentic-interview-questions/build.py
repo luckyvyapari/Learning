@@ -148,6 +148,10 @@ def write_readme(bank, sets, files):
             "Run `/ai-interview-collect` in Claude Code. By hand: add a block to `data/sets.txt`, "
             "add any new answer to `bank/extra.md`, then run `python3 build.py`.", "",
             "Do not edit `companies/`, `lists/`, `by-section.md` or this file by hand. The script overwrites them.", ""]
+    out += ["## For agents", "",
+            "- [SEARCH.md](SEARCH.md): how to find new questions and which searches work.",
+            "- [skills/](skills/): the collector and mock-interview skills; `sh skills/install.sh` installs them.",
+            "- [scripts/search_urls.py](scripts/search_urls.py): builds the search links.", ""]
     (ROOT / "README.md").write_text("\n".join(out), encoding="utf-8")
 
 

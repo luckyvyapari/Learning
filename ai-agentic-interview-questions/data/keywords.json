@@ -1,0 +1,5 @@
+{
+  "signals": ["\"interview experience\"", "\"interview questions\"", "\"Round 1\" \"Round 2\"", "\"I was asked\" interview"],
+  "topics": ["\"AI Engineer\"", "\"GenAI Engineer\"", "\"Agentic AI\"", "\"LLM Engineer\"", "\"Forward Deployed Engineer\"", "RAG LangGraph", "MCP agents"],
+  "companies": ["TCS", "Infosys", "Accenture", "Deloitte", "Cognizant", "Capgemini", "Wipro", "EPAM", "Walmart", "KPMG", "EY", "IBM"]
+}

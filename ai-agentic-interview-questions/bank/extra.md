@@ -238,3 +238,144 @@ Draw the request path, explain each choice and the rejected option, then failure
 
 **How do you turn customer feedback into product improvements?**
 Find the recurring pain, measure it, ship a durable fix, confirm with the customer. Bring two or three stories.
+
+## LLM internals
+
+**How does KV caching work in LLM serving, and how do you manage it?**
+Keys and values of earlier tokens are stored so each new token is cheap. Manage it with paged allocation, prefix caching for shared prompts, limits on sequence length and batch, and eviction or preemption when memory is full.
+
+**Which inference-serving parameters matter, such as max sequences and max batched tokens?**
+In vLLM: maximum running sequences, maximum tokens per batch step, maximum context length and GPU memory fraction. Higher values raise throughput but can raise latency and cause preemption. Tune with a load test.
+
+**What inference optimization techniques have you used?**
+Continuous batching, KV and prefix caching, quantization, speculative decoding, shorter prompts, smaller or distilled models. Name the ones you measured and the effect.
+
+**Model distillation vs quantization?**
+Distillation trains a smaller model to copy a larger one: fast and cheap to run, needs training and data. Quantization stores weights in fewer bits: easy to apply, may lose some quality.
+
+**Why do LLMs repeat the same text, and how do you stop it?**
+Greedy decoding and weak or looping context. Use sampling, repetition or frequency penalties, stop sequences, maximum length and a better prompt.
+
+**Why are Transformers preferred over LSTMs?**
+They process tokens in parallel, capture long-range links through attention and scale better with data and hardware.
+
+**Explain the CNN architecture.**
+Convolution layers learn local patterns, activations add non-linearity, pooling shrinks the map, and final layers classify.
+
+## ML basics
+
+**Micro F1 vs macro F1?**
+Micro pools all predictions, so large classes dominate. Macro averages F1 per class, so rare classes count equally.
+
+**Explain the lifecycle of a data science project.**
+Problem and metric, data collection, cleaning and exploration, features, modelling, evaluation, deployment, monitoring.
+
+**How do you choose a model and evaluation metric for a project?**
+Start from the business cost of errors and the data size. Compare against a simple baseline with cross-validation.
+
+**What is Generative AI, and how does it differ from traditional ML?**
+Traditional ML mostly predicts a label or number. Generative AI produces new content such as text, code or images from patterns learned on large data.
+
+## Python, SQL and data
+
+**How does asyncio work, and when do you use it?**
+One thread runs an event loop; coroutines give up control at await while waiting on I/O. Use it for many concurrent API or database calls, not CPU work.
+
+**Coding: first non-repeating character in a string.**
+Count with collections.Counter, then return the first character whose count is 1. O(n).
+
+**Coding: longest common subsequence.**
+Dynamic programming: dp[i][j] is dp[i-1][j-1]+1 on a match, else the larger of dp[i-1][j] and dp[i][j-1]. O(m*n) time.
+
+**Coding: a stack-based problem.**
+The post does not name it. Practise valid parentheses, next greater element and min stack.
+
+**Coding: two pointers, lowest common ancestor, hash map problems.**
+Two pointers: move from both ends or at two speeds. LCA: recurse; a node whose two subtrees each find a target is the answer. Hash map: trade memory for O(1) lookup.
+
+**What is FastAPI, and why would you choose it?**
+A Python web framework with async support, type-based validation through Pydantic and automatic API docs. Good for model APIs and streaming.
+
+## Agents, MCP and frameworks
+
+**Explain LangChain, LangGraph and LangSmith.**
+LangChain gives components and integrations, LangGraph runs stateful agent graphs, LangSmith traces and evaluates them.
+
+**What is LangChain LCEL?**
+LangChain Expression Language: compose steps with the pipe operator; the result supports invoke, batch, stream and async.
+
+**What is CrewAI, and how does it differ from other agent frameworks?**
+A framework built around agents with roles working on tasks as a crew. Quicker to set up than LangGraph, with less fine control of flow.
+
+**What is Agentic AI? Give a real example.**
+A system that plans and takes actions toward a goal. Example: a support agent that looks up an order, checks policy and raises a refund for approval.
+
+**How do LangGraph interrupts and checkpointers work?**
+A checkpointer saves state after each step under a thread ID. interrupt() pauses a node and returns control; resuming with a Command continues from the saved state. InMemorySaver is for development; use a database saver in production.
+
+**How do you recover a crashed or failed agent workflow?**
+Resume from the last checkpoint with the same thread ID, or replay from an earlier checkpoint. Make side effects idempotent because a node can run again.
+
+**How do you prevent malicious prompts?**
+Treat input as untrusted: injection detection, separation of instructions and data, least-privilege tools, output checks and approval for risky actions.
+
+**How do you make sure an agent performs the correct action?**
+Narrow tools with strict schemas, checks in code before execution, approval for risky steps, and evaluation of tool-call accuracy.
+
+## Production, security and system design
+
+**How did you implement LLM-as-a-Judge and choose the evaluation examples?**
+A rubric with clear scores, examples sampled from real traffic by type plus known failures and edge cases, human labels to check agreement, pinned judge model.
+
+**How do you configure Kubernetes autoscaling (HPA) for an LLM service?**
+Expose metrics such as waiting requests or KV-cache usage, scale on them through custom metrics, set minimum replicas for cold starts and a slow scale-down.
+
+**Which latency metrics do you measure, and why?**
+Time to first token for perceived speed, time per output token, end-to-end p50/p95/p99 and time per pipeline stage.
+
+**How would you calculate and defend an accuracy figure for a RAG project?**
+State the dataset, its size and how it was built, what counts as correct, retrieval and answer metrics separately, and the limits. A score on 20 questions says little about production.
+
+**How do you know a chatbot answer is correct and complete?**
+Check each claim against retrieved text and check that every part of the question is covered; retrieve again for missing parts, with a limit, then say what was not found.
+
+**Design an agentic search engine for enterprise users.**
+Permission-aware connectors and hybrid index, a planner that splits the question, iterative search tools, reranking, cited answer, budgets and evaluation.
+
+**Design an autonomous incident management system.**
+Ingest alerts, correlate, investigate with read-only tools, propose fixes, apply only low-risk runbook actions automatically, approval for the rest, full audit log.
+
+**Design multi-agent supply chain planning.**
+Agents for demand, inventory and logistics over shared state, constraints enforced in code, a planner to resolve conflicts and human sign-off on orders.
+
+**Design policy-controlled agents with approvals and audit logs.**
+A policy check in code before every tool call, risk tiers, approval queue, immutable log of who approved what.
+
+**When should traditional ML replace an LLM agent?**
+When the task is a stable prediction on structured data, needs low latency and cost, and must be explainable.
+
+**How do you handle large tables that span several PDF pages?**
+Detect the continuation, stitch the parts, repeat the header on each chunk and keep page numbers. For big tables, load rows into a database and query them.
+
+**How do you parse and ingest tables into RAG?**
+Use a table-aware parser, keep structure as Markdown or HTML, add a short summary for retrieval, or store as structured data for SQL.
+
+**How have you used Azure OpenAI and Copilot Studio for enterprise apps?**
+Answer from experience. Azure OpenAI gives models inside Azure controls; Copilot Studio builds low-code agents connected to company data and Microsoft 365.
+
+## FDE and behavioural
+
+**Explain how RAG works to a non-technical product manager.**
+"Before answering, the assistant looks up the relevant pages in our documents and answers from them, showing the source. That keeps it current and checkable."
+
+**How would you use AI to increase revenue from one month of sales data?**
+Ask about the goal first. One month limits forecasting, so look at product mix, bundles, stock-outs and peak hours, propose a small test and measure the lift.
+
+**Explain the problem behind a given code snippet.**
+Read it aloud: inputs, output, purpose, then edge cases and complexity.
+
+**What would you never build the same way again?**
+A real story: the decision, what broke after launch, what you changed.
+
+**Would you accept a lower profile than the one you applied for?**
+Answer honestly, and ask what the path to the higher profile is.

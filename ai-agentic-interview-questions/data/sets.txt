@@ -399,3 +399,168 @@ Human approval for sensitive actions | human-in-the-loop approval
 Concurrency for thousands of users | many concurrent users
 Evaluation pipeline | evaluation pipeline
 End-to-end production AI application | end-to-end production AI
+
+=== companies/walmart | Agentic AI Engineer | Chandra Sekhar | https://lnkd.in/e6D5htrp
+## Round 1: Technical and project
+Architecture of an agentic application you built | project's overall architecture
+Agentic AI vs traditional RAG | RAG vs Agentic AI
+LangChain vs LangGraph | LangGraph: when to use each
+Enterprise document-based RAG system | multi-tenant enterprise RAG
+Vector search vs hybrid search | Dense vs sparse
+Retrieval accuracy and hallucinations | improve retrieval accuracy
+Document updates in a vector database | vector store fresh
+## Round 2: System design and coding
+Agentic search engine for enterprise users | agentic search engine
+Multi-agent architecture for complex workflows | design multi-agent architecture
+Millions of documents and concurrent users | large-scale RAG
+LLM latency and inference cost | optimize token cost
+Monitoring and evaluating agents | evaluation pipeline
+Failures in external tools and LLM APIs | API failures, retries
+Two pointers, LCA, hash map problems | two pointers
+
+=== companies/walmart | Agentic AI Engineer (3 rounds, second report) | vaibhav sable | -
+## Round 1: Agentic AI and LLM engineering
+Agent reasoning, planning, tools, observation | ReAct pattern
+Traditional RAG vs agentic RAG | RAG vs Agentic AI
+Designing multi-agent systems | design multi-agent architecture
+LangGraph state, conditional edges, checkpoints | graph nodes work
+Function calling and MCP | MCP vs tool calling
+Preventing unauthorized agent actions | secure and monitor agents
+## Round 2: Coding and implementation
+Python agent that calls tools and picks next action | What is tool calling
+Planner, researcher, executor workflow | Planner, Researcher
+State, long-term memory and context windows | manage memory in AI agents
+Retries, timeouts and error recovery | API failures, retries
+Evaluating agents beyond LLM accuracy | evaluation pipeline
+## Round 3: System design and production
+Autonomous incident management system | incident management
+Policy-controlled agents, approvals, audit logs | policy-controlled agents
+Multi-agent supply chain planning | supply chain
+Reliable long-running workflows | recover a crashed
+Monitoring cost, latency, failures, completion | monitor LLM performance
+When traditional ML should replace an agent | traditional ML replace
+
+=== companies/tcs | Agentic AI Engineer | LastMinutePrep | -
+## Round 1: Technical
+LLM inference microservice and optimization | inference optimization techniques
+How KV caching works and how to manage it | KV caching work in LLM serving
+Serving parameters: max sequences, batched tokens | inference-serving parameters
+Horizontal Pod Autoscaling for an LLM service | autoscaling (HPA)
+LLM-as-a-Judge and choosing examples | choose the evaluation examples
+Distillation and quantization | distillation vs quantization
+Why LLMs repeat text | LLMs repeat
+Identify and handle hallucinations | causes hallucinations
+Document version changes in RAG | vector store fresh
+Large tables across PDF pages | span several PDF pages
+Parsing and ingesting tables | ingest tables
+Imbalanced datasets | Imbalanced data
+Micro F1 vs macro F1 | Micro F1
+## Round 2: Technical and project
+Project walk-through and architecture | project's overall architecture
+Latency metrics you measured | latency metrics
+Deployment frameworks and why | deploy AI agents
+Write a summarizer agent with LangGraph | build an agent with LangGraph
+
+=== companies/tcs | Prime AI/ML profile (fresher) | Chandra Sekhar, Priyanka Todkar | -
+## Round 2: Technical
+LangChain, LangGraph and LangSmith | LangGraph and LangSmith
+Agentic AI with an example | What is Agentic AI? Give
+What is FastAPI and why you chose it | What is FastAPI
+CrewAI and how it differs | What is CrewAI
+One month of revenue data: grow revenue with AI | increase revenue
+Problem behind a code snippet | code snippet
+Why join TCS | Why do you want to join
+Would you accept a lower profile | lower profile
+
+=== companies/infosys | AI Engineer (3+ years) | Priti Bhardwaj | -
+## Round 1: Technical
+Azure OpenAI and Copilot Studio in enterprise apps | Copilot Studio
+End-to-end RAG workflow | What is RAG, and how
+Ingest PDFs, Word and scanned documents | process PDFs
+Chunking strategies and selection | Which chunking strategy
+Embedding models and efficient retrieval | choose an embedding model
+Walk through your RAG project | resume project
+Python to build and deploy GenAI apps | deploy AI agents
+Transformer and self-attention | How do Transformers work
+## Round 2: Managerial
+Projects and technical challenges | challenging AI project
+Architecture decisions and trade-offs | trade-offs to stakeholders
+Inference latency and memory optimization | inference optimization techniques
+
+=== companies/cognizant | Full Stack AI Engineer (0-2 years) | vaibhav sable, Raghavendar Gunda | -
+## Round 1: GenAI
+Introduce yourself and your AI projects | Introduce yourself
+Generative AI vs traditional ML | What is Generative AI
+End-to-end RAG pipeline | What is RAG, and how
+Chunking strategies per use case | Which chunking strategy
+Embedding models and vector databases used | choose an embedding model
+Agentic AI vs traditional RAG | RAG vs Agentic AI
+AI agent vs multi-agent system | Single-agent vs multi-agent
+Prompting and preventing malicious prompts | malicious prompts
+Identify and reduce hallucinations | causes hallucinations
+Deploy a GenAI app to the cloud | AWS or Azure
+## Round 2: Coding and problem solving
+First non-repeating character | non-repeating
+Longest common subsequence | longest common subsequence
+Python generators | Generators?
+A stack problem | stack-based
+Architecture of a deep learning project | resume project
+Why that model and metric | model and evaluation metric
+Transformers over LSTMs | over LSTMs
+CNN architecture | CNN
+
+=== companies/capgemini | Generative AI Developer (3+ years) | LastMinutePrep | -
+## Round 1: Technical
+Lifecycle of a data science project | data science project
+Supervised vs unsupervised learning | Supervised, unsupervised
+Common machine learning algorithms | machine learning models, neural networks
+Generative AI vs traditional ML | What is Generative AI
+Architecture of a RAG application | What is RAG, and how
+Python and SQL in your AI projects | resume project
+GenAI projects on your resume | project's overall architecture
+## Round 2: Architecture
+Enterprise generative AI architecture | end-to-end production AI
+RAG with Azure OpenAI, LangChain, vector DB | multi-tenant enterprise RAG
+Integrate APIs and external systems | enterprise data sources
+Multi-agent workflow | design multi-agent architecture
+Scalability in the cloud | thousands to millions
+Prompt engineering and reliability | prompt engineering techniques
+## Round 3: HR
+Salary expectations | Current and expected compensation
+Career goals | long-term goals
+Availability and joining timeline | Current and expected compensation
+
+=== companies/kpmg | AI Engineer (3+ years; topics only, full list in carousel) | Vaishnavi Bhagat | -
+## Round 2: Technical
+asyncio | How does asyncio work
+LangChain LCEL | LCEL
+LangGraph interrupts and checkpointing | interrupts and checkpointers
+Recovering crashed workflows with replay and resume | recover a crashed
+Serving LLM/RAG through REST under load | many concurrent users
+
+=== companies/quantumloopai | Video interview | Ajay Kumar | -
+## Scenarios
+Explain RAG to a non-technical product manager | non-technical product manager
+Diagnose inaccurate or hallucinated responses | suddenly gives wrong answers
+
+=== lists/ai-engineer-interviews-3-months | Areas asked across several interviews | Rishav Kishore | -
+## RAG and evaluation
+How RAG works from ingestion to response | What is RAG, and how
+Chunk size and overlap | chunk size and overlap
+Choosing embedding model and vector database | choose an embedding model
+Irrelevant retrievals and hallucinations | answers are still poor
+When to introduce reranking | implement hybrid search and reranking
+Separate retrieval and generation quality | evaluate a RAG application
+## System design and agents
+Concurrent requests | many concurrent users
+Authentication, authorization, data isolation | client's data
+Failures, retries, rate limits | API failures, retries
+State and memory | manage memory in AI agents
+Infinite loops | stuck calling tools
+Correct action | correct action
+
+=== lists/screening-questions | Questions interviewers say they ask | Bharath Reddy, Nikhil Naganur, Martin Petö | -
+## Questions
+How did you calculate that accuracy | accuracy figure
+How do you know an answer is correct and complete | correct and complete
+What would you never build the same way again | never build the same way
