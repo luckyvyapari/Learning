@@ -26,9 +26,11 @@ Ten papers that interviewers commonly expect you to know.
 - **Stable Diffusion** is built on the Latent Diffusion paper. The base diffusion method is [DDPM, Ho et al., 2020](https://arxiv.org/abs/2006.11239).
 - **GPT** here is GPT-1, the first paper of the series. It is not on arXiv. Later papers: [GPT-3](https://arxiv.org/abs/2005.14165).
 
-## Getting the PDFs
+## PDFs and licences
 
-Only the PEFT survey is kept in git, because it is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) (copy is unchanged; authors as listed above). The other arXiv papers use arXiv's non-exclusive licence, which does not give others the right to redistribute them, and the GPT-1 PDF has no open licence that we found. Download them from the official sources:
+All ten PDFs are in [`pdfs/`](./pdfs/), unchanged, from the official sources linked above. Copyright stays with the authors. The PEFT survey is licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The other papers carry no open licence that we know of.
+
+To download a missing PDF again:
 
 ```bash
 ./download.sh
